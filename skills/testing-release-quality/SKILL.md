@@ -1,6 +1,6 @@
 ---
 name: testing-release-quality
-description: Define and enforce production verification for frontend, backend, API, database, auth, security, accessibility, performance, migrations, and releases. Select the smallest effective automated tests, inspect rendered UI, run real commands, and never claim success without evidence.
+description: Verify release readiness, migration safety, test evidence, rollout and rollback for production changes.
 metadata:
   family: halalfrfr
   version: "4.0.0"
@@ -10,6 +10,8 @@ metadata:
 # Testing and Release Quality
 
 Testing exists to prove important behavior and protect future change, not to maximize test count.
+
+Fullstack-qa owns cross-layer functional verification. Use this skill for release evidence and the deployment decision.
 
 ## Risk-Based Test Selection
 

@@ -259,11 +259,26 @@
       "category": "official-gsap",
       "name": "gsap-frameworks",
       "layer": "frontend"
+    },
+    {
+      "category": "core",
+      "name": "software-change-planning",
+      "layer": "fullstack"
+    },
+    {
+      "category": "router",
+      "name": "database-master",
+      "layer": "fullstack"
+    },
+    {
+      "category": "specialist",
+      "name": "postgres-operations",
+      "layer": "fullstack"
     }
   ],
   "frontendSkillCount": 29,
   "version": 1,
   "package": "halalfrfr-skills",
-  "canonicalSkillCount": 52,
-  "fullstackSkillCount": 23
+  "canonicalSkillCount": 55,
+  "fullstackSkillCount": 26
 }

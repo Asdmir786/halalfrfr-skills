@@ -1,6 +1,6 @@
 ---
 name: auth-authorization-tenancy
-description: Design and verify authentication, sessions, roles, permissions, ownership, organization membership, multi-tenant isolation, plan entitlements, object-level authorization, and cross-origin frontend/backend auth. Use for login, staff roles, SaaS tenancy, IDOR prevention, and access-control tests.
+description: Design and verify multi-tenant membership, entitlements, cross-origin sessions, administrative actions and object-level authorization.
 metadata:
   family: halalfrfr
   version: "4.0.0"

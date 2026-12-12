@@ -1,0 +1,9 @@
+# Production changes, security and recovery
+
+- Review DDL locks and rewrite risk, timeouts, long transactions, replication and incompatible clients. Validate against production-like volume. Plan compatible expansion and contraction, bounded resumable backfills, and explicit rollback or forward recovery. Inspect failed or invalid index artifacts before retrying. Retain enough storage and WAL capacity to finish or recover.
+- Derive indexing from access paths, join and constraint needs, selectivity and write cost. Review competing indexes before removing them. Use explicit sorting with a tie-breaker for stable ordering. A foreign key does not create an index on the referencing columns. Add a referencing index when referential actions or workload justify it.
+- Scope privileges for the application, migration and operator roles. Separate credentials and redacted telemetry. Test row-level security, including access paths, role privileges and tenant isolation, if it is part of the design. Verify network and TLS controls at their actual boundaries.
+- Set recovery point and time objectives, ownership, backup retention and restore authority. Restore a representative backup to an isolated target and check application and data integrity. When needed and available, validate point-in-time recovery through base backups and WAL continuity or the provider's documented equivalent. Verify backup inspection and alerting, capacity and failover testing.
+- Keep host-specific concerns in the deployment runbook. Confirm engine version, persistent storage, recovery mechanism and privileges before relying on an operations feature.
+
+[Foreign keys](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK) · [Ordering](https://www.postgresql.org/docs/current/queries-order.html) · [Recovery](https://www.postgresql.org/docs/current/continuous-archiving.html)

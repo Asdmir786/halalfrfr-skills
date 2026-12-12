@@ -1,32 +1,14 @@
 ---
 name: validation-and-errors
-description: Align frontend UX validation with authoritative backend rules and stable error semantics across full-stack flows.
+description: Design validation, stable failures and recovery in forms, internal business logic, workers, configuration, data constraints and public or private interfaces.
 ---
-
 
 # Validation and Errors
 
-## Mission
-Prevent frontend/backend drift by making validation responsibilities and error semantics explicit.
+1. Identify each relevant entry point and failure effect. Separate data shape, normalization, product invariants, authorization, concurrency conflicts and dependency failure. Validate at the authoritative boundary and preserve access policy independently of validation.
+2. Place parsing at callers entering a trust boundary, reusable invariants in domain operations, persistent consistency in database constraints, and user-friendly feedback in the UI. Check all execution paths, including private calls, workers and data imports. Verify existing data before new constraints.
+3. Use stable error semantics across affected callers. Separate actionable validation, conflicts, unauthorized or unavailable actions, expected transient errors, and unexpected failures. Preserve safe diagnostic context and avoid exposing server details. Public and private boundary contracts belong to fullstack-contracts.
+4. Define recovery before implementation. For forms, preserve input, associate feedback with fields and handle error, retry, timeout and permission states. For workers, validate job shape at ingress and consumption, retry transient failures only where effects are idempotent, and give terminal failures an observable recovery path. For configuration, validate startup settings, relationships and required secrets without printing secret values. Fail early when continuing would be unsafe.
+5. Test success, invalid combinations, forbidden requests, conflict/retry, recovery, and backfill or migration behavior as relevant.
 
-Frontend validation improves UX. Backend validation is authoritative. Contracts define shared meaning. UI must distinguish actionable failures.
-
-## Workflow
-1. Identify input boundaries and current schemas/rules.
-2. Separate shape validation, normalization, business rules, authorization, conflict/concurrency, and external dependency failure.
-3. Remove duplicated rules that disagree.
-4. Define stable machine-meaningful errors in contracts.
-5. Map errors to appropriate UI recovery.
-6. Preserve unexpected failures for diagnostics; do not convert everything into friendly validation.
-7. Test success and important failure paths.
-
-## UI states
-Distinguish field errors, form-level business errors, permission, expired session, conflicts/stale state, not found, service failure, and network/offline when relevant.
-
-## Boundaries
-Do not expose sensitive server details, call authorization "validation", duplicate every server rule client-side, or flatten all failures into one generic error.
-
-References:
-- `references/validation-boundaries.md`
-- `references/error-contracts.md`
-- `references/form-recovery.md`
+Open the [boundary decision table](references/boundary-matrix.md) for cross-layer changes. Existing [validation boundaries](references/validation-boundaries.md), [error contracts](references/error-contracts.md), and [form recovery](references/form-recovery.md) cover their respective tasks.

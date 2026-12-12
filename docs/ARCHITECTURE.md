@@ -1,6 +1,6 @@
 # Architecture
 
-HalalFrFr's Frontend Skills is a routed collection of focused Agent Skills.
+HalalFrFr Skills is a collection of focused Agent Skills discovered through their descriptions.
 
 Core philosophy:
 
@@ -55,7 +55,7 @@ Visual QA inspects the actual browser-rendered interface and supports screenshot
 
 ## Routing
 
-The master router chooses a primary skill first.
+Use a direct specialist when the task is clear. Use `frontend-master` or `database-master` for ambiguous domain work and `software-change-planning` for substantial cross-domain changes. Existing master names remain available as compatibility entrypoints.
 
 Supporting specialists are added only when they own a real constraint.
 
@@ -103,7 +103,7 @@ after modifying canonical resource data.
 
 ## Generated Skill Registry
 
-`frontend-master/references/generated-skill-registry.md` is generated from the current skill frontmatter.
+The [generated package registry](SKILL-REGISTRY.md) uses skill frontmatter, package inventory and concern ownership. The frontend registry is a focused view.
 
 Use:
 

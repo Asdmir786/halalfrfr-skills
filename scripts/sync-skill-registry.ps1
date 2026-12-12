@@ -1,113 +1,82 @@
-$ErrorActionPreference = "Stop"
-
-$repoRoot = Split-Path -Parent $PSScriptRoot
-$configPath = Join-Path $repoRoot "config/skill-set.json"
-
-if (-not (Test-Path $configPath)) {
-    throw "Missing config/skill-set.json"
-}
-
-$config = Get-Content $configPath -Raw | ConvertFrom-Json
-
-function Write-Utf8Lf {
-    param(
-        [string]$Path,
-        [string]$Content
-    )
-
-    $normalized = $Content.Replace("`r`n", "`n").Replace("`r", "`n").TrimEnd() + "`n"
-
-    [IO.File]::WriteAllText(
-        $Path,
-        $normalized,
-        [System.Text.UTF8Encoding]::new($false)
-    )
-}
-
-$records = @()
-
-foreach ($entry in $config.skills) {
-
-    $skillFile = Join-Path $repoRoot "skills/$($entry.name)/SKILL.md"
-
-    if (-not (Test-Path $skillFile)) {
-        throw "Missing SKILL.md for $($entry.name)"
-    }
-
-    $content = Get-Content $skillFile -Raw
-
-    $descriptionMatch = [regex]::Match(
-        $content,
-        '(?m)^description:\s*(.+?)\s*$'
-    )
-
-    if (-not $descriptionMatch.Success) {
-        throw "Missing description for $($entry.name)"
-    }
-
-    $records += [PSCustomObject]@{
-        Name = $entry.name
-        Layer = $entry.layer
-        Category = $entry.category
-        Description = $descriptionMatch.Groups[1].Value.Trim()
-    }
-}
-
-function New-Registry {
-    param(
-        [string]$Title,
-        [array]$Items
-    )
-
-    $lines = @(
-        "# $Title",
-        "",
-        "Generated from config/skill-set.json and canonical SKILL.md frontmatter.",
-        "",
-        "| Skill | Layer | Category | Description |",
-        "|---|---|---|---|"
-    )
-
-    foreach ($item in $Items) {
-        $description = $item.Description.Replace("|", "\|")
-
-        $lines += "| ``$($item.Name)`` | $($item.Layer) | $($item.Category) | $description |"
-    }
-
-    return ($lines -join "`n")
-}
-
-$frontendRecords = @(
-    $records |
-    Where-Object {
-        $_.Layer -eq "frontend"
-    }
+param(
+    [string]$InstalledRoot,
+    [string]$InstalledReportPath
 )
 
-$frontendRegistry = Join-Path `
-    $repoRoot `
-    "skills/frontend-master/references/generated-skill-registry.md"
+$ErrorActionPreference = "Stop"
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$config = Get-Content (Join-Path $repoRoot "config/skill-set.json") -Raw | ConvertFrom-Json
+$ownership = Get-Content (Join-Path $repoRoot "config/skill-ownership.json") -Raw | ConvertFrom-Json
 
-$fullstackRegistry = Join-Path `
-    $repoRoot `
-    "skills/fullstack-master/references/generated-skill-registry.md"
+function Write-Utf8Lf([string]$Path, [string[]]$Lines) {
+    [IO.File]::WriteAllText($Path, ($Lines -join [char]10).TrimEnd() + [char]10, [Text.UTF8Encoding]::new($false))
+}
 
-Write-Utf8Lf `
-    -Path $frontendRegistry `
-    -Content (
-        New-Registry `
-            -Title "Frontend Skill Registry" `
-            -Items $frontendRecords
-    )
+$marks = [string][char]96
+$ownersBySkill = @{}
+foreach ($entry in $ownership.owners.PSObject.Properties) {
+    $ownersBySkill[$entry.Value] = $entry.Name
+}
 
-Write-Utf8Lf `
-    -Path $fullstackRegistry `
-    -Content (
-        New-Registry `
-            -Title "Unified HalalFrFr Skill Registry" `
-            -Items $records
-    )
+$records = foreach ($entry in $config.skills) {
+    $content = Get-Content -LiteralPath (Join-Path $repoRoot "skills/$($entry.name)/SKILL.md") -Raw
+    $description = [regex]::Match($content, '(?m)^description:\s*(.+?)\s*$')
+    if (!$description.Success) { throw "Missing description for $($entry.name)" }
+    $origin = if ($entry.category -eq "official-gsap") { "Pinned upstream GSAP" } else { "Package-owned" }
+    $name = $entry.name
+    [pscustomobject]@{
+        Name = $name
+        Layer = $entry.layer
+        Category = $entry.category
+        Origin = $origin
+        Owner = $ownersBySkill[$name]
+        Description = $description.Groups[1].Value.Trim().Replace("|", "\|")
+    }
+}
 
-Write-Host "Skill registries synchronized."
-Write-Host "Frontend skills indexed: $($frontendRecords.Count)"
-Write-Host "Unified skills indexed: $($records.Count)"
+function Get-Registry([string]$Title, [object[]]$Items) {
+    "# $Title"
+    ""
+    "Generated from config/skill-set.json, config/skill-ownership.json, and the skill frontmatter. Scope is the HalalFrFr source package."
+    ""
+    "| Skill | Layer | Category | Provenance | Ownership | Description |"
+    "| --- | --- | --- | --- | --- | --- |"
+    foreach ($item in $Items) {
+        "| $marks$($item.Name)$marks | $($item.Layer) | $($item.Category) | $($item.Origin) | $($item.Owner) | $($item.Description) |"
+    }
+}
+
+Write-Utf8Lf (Join-Path $repoRoot "skills/software-change-planning/references/generated-skill-registry.md") (Get-Registry "Skill Registry" $records)
+Write-Utf8Lf (Join-Path $repoRoot "docs/SKILL-REGISTRY.md") @(
+    "# Skill Registry",
+    "",
+    "See the [generated package registry](../skills/software-change-planning/references/generated-skill-registry.md)."
+)
+Write-Utf8Lf (Join-Path $repoRoot "skills/frontend-master/references/generated-skill-registry.md") (
+    Get-Registry "Frontend Skill Registry View" @($records | Where-Object Layer -eq "frontend")
+)
+Write-Utf8Lf (Join-Path $repoRoot "skills/fullstack-master/references/generated-skill-registry.md") @(
+    "# Skill Registry",
+    "",
+    "This compatibility path points to the [authoritative generated package registry](../../software-change-planning/references/generated-skill-registry.md)."
+)
+
+if ($InstalledRoot -or $InstalledReportPath) {
+    if (!$InstalledRoot -or !$InstalledReportPath) { throw "Provide both InstalledRoot and InstalledReportPath." }
+    $manifest = Get-Content -LiteralPath (Join-Path $InstalledRoot ".halalfrfr-skills.json") -Raw | ConvertFrom-Json
+    $installed = @(Get-ChildItem -LiteralPath $InstalledRoot -Directory | Where-Object {
+        Test-Path -LiteralPath (Join-Path $_.FullName "SKILL.md") -PathType Leaf
+    } | Select-Object -ExpandProperty Name | Sort-Object)
+    $candidate = @($records.Name)
+    $lines = @("# Installed and candidate skill scopes", "",
+        "Observed local installation has $($installed.Count) entries. Source package has $($candidate.Count).",
+        "", "| Skill | Installed scope | Source package scope |", "| --- | --- | --- |")
+    $lines += foreach ($name in @($installed + $candidate | Sort-Object -Unique)) {
+        $installedScope = if ($name -in $manifest.skills) { "Manifest-managed" } elseif ($name -in $installed) { "Outside package" } else { "Absent" }
+        $candidateScope = if ($name -in $candidate) { "Package" } else { "Outside package" }
+        "| $marks$name$marks | $installedScope | $candidateScope |"
+    }
+    Write-Utf8Lf $InstalledReportPath $lines
+}
+
+Write-Host "Generated $($records.Count) package records and compatibility views."

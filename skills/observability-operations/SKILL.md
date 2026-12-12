@@ -1,6 +1,6 @@
 ---
 name: observability-operations
-description: Design and verify production operations for Vercel frontends, server-hosted NestJS or Laravel APIs, PostgreSQL, queues, cron, storage, integrations, logging, request IDs, metrics, tracing, health checks, alerts, backups, deployment, rollback, and incident diagnosis.
+description: Diagnose and operate deployed software with monitoring, request correlation, jobs, health, resource limits, backups, deployment and recovery.
 metadata:
   family: halalfrfr
   version: "4.0.0"
@@ -31,7 +31,7 @@ Do not log passwords, tokens, full payment data, sensitive message content, or u
 
 Propagate a request/correlation ID across:
 
-- Vercel/Next.js frontend server calls;
+- frontend server calls when present;
 - separate API;
 - background jobs;
 - provider requests and webhooks;
@@ -83,7 +83,7 @@ Operate workers with:
 - deploy compatibility;
 - manual replay procedure.
 
-Ensure Laravel scheduler or NestJS cron/worker processes actually run on the server; code configuration alone is not deployment.
+Verify that the detected scheduler and worker processes run in the deployed environment.
 
 ## Database Operations
 
@@ -102,7 +102,7 @@ A backup that has never been restored is an assumption.
 
 ## Deployment Order
 
-For Vercel frontend plus separate API:
+For independently deployed frontend and API components:
 
 1. deploy backward-compatible schema expansion;
 2. deploy backend that supports old and new clients;
@@ -123,7 +123,9 @@ For meaningful releases define:
 - owner and evidence;
 - logs/dashboard queries needed to diagnose failure.
 
-## Contabo/Server Checklist
+## Self-Hosted and Shared Infrastructure Checklist
+
+Confirm whether the host is a dedicated server, VPS, shared service, container, managed provider or on-premises environment. Apply only checks supported by the actual privileges and topology.
 
 For a self-managed API server inspect:
 

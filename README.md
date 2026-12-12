@@ -4,19 +4,19 @@
 
 HalalFrFr Skills is a modular Agent Skills system for building and improving production web applications with AI coding agents.
 
-The unified package contains **52 skills**:
+The unified package contains **55 skills**:
 
 - 21 frontend design and engineering skills
-- 23 full-stack product, architecture, backend, data, contract, and QA skills
+- 26 full-stack product, architecture, backend, data, contract, and QA skills
 - 8 unmodified official GSAP skills, with upstream provenance and license
 
 The system supports both new applications and existing codebases.
 
 For substantial work, the intended operating model is:
 
-**understand → audit → document → propose → explain → approve → implement → verify**
+Use `software-change-planning` to inspect the project, resolve material decisions, plan and verify work inside the authorized scope.
 
-Small, low-risk changes can use a faster inspect → implement → verify path.
+For clear, local work, use the direct specialist. Use `frontend-master` for ambiguous UI work and `database-master` for ambiguous database work.
 
 ## What it is designed for
 
@@ -38,20 +38,14 @@ Small, low-risk changes can use a faster inspect → implement → verify path.
 
 ## Framework strategy
 
-The architecture is framework-aware rather than framework-hardcoded.
-
-First-class guidance exists for:
-
-- Next.js
-- Laravel
-
-The skills detect the actual project and prefer its native conventions.
+Detect the project's framework, engine, tools and infrastructure from evidence. Use technology-specific specialists for their applicable stack. PostgreSQL receives dedicated schema and operations coverage. MySQL, MariaDB, SQLite and other engines use the neutral database route.
 
 ## Skills
 
 ### Full-stack core
 
-- `fullstack-master`
+- `software-change-planning`
+- `fullstack-master` and `halalfrfr-master` are compatibility entrypoints.
 - `product-specification`
 - `solution-architecture`
 
@@ -65,6 +59,8 @@ The skills detect the actual project and prefer its native conventions.
 
 - `backend-architecture`
 - `data-architecture`
+- `database-master`
+- `postgres-operations`
 - `framework-integration`
 
 ### Full-stack QA
@@ -73,7 +69,6 @@ The skills detect the actual project and prefer its native conventions.
 
 ### Product direction
 
-- `halalfrfr-master`
 - `fullstack-architecture`
 - `project-intake-and-docs`
 - `refactor-existing-codebase`
@@ -152,7 +147,7 @@ Recommended global installation:
 
     pwsh ./scripts/setup.ps1
 
-The default installs all 52 skills into:
+The default installs all 55 skills into:
 
 `~/.agents/skills`
 
@@ -184,6 +179,7 @@ Resources inform decisions; they are not blindly injected into every task.
 
 See:
 
+- [Generated skill registry](docs/SKILL-REGISTRY.md)
 - `docs/ARCHITECTURE.md`
 - `docs/INSTALLATION.md`
 - `docs/RESOURCE_POLICY.md`

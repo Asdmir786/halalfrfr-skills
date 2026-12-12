@@ -5,7 +5,7 @@
 4. Propose architecture.
 5. Define data/auth/contracts.
 6. Define frontend/backend plan.
-7. Present approval brief.
+7. Present material decisions and get approval where applicable.
 8. Build foundation.
 9. Implement vertical slices.
 10. Verify critical flows.

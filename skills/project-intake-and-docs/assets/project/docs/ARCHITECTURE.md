@@ -31,11 +31,11 @@ Replace with the real system and trust boundaries.
 | Frontend | TBD | TBD | TBD | TBD |
 | API/backend | TBD | TBD | TBD | TBD |
 | Worker/scheduler | TBD | TBD | TBD | TBD |
-| PostgreSQL | TBD | TBD | TBD | TBD |
+| Data store | TBD | TBD | TBD | TBD |
 | Cache/queue | TBD | TBD | TBD | TBD |
 | Object storage | TBD | TBD | TBD | TBD |
 
-A Vercel frontend with a separately hosted NestJS or Laravel backend is valid; document API domains, CORS/session behavior, network paths, and deployment compatibility.
+When components deploy independently, document API domains, cross-origin and session behavior, network paths, deployment compatibility, recovery and operating responsibilities.
 
 ## Repository and Package Boundaries
 
@@ -70,7 +70,7 @@ Prefer a modular monolith until independent deployment/scaling/security/team bou
 
 ## Backend Architecture
 
-- framework: NestJS / Laravel / other
+- framework and runtime: record the actual project choices
 - module organization: TBD
 - transport/controller layer: TBD
 - application/use-case layer: TBD

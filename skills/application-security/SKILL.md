@@ -1,6 +1,6 @@
 ---
 name: application-security
-description: Threat-model, review, and harden web applications and SaaS products across Next.js, NestJS, Laravel, PostgreSQL, APIs, uploads, webhooks, dependencies, secrets, and infrastructure. Find real vulnerabilities, prioritize by exploitability and impact, and make scoped fixes with tests rather than security theater.
+description: Threat-model, review and harden application trust boundaries, authorization, uploads, webhooks, dependencies and deployment. Ground findings in scoped defensive evidence.
 metadata:
   family: halalfrfr
   version: "4.0.0"

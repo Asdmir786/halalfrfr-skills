@@ -1,6 +1,6 @@
 ---
 name: frontend-ui-engineering
-description: Production frontend implementation for React, Next.js, TypeScript, HTML, CSS, Tailwind, components, forms, interaction states, and responsive UI. Use when maintainable code must be built.
+description: Implement production UI in the detected stack, including components, forms, accessible interactions, responsive layout, and loading, empty and error states.
 ---
 
 # Frontend UI Engineering
@@ -101,6 +101,8 @@ If implementation reveals a genuine structural issue, resolve it deliberately ra
 
 ## Design Contract
 
+Before composing a meaningful UI change, apply the [initial visual quality check](../ai-slop-guard/references/implementation-quality.md). Resolve hierarchy, real data and copy, important states, and the reuse strategy up front. Check the actual visual result after implementation.
+
 When visual direction exists, preserve it.
 
 Coordinate with:
@@ -128,6 +130,8 @@ Do not split every element into a component.
 Do not place an entire page into one monolithic component when responsibilities clearly differ.
 
 ## React Render Logic
+
+Use this section for a detected React project.
 
 Keep render logic pure.
 
@@ -169,6 +173,8 @@ Do not add use client to large files merely to make one small interaction work.
 Do not apply Next.js-specific architecture to unrelated frameworks.
 
 ## TypeScript
+
+Use this section for a detected TypeScript project.
 
 Prefer useful explicit types at boundaries.
 
@@ -463,4 +469,3 @@ Check:
 references/implementation-checklist.md
 references/component-quality.md
 references/edge-states.md
-

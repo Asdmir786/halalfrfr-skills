@@ -9,6 +9,8 @@ description: Design and audit authentication, authorization, ownership, tenancy,
 ## Mission
 Keep identity and permission behavior explicit, backend-enforced, and consistent across product layers.
 
+Use auth-authorization-tenancy for deeper multi-tenant, cross-origin session, object-level permissions or plan entitlement checks. Keep authoritative permission and session semantics here.
+
 ## Principles
 - Authentication = who is the actor?
 - Authorization = may this actor perform this action on this resource?

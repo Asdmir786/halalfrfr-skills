@@ -205,7 +205,7 @@ foreach ($skillName in $expectedSkills) {
     $referenceMatches = @(
         [regex]::Matches(
             $content,
-            'references/[A-Za-z0-9._/-]+\.md'
+            '(?<![A-Za-z0-9./-])references/[A-Za-z0-9._/-]+\.md'
         ) |
         ForEach-Object {
             $_.Value
@@ -259,6 +259,9 @@ $requiredFiles = @(
     "CONTRIBUTING.md",
     "config/skill-set.json",
     "config/upstream-gsap.json",
+    "config/skill-ownership.json",
+    "docs/SKILL-REGISTRY.md",
+    "skills/software-change-planning/references/generated-skill-registry.md",
     "third-party/gsap-skills/LICENSE",
     "third-party/gsap-skills/NOTICE.md",
     ".github/workflows/validate.yml",

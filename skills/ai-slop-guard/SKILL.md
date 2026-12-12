@@ -1,6 +1,6 @@
 ---
 name: ai-slop-guard
-description: Detect and remove generic AI-generated visual, UX, component, dashboard, and copy patterns while preserving functionality and the approved product direction. Use for bland template-like UI, excessive cards/gradients/pills, fake metrics, generic text, weak hierarchy, or before final frontend approval. Integrates with Impeccable when installed.
+description: Prevent or remediate generic visual, UX, dashboard and product-copy patterns. Use for weak hierarchy, stale defaults, decorative UI, fake metrics, or focused visual critique.
 metadata:
   family: halalfrfr
   version: "4.0.0"
@@ -10,6 +10,8 @@ metadata:
 # AI Slop Guard
 
 Remove generic model defaults without replacing them with arbitrary personal taste.
+
+For initial frontend implementation, use the [focused implementation check](references/implementation-quality.md) before composing the surface. This entrypoint remains available for a dedicated visual quality or generic-UI review.
 
 ## Establish the Lane First
 
@@ -95,7 +97,7 @@ Do not redesign unrelated screens automatically.
 
 ## Impeccable Companion
 
-When Impeccable is installed, use it as an additional deterministic detector and critic:
+When Impeccable is installed, compatible and authorized for this task, it can provide an additional detector and critique. Use the direct evidence workflow if the launcher is unavailable.
 
 ```text
 /impeccable audit

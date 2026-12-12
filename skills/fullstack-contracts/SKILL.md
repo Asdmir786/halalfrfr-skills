@@ -16,6 +16,8 @@ Make frontend and backend implement the same product behavior from an explicit s
 - a frontend is replaced while backend behavior must remain;
 - public/integration contracts need audit.
 
+Use api-contracts for concrete HTTP, OpenAPI, pagination or webhook mechanics. Use validation-and-errors for validation and recovery across forms, internal logic, workers, configuration and constraints. This skill owns stable interaction semantics and compatibility.
+
 ## Contract contents
 Capture what callers rely on: operation purpose, transport, auth/authz expectations, input/output shape, validation/normalization semantics, stable errors/status, pagination/filter/sort, idempotency/concurrency when relevant, side effects, lifecycle transitions, and compatibility/versioning when relevant.
 

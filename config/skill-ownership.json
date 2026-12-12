@@ -1,0 +1,42 @@
+{
+  "owners": {
+    "Substantial change planning": "software-change-planning",
+    "System topology and preservation": "solution-architecture",
+    "Backend implementation boundaries": "backend-architecture",
+    "Data modeling and lifecycle": "data-architecture",
+    "Database intake and diagnostics routing": "database-master",
+    "PostgreSQL performance and operations": "postgres-operations",
+    "PostgreSQL schema and integrity": "postgres-data-modeling",
+    "Interfaces and compatibility": "fullstack-contracts",
+    "Validation and recovery": "validation-and-errors",
+    "Identity and resource access": "auth-and-authorization",
+    "Application threat model and hardening": "application-security",
+    "Frontend intake": "frontend-master",
+    "Frontend anti-template critique": "ai-slop-guard",
+    "Cross-layer behavior QA": "fullstack-qa",
+    "Release readiness": "testing-release-quality",
+    "Operations and recovery": "observability-operations"
+  },
+  "required": {
+    "fullstack-master": [
+      "software-change-planning"
+    ],
+    "halalfrfr-master": [
+      "software-change-planning"
+    ]
+  },
+  "optional": {
+    "ai-slop-guard": {
+      "impeccable": "Use rendered evidence and the standalone review if unavailable or execution is outside scope."
+    },
+    "database-master": {
+      "prisma-cli": "Use official Prisma CLI documentation matched to the project major.",
+      "prisma-client-api": "Use the official client docs matched to the project major.",
+      "prisma-database-setup": "Use version-matched Prisma database setup and driver docs.",
+      "prisma-upgrade-v7": "Verify installed and target majors using Prisma migration guides.",
+      "neon-postgres": "Use official Neon connectivity and pooling docs for an actual Neon project.",
+      "neon-postgres-egress-optimizer": "Correlate engine metrics and actual Neon usage and egress evidence.",
+      "neon-postgres-branches": "Use documented provider capabilities or production-like staging."
+    }
+  }
+}

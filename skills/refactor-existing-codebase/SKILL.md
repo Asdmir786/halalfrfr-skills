@@ -1,6 +1,6 @@
 ---
 name: refactor-existing-codebase
-description: Safely audit and refactor an existing, legacy, AI-generated, partially working, HTML/prototype, Next.js, NestJS, Laravel, or mixed codebase. Preserve approved behavior, contracts, data, and visual intent; establish tests and seams; migrate incrementally; and avoid big-bang rewrites.
+description: Plan and implement behavior-preserving refactors for legacy or evolving software using contracts, characterization tests and incremental changes.
 metadata:
   family: halalfrfr
   version: "4.0.0"

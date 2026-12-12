@@ -1,7 +1,7 @@
 # Approval Protocol
 
-## Required approval brief
-For planning-lane work present:
+## Brief for material decisions
+When further authorization is required, present the relevant details:
 1. What I found
 2. What I propose
 3. Frontend changes

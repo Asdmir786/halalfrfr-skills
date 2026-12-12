@@ -1,6 +1,6 @@
 ---
 name: project-intake-and-docs
-description: Create and maintain the eight-document project memory and AGENTS instructions for a new SaaS, dashboard, app, prototype conversion, or undocumented codebase. Use native Plan Mode for discovery, inspect evidence first, scaffold missing files, and keep them concise and current without making the user author technical documents.
+description: Capture useful project instructions, constraints, product requirements and architecture decisions in an existing or new repository.
 metadata:
   family: halalfrfr
   version: "4.0.0"
@@ -11,6 +11,8 @@ metadata:
 Create durable project memory without turning development into paperwork. The agent owns the structure and upkeep; the user provides product intent and approves material decisions.
 
 ## Permanent Project Memory
+
+Choose artifacts according to evidence gaps and repository conventions. The comprehensive scaffold is useful when the user requests it or the project needs that depth. Record technologies from actual decisions and infrastructure.
 
 Use these eight documents for substantial software:
 

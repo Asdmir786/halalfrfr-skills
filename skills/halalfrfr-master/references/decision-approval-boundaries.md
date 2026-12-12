@@ -10,7 +10,7 @@
 - semantic naming and normal validation;
 - reversible technical details with no material cost or product effect.
 
-## User approval normally required
+## Decisions to surface when outside the approved scope
 
 - product scope or user-visible behavior changes;
 - roles, permissions, retention, or deletion policy;
@@ -24,4 +24,4 @@
 
 ## Suggestions
 
-Do not implement unrelated improvements. Put them under a separate `Suggestions not implemented` section so the user can choose later.
+Keep the change within the authorized scope. Use the planner to surface consequential decisions when evidence or current authorization is insufficient.

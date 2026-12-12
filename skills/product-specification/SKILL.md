@@ -49,7 +49,7 @@ Substantial app: create/update only the useful subset of `docs/product/PRD.md`, 
 Give `solution-architecture` confirmed scope, assumptions, decisions, critical flows, constraints, acceptance criteria, and preservation requirements.
 
 ## Approval
-This skill does not approve implementation. Consequential unresolved product decisions must surface before architecture is locked. Final substantial-work approval belongs to `fullstack-master`.
+This skill does not approve implementation. Consequential unresolved product decisions must surface before architecture is locked. Use `software-change-planning` to resolve material decisions and follow applicable project approval requirements.
 
 ## Boundaries
 Do not choose databases/endpoints/frameworks, redesign UI, implement code, or create speculative documentation.

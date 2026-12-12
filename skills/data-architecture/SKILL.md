@@ -33,7 +33,7 @@ Turn product rules into durable data structures and lifecycle behavior while res
 Do not redesign a working schema just for naming aesthetics. Change shape only for product, integrity, performance, or maintainability value that justifies migration risk.
 
 ## Framework/ORM
-Use Prisma/Postgres, Laravel/Eloquent, or other detected tools natively. Specialized database skills may support this architecture layer.
+Use the detected engine, framework and data-access layer natively. For ambiguous operational routing, use database-master. Specialized database skills may support this architecture layer.
 
 ## Approval-worthy
 Destructive migrations, key/identity changes, ownership/tenancy changes, major relationships, retention/deletion changes, irreversible backfills.

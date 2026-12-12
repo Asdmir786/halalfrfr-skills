@@ -8,15 +8,15 @@ Let a coding agent build new full-stack web applications or materially improve e
 - audit existing apps before destructive change;
 - create only documentation that reduces rediscovery;
 - keep frontend/backend/data consistent through explicit contracts;
-- require approval before substantial/destructive implementation;
-- remain framework-aware rather than framework-hardcoded;
-- support Next.js and Laravel as first-class detected environments;
+- resolve consequential decisions and follow applicable authorization before destructive or out-of-scope actions;
+- use the detected language, framework and infrastructure;
+- use language- and framework-specific guidance when relevant;
 - reuse the existing frontend skill system;
 - explain/teach in context when requested.
 
 ## Architecture
 
-`fullstack-master`
+`software-change-planning`
 - `product-specification`
 - `solution-architecture`
 - `fullstack-contracts`
@@ -24,9 +24,11 @@ Let a coding agent build new full-stack web applications or materially improve e
 - `validation-and-errors`
 - `backend-architecture`
 - `data-architecture`
+- `database-master`
+- `postgres-operations`
 - `framework-integration`
 - `fullstack-qa`
-- existing `frontend-master` → existing 21 frontend skills
+- `frontend-master` for ambiguous UI work, direct specialists for focused requests
 
 ## Lanes
 
@@ -34,7 +36,7 @@ Let a coding agent build new full-stack web applications or materially improve e
 Small, local, low-risk work may proceed directly with verification.
 
 ### Planning lane
-New apps, major features, rebuilds, migrations, auth changes, destructive data changes, and large refactors require inspection, minimum useful docs, plan, approval, implementation, and verification.
+New apps, major features, rebuilds, migrations, auth changes, destructive data changes, and large refactors use inspection, minimal documentation, a plan, confirmation for material unapproved decisions, implementation, and verification.
 
 ## Design objective
 Autonomous inside approved boundaries; explicit approval before crossing consequential product, backend, data, contract, or destructive boundaries.

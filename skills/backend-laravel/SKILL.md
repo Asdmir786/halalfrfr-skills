@@ -1,6 +1,6 @@
 ---
 name: backend-laravel
-description: Build, review, or refactor a production Laravel API or application with current stable Laravel/PHP, Form Requests, Policies, Resources, actions/services, Eloquent, transactions, jobs, events, queues, testing, and secure integration with a Next.js frontend.
+description: Implement and review Laravel applications and APIs, including native requests, policies, resources, Eloquent, queues and tests.
 metadata:
   family: halalfrfr
   version: "4.0.0"

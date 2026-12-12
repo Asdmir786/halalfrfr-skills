@@ -1,6 +1,6 @@
 # Installation
 
-HalalFrFr Skills contains 44 frontend + full-stack skills and 8 official GSAP companion skills, for 52 skills in total.
+HalalFrFr Skills contains 47 frontend and full-stack skills and 8 official GSAP companion skills, for 55 skills in total.
 
 ## Recommended global setup
 

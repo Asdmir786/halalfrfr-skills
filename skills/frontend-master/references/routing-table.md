@@ -19,11 +19,11 @@ Use the smallest relevant set.
 | Screenshot/mockup implementation | visual-reference-to-code | visual-qa |
 | Extract existing visual system | extract-design-system | design-system-web |
 | Existing product redesign | redesign-existing-projects | audit-selected specialists |
-| Advanced GSAP/scroll motion | advanced-motion | frontend-performance |
+| Complex motion or scroll choreography | advanced-motion | Selected library APIs and frontend-performance when justified |
 | Three.js/R3F/WebGL | web-3d | frontend-performance |
 | Browser visual verification | visual-qa | task specialist |
-| Operational SaaS/dashboard UX | saas-dashboard-ux | frontend-master, design-system-web |
-| Generic AI-looking UI | ai-slop-guard | visual-qa, interface-polish |
+| Operational SaaS/dashboard UX | saas-dashboard-ux | design-system-web when reusable system rules are in scope |
+| Generic AI-looking UI | ai-slop-guard | Visual evidence or interface-polish for concrete issues |
 | Product microcopy and errors | product-copy-quality | saas-dashboard-ux |
 
 ## Routing Principle

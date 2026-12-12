@@ -1,6 +1,6 @@
 ---
 name: api-contracts
-description: Define, implement, and review stable API contracts between frontend, NestJS or Laravel backends, databases, webhooks, and external providers. Covers validation, response models, error codes, pagination, filtering, idempotency, versioning, OpenAPI, typed clients, CORS, retries, and contract tests.
+description: Implement HTTP, OpenAPI and webhook mechanics, including typed consumers, pagination, idempotency, retries, versioning and contract tests.
 metadata:
   family: halalfrfr
   version: "4.0.0"
@@ -10,6 +10,8 @@ metadata:
 # API Contracts
 
 An API contract is a product boundary, not a serialization of the database.
+
+Use fullstack-contracts for cross-transport boundary semantics. Use this skill for the HTTP, OpenAPI or webhook details of an applicable interface.
 
 ## Contract Layers
 

@@ -1,6 +1,6 @@
 ---
 name: postgres-data-modeling
-description: Design and review PostgreSQL schemas, relationships, tenant ownership, constraints, indexes, transactions, migrations, audit history, lifecycle, and Prisma or Laravel persistence. Use for greenfield data models, schema changes, performance, duplicate-prevention, and safe production migrations.
+description: Design PostgreSQL schemas, data types, integrity, indexes and tenant boundaries with compatible migrations, regardless of provider or access layer.
 metadata:
   family: halalfrfr
   version: "4.0.0"
@@ -10,6 +10,8 @@ metadata:
 # PostgreSQL Data Modeling
 
 Use the database to protect durable truth.
+
+Use postgres-operations for workload measurement, production migration mechanics and recovery. Select schema tools from evidence about the actual project. Use the [access layer](../database-master/references/access-layer.md) or [deployment](../database-master/references/deployment.md) reference when concrete driver or host restrictions matter.
 
 ## Start From Business Concepts
 
@@ -108,7 +110,7 @@ For production:
 
 Never run a destructive migration against production because an agent command suggested it.
 
-## Prisma and Laravel
+## Access Layer and Migrations
 
 Use the framework's migration system consistently. Do not mix `db push`-style shortcuts with production migration history without understanding drift.
 

@@ -9,6 +9,8 @@ description: Verify critical behavior across frontend, API, backend, auth, data,
 ## Mission
 Prove important product behavior works across layers after implementation/refactor. Complement existing frontend `visual-qa`; own cross-layer correctness rather than visual fidelity.
 
+Use testing-release-quality when the change also needs a release-readiness, deployment or rollback decision.
+
 ## Strategy
 Choose the cheapest test that proves meaningful risk:
 - unit for isolated rules;

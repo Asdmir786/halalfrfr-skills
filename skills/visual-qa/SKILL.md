@@ -107,6 +107,8 @@ Do not hide real layout problems by cropping the screenshot around them.
 
 ## First-Pass Review
 
+Use the [visual quality check](../ai-slop-guard/references/implementation-quality.md) to verify hierarchy, purposeful content, truthful metrics, workflow states and cues in the rendered UI.
+
 Inspect:
 
 - overall composition
@@ -400,4 +402,3 @@ references/screenshot-matrix.md
 references/visual-defect-taxonomy.md
 references/iteration-loop.md
 references/browser-checklist.md
-

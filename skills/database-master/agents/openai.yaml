@@ -1,0 +1,7 @@
+interface:
+  display_name: "Database Master"
+  short_description: "Routes database work by engine, workload, and environment"
+  default_prompt: "Use $database-master to identify the database stack and plan the safest relevant investigation or change."
+
+policy:
+  allow_implicit_invocation: true

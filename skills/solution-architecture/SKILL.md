@@ -26,6 +26,8 @@ Translate product requirements into a coherent full-stack design with explicit f
 7. Treat data migrations, auth changes, public contract changes, and destructive rewrites as high risk.
 8. Make reversibility and blast radius explicit.
 
+Use [topology decisions](references/topology-decisions.md) for topology and technology comparisons. Use fullstack-architecture for integration details after the project chooses a shape.
+
 ## Workflow
 ### 1. Classify
 New vs existing, local vs substantial, and preserve/refactor/replace/migrate.
@@ -46,7 +48,7 @@ Update only what helps: `SYSTEM.md`, `FRONTEND.md`, `BACKEND.md`, `DATA-MODEL.md
 Frontend → existing `frontend-master`; backend → `backend-architecture`; data → `data-architecture`; contracts → `fullstack-contracts`; auth → `auth-and-authorization`; errors → `validation-and-errors`; verification → `fullstack-qa`.
 
 ## Approval
-For substantial work, return preservation boundaries, risks, assumptions, and phases to `fullstack-master`. Do not begin substantial implementation merely because architecture exists.
+For substantial work, use software-change-planning to present preservation boundaries, risks, assumptions, phases, and material decisions. Follow the user's authorized scope.
 
 ## Completion
 Ownership, dependencies, contracts, risks, framework conventions, and incremental implementation path are clear.

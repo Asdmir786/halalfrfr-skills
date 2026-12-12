@@ -1,6 +1,6 @@
 ---
 name: dependency-freshness
-description: Select, install, and upgrade current stable compatible versions for TypeScript, React, Next.js, Tailwind, ESLint, Node, NestJS, Laravel, Prisma, and other dependencies. Verify official release and compatibility data, prefer active LTS runtimes, pin/lock versions, review migrations, security, and regressions, and never upgrade blindly.
+description: Check compatible and supported dependency versions, upgrades, advisories, migration requirements and regressions for the detected stack.
 metadata:
   family: halalfrfr
   version: "4.0.0"
