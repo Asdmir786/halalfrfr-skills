@@ -274,11 +274,81 @@
       "category": "specialist",
       "name": "postgres-operations",
       "layer": "fullstack"
+    },
+    {
+      "category": "official-impeccable",
+      "name": "impeccable",
+      "layer": "frontend"
+    },
+    {
+      "category": "official-prisma",
+      "name": "prisma-cli",
+      "layer": "fullstack"
+    },
+    {
+      "category": "official-prisma",
+      "name": "prisma-client-api",
+      "layer": "fullstack"
+    },
+    {
+      "category": "official-prisma",
+      "name": "prisma-database-setup",
+      "layer": "fullstack"
+    },
+    {
+      "category": "official-prisma",
+      "name": "prisma-orm-setup",
+      "layer": "fullstack"
+    },
+    {
+      "category": "official-vercel",
+      "name": "vercel-react-best-practices",
+      "layer": "frontend"
+    },
+    {
+      "category": "official-vercel",
+      "name": "vercel-composition-patterns",
+      "layer": "frontend"
+    },
+    {
+      "category": "official-vercel",
+      "name": "web-design-guidelines",
+      "layer": "frontend"
+    },
+    {
+      "category": "official-vercel",
+      "name": "writing-guidelines",
+      "layer": "frontend"
+    },
+    {
+      "category": "official-shadcn",
+      "name": "shadcn",
+      "layer": "frontend"
+    },
+    {
+      "category": "companion",
+      "name": "code-simplifier",
+      "layer": "fullstack"
+    },
+    {
+      "category": "companion",
+      "name": "security-review",
+      "layer": "fullstack"
+    },
+    {
+      "category": "companion",
+      "name": "skill-scanner",
+      "layer": "fullstack"
+    },
+    {
+      "category": "companion",
+      "name": "find-bugs",
+      "layer": "fullstack"
     }
   ],
-  "frontendSkillCount": 29,
+  "frontendSkillCount": 35,
   "version": 1,
   "package": "halalfrfr-skills",
-  "canonicalSkillCount": 55,
-  "fullstackSkillCount": 26
+  "canonicalSkillCount": 69,
+  "fullstackSkillCount": 34
 }

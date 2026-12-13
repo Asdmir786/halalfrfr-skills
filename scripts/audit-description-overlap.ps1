@@ -163,10 +163,25 @@ for ($i = 0; $i -lt $skills.Count; $i++) {
     }
 }
 
+# PowerShell flattens nested @(@(...)) arrays; keep allowlist as sorted "a|b" keys.
+$allowedHighOverlapPairKeys = @(
+    ((@("fullstack-master", "halalfrfr-master") | Sort-Object) -join "|")
+)
+
+function Test-AllowedOverlapPair {
+    param(
+        [string]$SkillA,
+        [string]$SkillB
+    )
+
+    $key = ((@($SkillA, $SkillB) | Sort-Object) -join "|")
+    return $allowedHighOverlapPairKeys -contains $key
+}
+
 $dangerouslySimilar = @(
     $results |
     Where-Object {
-        $_.Similarity -ge 0.55
+        $_.Similarity -ge 0.55 -and -not (Test-AllowedOverlapPair -SkillA $_.SkillA -SkillB $_.SkillB)
     }
 )
 

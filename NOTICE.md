@@ -23,3 +23,20 @@ The MIT License in this repository applies to the original repository content fo
 ## Official GSAP skills
 
 The eight `skills/gsap-*` directories contain unmodified official skills from [greensock/gsap-skills](https://github.com/greensock/gsap-skills), copyright (c) 2026 GreenSock, distributed under the MIT License. The upstream license is included in `third-party/gsap-skills/LICENSE`. See `config/upstream-gsap.json` for the pinned revision and file fingerprints.
+
+## Other pinned upstream skills
+
+Additional third-party skills are vendored under `skills/` with provenance in `config/upstream-skills.json`:
+
+| Source id | Upstream | License folder |
+| --- | --- | --- |
+| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `third-party/impeccable/` |
+| `prisma-skills` | [prisma/skills](https://github.com/prisma/skills) | `third-party/prisma-skills/` |
+| `vercel-agent-skills` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `third-party/vercel-agent-skills/` |
+| `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | `third-party/shadcn/` |
+| `code-simplifier` | Seeded companion (Anthropic-derived) | `third-party/code-simplifier/` |
+| `security-review` | Seeded companion (OWASP-derived references) | `third-party/security-review/` |
+| `skill-scanner` | Seeded companion | `third-party/skill-scanner/` |
+| `find-bugs` | Seeded companion | `third-party/find-bugs/` |
+
+Impeccable platform engine binaries are intentionally not committed; installers and users download them locally with `npx impeccable update`.

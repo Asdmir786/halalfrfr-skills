@@ -63,11 +63,25 @@ $expectedSkills = @(
 
 # Keep bundled official instructions intact, including upstream descriptions.
 $upstreamLockPath = Join-Path $repoRoot "config/upstream-gsap.json"
-$upstreamSkillNames = @()
+$upstreamSkillsLockPath = Join-Path $repoRoot "config/upstream-skills.json"
+$upstreamCategories = @(
+    "official-gsap",
+    "official-impeccable",
+    "official-prisma",
+    "official-vercel",
+    "official-shadcn",
+    "companion"
+)
+$upstreamSkillNames = @(
+    $config.skills |
+    Where-Object { $_.category -in $upstreamCategories } |
+    ForEach-Object { $_.name } |
+    Sort-Object
+)
 
 if (Test-Path $upstreamLockPath) {
     $upstreamLock = Get-Content $upstreamLockPath -Raw | ConvertFrom-Json
-    $upstreamSkillNames = @(
+    $gsapSkillNames = @(
         $config.skills |
         Where-Object { $_.category -eq "official-gsap" } |
         ForEach-Object { $_.name } |
@@ -80,7 +94,7 @@ if (Test-Path $upstreamLockPath) {
         Sort-Object
     )
     $expectedUpstreamPaths = @(
-        $upstreamSkillNames | ForEach-Object { "skills/$_/SKILL.md" }
+        $gsapSkillNames | ForEach-Object { "skills/$_/SKILL.md" }
     )
 
     if (($lockedSkillPaths -join "`n") -ne ($expectedUpstreamPaths -join "`n")) {
@@ -105,6 +119,54 @@ if (Test-Path $upstreamLockPath) {
 }
 else {
     Add-ValidationError "Missing config/upstream-gsap.json"
+}
+
+if (Test-Path $upstreamSkillsLockPath) {
+    $upstreamSkillsLock = Get-Content $upstreamSkillsLockPath -Raw | ConvertFrom-Json
+    $lockedExtraNames = @(
+        foreach ($source in @($upstreamSkillsLock.sources)) {
+            foreach ($skill in @($source.skills)) {
+                $skill.name
+            }
+        }
+    ) | Sort-Object
+    $configuredExtraNames = @(
+        $config.skills |
+        Where-Object { $_.category -in @("official-impeccable", "official-prisma", "official-vercel", "official-shadcn", "companion") } |
+        ForEach-Object { $_.name } |
+        Sort-Object
+    )
+    if (($lockedExtraNames -join "`n") -ne ($configuredExtraNames -join "`n")) {
+        Add-ValidationError "upstream-skills provenance does not match the configured third-party skill inventory."
+    }
+
+    foreach ($source in @($upstreamSkillsLock.sources)) {
+        $noticePath = Join-Path $repoRoot "third-party/$($source.id)/NOTICE.md"
+        if (-not (Test-Path -LiteralPath $noticePath -PathType Leaf)) {
+            Add-ValidationError "Missing third-party notice: third-party/$($source.id)/NOTICE.md"
+        }
+        $licensePath = Join-Path $repoRoot "third-party/$($source.id)/LICENSE"
+        if (-not (Test-Path -LiteralPath $licensePath -PathType Leaf)) {
+            Add-ValidationError "Missing third-party license: third-party/$($source.id)/LICENSE"
+        }
+
+        foreach ($skill in @($source.skills)) {
+            foreach ($file in @($skill.files)) {
+                $filePath = Join-Path $repoRoot $file.path
+                if (-not (Test-Path -LiteralPath $filePath -PathType Leaf)) {
+                    Add-ValidationError "Missing upstream-skills file: $($file.path)"
+                    continue
+                }
+                $fingerprint = Get-NormalizedTextFingerprint -Path $filePath
+                if ($fingerprint.SHA256 -ne $file.sha256) {
+                    Add-ValidationError "Upstream-skills content differs from pin: $($file.path)"
+                }
+            }
+        }
+    }
+}
+else {
+    Add-ValidationError "Missing config/upstream-skills.json"
 }
 
 $actualSkills = @(
@@ -188,12 +250,15 @@ foreach ($skillName in $expectedSkills) {
         continue
     }
 
-    $description = $descriptionMatch.Groups[1].Value.Trim()
+    $description = $descriptionMatch.Groups[1].Value.Trim().Trim('"')
     $descriptionLength = $description.Length
 
-    $totalDescriptionCharacters += $descriptionLength
+    $isUpstreamSkill = $skillName -in $upstreamSkillNames
+    if (-not $isUpstreamSkill) {
+        $totalDescriptionCharacters += $descriptionLength
+    }
 
-    $descriptionLimit = if ($skillName -in $upstreamSkillNames) { 600 } else { 360 }
+    $descriptionLimit = if ($isUpstreamSkill) { 800 } else { 360 }
     if ($descriptionLength -gt $descriptionLimit) {
         Add-ValidationError "Description exceeds $descriptionLimit chars: $skillName"
     }
@@ -259,17 +324,21 @@ $requiredFiles = @(
     "CONTRIBUTING.md",
     "config/skill-set.json",
     "config/upstream-gsap.json",
+    "config/upstream-skills.json",
     "config/skill-ownership.json",
     "docs/SKILL-REGISTRY.md",
     "skills/software-change-planning/references/generated-skill-registry.md",
     "third-party/gsap-skills/LICENSE",
     "third-party/gsap-skills/NOTICE.md",
     ".github/workflows/validate.yml",
+    ".github/workflows/update-upstream-skills.yml",
     "scripts/check.ps1",
     "scripts/install.ps1",
     "scripts/setup.ps1",
     "scripts/uninstall.ps1",
     "scripts/sync-all.ps1",
+    "scripts/sync-upstream-skills.ps1",
+    "scripts/lib/upstream-common.ps1",
     "scripts/sync-resource-intelligence.ps1",
     "scripts/sync-skill-registry.ps1",
     "scripts/audit-description-overlap.ps1",

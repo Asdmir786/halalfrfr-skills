@@ -1,0 +1,106 @@
+name: Update upstream skills
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: update-upstream-skills
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Detect upstream drift
+        id: check
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = "Continue"
+          & ./scripts/sync-upstream-skills.ps1 -CheckOnly
+          $code = $LASTEXITCODE
+          if ($code -eq 2) {
+            "changed=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          }
+          elseif ($code -eq 0) {
+            "changed=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          }
+          else {
+            throw "sync-upstream-skills.ps1 -CheckOnly failed with exit code $code"
+          }
+
+      - name: Apply upstream updates
+        if: steps.check.outputs.changed == 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = "Continue"
+          & ./scripts/sync-upstream-skills.ps1 -Update
+          $code = $LASTEXITCODE
+          if ($code -notin 0, 2) {
+            throw "sync-upstream-skills.ps1 -Update failed with exit code $code"
+          }
+          & ./scripts/sync-all.ps1
+          $ErrorActionPreference = "Stop"
+          & ./scripts/validate-repo.ps1
+
+      - name: Commit and push updates
+        if: steps.check.outputs.changed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet && git diff --cached --quiet; then
+            echo "### Upstream skills" >> "$GITHUB_STEP_SUMMARY"
+            echo "Drift detected but worktree stayed clean after sync." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          CHANGED=$(git diff --cached --name-only | tr '\n' ' ')
+          git commit -m "$(cat <<EOF
+          chore: update pinned upstream skills
+
+          Automated refresh from scheduled upstream sync.
+          Changed paths: ${CHANGED}
+          EOF
+          )"
+          git push origin HEAD:main
+
+          {
+            echo "### Upstream skills updated"
+            echo
+            echo "Pushed commit \`$(git rev-parse --short HEAD)\` to \`main\`."
+            echo
+            echo "Changed files:"
+            echo
+            git show --name-only --pretty=format: HEAD | sed '/^$/d' | sed 's/^/- /'
+            echo
+            echo "Local machines: \`git pull --ff-only\` in this repo, then \`pwsh ./scripts/setup.ps1\`."
+            echo "For Impeccable engine binaries, also run \`npx impeccable update\` after install."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Summarize no-op
+        if: steps.check.outputs.changed != 'true'
+        shell: bash
+        run: |
+          {
+            echo "### Upstream skills"
+            echo
+            echo "No upstream updates detected."
+          } >> "$GITHUB_STEP_SUMMARY"

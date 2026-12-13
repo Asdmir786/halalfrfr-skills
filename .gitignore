@@ -11,3 +11,10 @@ coverage/
 Thumbs.db
 
 .audit/
+
+# Impeccable / native engine binaries (downloaded locally via impeccable update)
+**/*.exe
+**/*.dll
+**/*.dylib
+**/*.so
+skills/impeccable/scripts/bin/

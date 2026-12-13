@@ -1,0 +1,1194 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "impeccable",
+      "kind": "github",
+      "repository": "pbakaus/impeccable",
+      "license": "Apache-2.0",
+      "pin": "skill-v4.13.11",
+      "resolvedSha": "d1820ca390ed5b71e9368bedfff946e2848848dd",
+      "releaseTagPrefix": "skill-v",
+      "exclude": [
+        "scripts/bin/**",
+        "**/*.exe",
+        "**/*.dll",
+        "**/*.dylib",
+        "**/*.so"
+      ],
+      "notice": "# Impeccable\n\nSource: https://github.com/pbakaus/impeccable\n\nPinned via skill release tags (`skill-v*`). Skill documents and launcher scripts are vendored without platform engine binaries. After install, run `npx impeccable update` (or the bundled launcher) so the engine downloads into the local cache.\n\nLicense: Apache License 2.0 — see `LICENSE` in this directory.\n",
+      "skills": [
+        {
+          "name": "impeccable",
+          "sourcePath": ".agents/skills/impeccable",
+          "licenseSource": "LICENSE",
+          "files": [
+            {
+              "path": "skills/impeccable/agents/impeccable_asset_producer.toml",
+              "sha256": "4DBDB0CFDC2466961DA6B22D200F3EC7BF8BB47C27448A2E6E3C03CDBF589831"
+            },
+            {
+              "path": "skills/impeccable/agents/impeccable_documenter.toml",
+              "sha256": "4DF1E09FEAE14414EDB13C7C49B19B11861DBACBA16426E93A828F700DFBADA5"
+            },
+            {
+              "path": "skills/impeccable/agents/impeccable_finish_reviewer.toml",
+              "sha256": "0688C1C01766347D67037553D613076648DADCA36E7B523F52E45FB260ACE8A8"
+            },
+            {
+              "path": "skills/impeccable/agents/impeccable_manual_edit_applier.toml",
+              "sha256": "44347268BA592E436CA3A2362A81EDC40C61AEEF67CB3E9A3CB0E20F50967BC8"
+            },
+            {
+              "path": "skills/impeccable/agents/impeccable_motion_reviewer.toml",
+              "sha256": "0067E7D3C4F52E8FF51EC94B960E2BED3917FACDEFEE1FF91A4F1471FBD158B8"
+            },
+            {
+              "path": "skills/impeccable/agents/openai.yaml",
+              "sha256": "CE9967AD70F99CF04456F3347C266723C2FBBB600267D10A822B7CD20562C321"
+            },
+            {
+              "path": "skills/impeccable/reference/adapt.md",
+              "sha256": "FA68E46B9D163923717DA6B3826782DED4A4D32434553994B5DD10BDF08D7399"
+            },
+            {
+              "path": "skills/impeccable/reference/adapt.native.md",
+              "sha256": "2455A2613E1FA29B986521C73CBAD9424CCDA70EF6CBE505779DBCA5E16272A2"
+            },
+            {
+              "path": "skills/impeccable/reference/android.md",
+              "sha256": "43780ABCF10AC12A569D98001AE38AF2B337727A0F7CE66268246AC1D54B5D34"
+            },
+            {
+              "path": "skills/impeccable/reference/animate.md",
+              "sha256": "E9309714D669E197E953FF0E6D62D707D8F4BCFE17772CCAD50A2DA37D4C1BE1"
+            },
+            {
+              "path": "skills/impeccable/reference/audit.md",
+              "sha256": "2A6E4065324CF78AC8AB1AE70F50475BF557253EB8AB571479E8F945578DB256"
+            },
+            {
+              "path": "skills/impeccable/reference/audit.native.md",
+              "sha256": "03680C420E8398808FB36DC4F89FAB408819F3721BF70868A1CCF75A75C055D9"
+            },
+            {
+              "path": "skills/impeccable/reference/bolder.md",
+              "sha256": "E8B19038CF77F744939B7052AA861F703E55207F507E9F180F0A6E5BC31E28F7"
+            },
+            {
+              "path": "skills/impeccable/reference/clarify.md",
+              "sha256": "173DD66ABE65633910DCB04A51F40D6FF2A793F87088F022A02FC4CAD24DD133"
+            },
+            {
+              "path": "skills/impeccable/reference/colorize.md",
+              "sha256": "BC5F71F1129D0F2C310D913D07C8DC609A1D25644121BD78C308F42D52A0B9E9"
+            },
+            {
+              "path": "skills/impeccable/reference/component-review.md",
+              "sha256": "10489E5265E49A4EF2737CD0E674C149ED41E1F703EFE922E53EA3C91E833427"
+            },
+            {
+              "path": "skills/impeccable/reference/craft-floor.md",
+              "sha256": "AF89BF8E7209A4B35DEC426CCAB416CAB543BD84740B729C42C10E309A6999BC"
+            },
+            {
+              "path": "skills/impeccable/reference/craft.md",
+              "sha256": "9205E222BC6565B37FB504CEEC93233C2D2A456802B69D16E6B1C44723907C4C"
+            },
+            {
+              "path": "skills/impeccable/reference/critique-rubric.md",
+              "sha256": "BA070404E3F61C62B40C25A5D096B803825408DE12A0FBB559B1587C89692866"
+            },
+            {
+              "path": "skills/impeccable/reference/critique.md",
+              "sha256": "FDB3BFCB8620895B112ED39D9B7096F1CA4471C4BDC0FC2F60CCE132DB1FB7EB"
+            },
+            {
+              "path": "skills/impeccable/reference/degraded/asset-producer.md",
+              "sha256": "CF726CE0C7DD1005078FBF560745D4114AFE363319648CC9DE42D1536370D117"
+            },
+            {
+              "path": "skills/impeccable/reference/degraded/documenter.md",
+              "sha256": "5A175082E1357B20CBF25C965E18B520700AA441D9FDB76757CC43FC590B9305"
+            },
+            {
+              "path": "skills/impeccable/reference/degraded/finish-reviewer.md",
+              "sha256": "905E318D3664BAAE7AC01AFA8D52446E8E9AFF92ED549A582CD71F6569411AE9"
+            },
+            {
+              "path": "skills/impeccable/reference/degraded/manual-edit-applier.md",
+              "sha256": "B154F8C87B6B9FB824CCB37691ACF2E08F8AAB5E554317736D11089B169FE179"
+            },
+            {
+              "path": "skills/impeccable/reference/degraded/motion-reviewer.md",
+              "sha256": "363003CD992724ABDEC08C30D54E79E33829D1938B5F875A7770BE98D15E043F"
+            },
+            {
+              "path": "skills/impeccable/reference/delight.md",
+              "sha256": "098A891028CE59C212B747D3C70468DD750AFF7053A703D1336045ED31E0DA7C"
+            },
+            {
+              "path": "skills/impeccable/reference/distill.md",
+              "sha256": "DCF3B5CCF15D5D048114291129685FAF9639D15F4DEF15AB0A68E4ACDC1EF94A"
+            },
+            {
+              "path": "skills/impeccable/reference/doctor.md",
+              "sha256": "2D9D59BDDB5CC675339F7558232414D2DCB89770C046B2E1F2A24C90D2E1204A"
+            },
+            {
+              "path": "skills/impeccable/reference/document.md",
+              "sha256": "B702EAB1469DB230242C0DBA3A59C60E8784283F2596E8E591ACA60AB329F223"
+            },
+            {
+              "path": "skills/impeccable/reference/extract.md",
+              "sha256": "5477AE97189E5C1236CEE71A25A5AE50014429A5A2E6DA28355C8021A6CDEDDD"
+            },
+            {
+              "path": "skills/impeccable/reference/generate.md",
+              "sha256": "CD40ECC22CA35A44A48766013B13953A2B99F0C5C7E8548412ED3524C13DE700"
+            },
+            {
+              "path": "skills/impeccable/reference/harden.md",
+              "sha256": "4167EB7FC456CDFE09FF0AC2DBCB5E59CEE57E590137AAB6CC8EC08AAFB6D775"
+            },
+            {
+              "path": "skills/impeccable/reference/hooks.md",
+              "sha256": "530E32AE1582363AE3D77ED292C1BD9D6CCDA23C09C37E75CB5F1B3AC8A2A81D"
+            },
+            {
+              "path": "skills/impeccable/reference/init.md",
+              "sha256": "E4C8D238994978B49D2A57071A473127BA9CF7804E59892C230AEF028BA487F0"
+            },
+            {
+              "path": "skills/impeccable/reference/ios.md",
+              "sha256": "40C87038B5F75147A5952A96237ACF312A327BF70C1BCD8E0A5F064625AE9668"
+            },
+            {
+              "path": "skills/impeccable/reference/layout.md",
+              "sha256": "0BC7D7971B3EDF2ACD0580E847458DC6D84129D90715B452799ACE3BED815C7C"
+            },
+            {
+              "path": "skills/impeccable/reference/live-setup.md",
+              "sha256": "13096BC58E6ED3E074FFD55CB6113F4EB7C0C12C50903AA4E71A7B5E225A354D"
+            },
+            {
+              "path": "skills/impeccable/reference/live.md",
+              "sha256": "44316D1AAE634701F6A301020A041E53E7F8CB0E5D179F279BC667E8A44036F0"
+            },
+            {
+              "path": "skills/impeccable/reference/mode-operate.md",
+              "sha256": "7A52DD7A94EE75F6AE89542C86A1B6E1D306812B16E0D9DBF12D4ACAD44D148B"
+            },
+            {
+              "path": "skills/impeccable/reference/mode-persuade.md",
+              "sha256": "21E78C8A77BADB3F83290CD4577ED3B24BD4DD3B57136D7DA75733D4F3EE9AC0"
+            },
+            {
+              "path": "skills/impeccable/reference/mode-read.md",
+              "sha256": "A569989E6A3D6453B4C45E9474E162A15CC54E11732AC6BAA7990A6E7CCCC0B5"
+            },
+            {
+              "path": "skills/impeccable/reference/new-work-comp.md",
+              "sha256": "2B7E988B3E77EDFD5DD5FD0C23FEA04798DF3EC1E34F9F19123857F870AAE0B3"
+            },
+            {
+              "path": "skills/impeccable/reference/new-work-world.md",
+              "sha256": "6A8D359469E548FA2678DFE5998513279333F165F427756682106B147FC76FDB"
+            },
+            {
+              "path": "skills/impeccable/reference/new-work.md",
+              "sha256": "A4C130C1E8208C3135426C0E19FFE1D07BE1D563C83A67D545F896681557D8D1"
+            },
+            {
+              "path": "skills/impeccable/reference/onboard.md",
+              "sha256": "FDE093391D5B8CE6A68C99C60BE993F14486EC6BE0BC12415FDC93B39C56C192"
+            },
+            {
+              "path": "skills/impeccable/reference/operate.md",
+              "sha256": "66DB3C97508195074F8DBAEE1BF964DC69424C99D3D0AC2B65BC8CEAC966E37F"
+            },
+            {
+              "path": "skills/impeccable/reference/optimize.md",
+              "sha256": "092C85E5A644E6E528AAFF0F341EE1ED57E012C195162FEF0A5FC97605F9BB73"
+            },
+            {
+              "path": "skills/impeccable/reference/overdrive.md",
+              "sha256": "AD0465DF104431974D2CCA39A910C84C72AFAD3ADDB1DDD4C8BF418DFFDB653C"
+            },
+            {
+              "path": "skills/impeccable/reference/polish.md",
+              "sha256": "447C77B2B623B9A59C40E8DF5C6C4E5FAAF80CEC17295BE9099D9C8D9C37F851"
+            },
+            {
+              "path": "skills/impeccable/reference/quieter.md",
+              "sha256": "E3BFCB08302CF14347F2A09DE6460B1EC8DF12DBF2C7D8474BEDE9A159298C3A"
+            },
+            {
+              "path": "skills/impeccable/reference/region-map.md",
+              "sha256": "778CEDC9199B407D3E23FA1041E38D548B00B1101A33517AA2A2EB299F9D0EDC"
+            },
+            {
+              "path": "skills/impeccable/reference/routing.md",
+              "sha256": "FCD398B3E342D116DC28954CD57013B092D54EA5D193505990555B642EA35A5C"
+            },
+            {
+              "path": "skills/impeccable/reference/shape.md",
+              "sha256": "E037E5165C316255FDE107DADFBDD34AAF9064941C751A066BF57014D48E2317"
+            },
+            {
+              "path": "skills/impeccable/reference/typeset.md",
+              "sha256": "F943B43E009CEDB13E97AB3C44049950B905B36B4325CFEFC2155EA810D1B626"
+            },
+            {
+              "path": "skills/impeccable/reference/visualize.md",
+              "sha256": "AC820F7A2AE6529EA766624278981132A35E2C268284C76E7738A9B15537DF11"
+            },
+            {
+              "path": "skills/impeccable/scripts/command-metadata.json",
+              "sha256": "C6DCBEED7F13152205CA022C8F24D08683770835083F0A7325261C1C2D5F215C"
+            },
+            {
+              "path": "skills/impeccable/scripts/data/font-index-failures.json",
+              "sha256": "835F19A0A3812F3652DD6979A2CE5597F654FD01F26E1B420B92D5F42B997CE4"
+            },
+            {
+              "path": "skills/impeccable/scripts/data/font-index.json",
+              "sha256": "47EDBDFAF27073C47033D1AC7DFEE881BE49E2DCBDA7671D1157300481DDE6DA"
+            },
+            {
+              "path": "skills/impeccable/scripts/engine-checksums.txt",
+              "sha256": "EFC5BC34E89DD56A1E292DBB75C543C3B9EF5804EF831A4EDC614BF866A2EC05"
+            },
+            {
+              "path": "skills/impeccable/scripts/impeccable",
+              "sha256": "417CB5FA7833DA0C4E5342A5B7EE50DF9E6EDA406983F4410EFF88AC3EC57F1A"
+            },
+            {
+              "path": "skills/impeccable/scripts/impeccable.cmd",
+              "sha256": "1C80AA3982381ADFE70C2F1FE97E8709124242A977A62D41ACBBFE211C66A684"
+            },
+            {
+              "path": "skills/impeccable/scripts/live-browser-dom.js",
+              "sha256": "4B379AFF87CE0F485008A2B6A0DC711D00A869F5CF0EC2459279D6364FBF0C9E"
+            },
+            {
+              "path": "skills/impeccable/scripts/live-browser-ignores.js",
+              "sha256": "BA8905AB865FDE5162E34FC17EB80EBA26CC990B319B14A6EED6CA89FD491897"
+            },
+            {
+              "path": "skills/impeccable/scripts/live-browser-session.js",
+              "sha256": "E042339A54D4521FC47555B602013ED5B51410EC9D7D8878D99A526F5F237F68"
+            },
+            {
+              "path": "skills/impeccable/scripts/live-browser.js",
+              "sha256": "32D7E87A6ED29AFA8A46A08E086268AD20894BA9F838CF4DA6FA9B1AA71B6A8B"
+            },
+            {
+              "path": "skills/impeccable/scripts/modern-screenshot.umd.js",
+              "sha256": "BB36665889124A0B6E15F16045265737449C3BDCF2712CDB08AF3CFA01563E2B"
+            },
+            {
+              "path": "skills/impeccable/scripts/VERSION",
+              "sha256": "C1E40ADD794A52B012EAD4401C354662B2EAEA818EAB9CBC5806ED88FF10ABB9"
+            },
+            {
+              "path": "skills/impeccable/SKILL.md",
+              "sha256": "DB67462EFC8B96DF51F99ED37BDD4587A35E9B52AC387979D0D1C4C50FC59E49"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prisma-skills",
+      "kind": "github",
+      "repository": "prisma/skills",
+      "license": "MIT",
+      "pin": "4d24bca610f6abe794a3f973c906d1fa0526a366",
+      "resolvedSha": "4d24bca610f6abe794a3f973c906d1fa0526a366",
+      "track": "HEAD",
+      "notice": "# Prisma skills\n\nSource: https://github.com/prisma/skills\n\nOfficial Prisma agent skills. `prisma-database-setup` may be a compatibility stub that defers to `prisma-orm-setup`.\n\nLicense: MIT — see `LICENSE` in this directory.\n",
+      "skills": [
+        {
+          "name": "prisma-cli",
+          "sourcePath": "prisma-cli",
+          "licenseSource": "LICENSE",
+          "files": [
+            {
+              "path": "skills/prisma-cli/references/agent-safety.md",
+              "sha256": "66F06B408C2D4A7D0E950A4DD23565C0227F58ACD80751F18D7DFBFFC9685526"
+            },
+            {
+              "path": "skills/prisma-cli/references/complete.md",
+              "sha256": "75C24FBD44500C356998D57215EBDF4BA593A5CB90C2DF6FEA8C688A4901A056"
+            },
+            {
+              "path": "skills/prisma-cli/references/db-execute.md",
+              "sha256": "2CD76D47F204A71C635154400617BC94BF014E588E8FF506F2A095F9F6B0E253"
+            },
+            {
+              "path": "skills/prisma-cli/references/db-pull.md",
+              "sha256": "3C446EF9F3E76EE471AB2384CDE7998FDAFF86B8EFA42378EF8CC585DEDDEDD9"
+            },
+            {
+              "path": "skills/prisma-cli/references/db-push.md",
+              "sha256": "51D5B4AFA8F79107E4E893C3DE571D23645C8A4A012D78971CB16E316FB40DB5"
+            },
+            {
+              "path": "skills/prisma-cli/references/db-seed.md",
+              "sha256": "C86060E141749E46A490B42F8BF6CB6F3ABFB1394B71E72D1581B4735F0102BB"
+            },
+            {
+              "path": "skills/prisma-cli/references/debug.md",
+              "sha256": "14F7D956EBD86B874F9BEA051C07F828BAB8AC1020CD440EB8EC89CF64DFFDD6"
+            },
+            {
+              "path": "skills/prisma-cli/references/dev.md",
+              "sha256": "DBB420492BBD8276CE21CE88CB080F05F9A6591DEDBED3DB0956E7F095710F96"
+            },
+            {
+              "path": "skills/prisma-cli/references/format.md",
+              "sha256": "9943B440CF4D576B552E1732E296482D761E2C0AE1E7456B97630ADD2918A05F"
+            },
+            {
+              "path": "skills/prisma-cli/references/generate.md",
+              "sha256": "85C801290339E9AD1AA110CC9879ABBFAB31E998536C14AE8C810AB4CFDF6B9B"
+            },
+            {
+              "path": "skills/prisma-cli/references/init.md",
+              "sha256": "EDD87B6701170E55A62490418D0423104D0600AF1FFD285D506CA68AE1549D7E"
+            },
+            {
+              "path": "skills/prisma-cli/references/mcp.md",
+              "sha256": "761FA4B6D828F2E871D2D058CCFE6B1D5AD29329327420AFDE98CF244BBFD953"
+            },
+            {
+              "path": "skills/prisma-cli/references/migrate-deploy.md",
+              "sha256": "2D6D669383B0742AB2DC30C4AEE1579856F908647EA8B5789A54C3C16ACE713F"
+            },
+            {
+              "path": "skills/prisma-cli/references/migrate-dev.md",
+              "sha256": "804FE7E60E3B315376BF70293EF2FB0BE46A250F6187FB3F19ED00A91DD28FB2"
+            },
+            {
+              "path": "skills/prisma-cli/references/migrate-diff.md",
+              "sha256": "DAF77C34FDAC2D578C0DE12D385468255878FD7F0B473473DE8EE0E4CFF0991C"
+            },
+            {
+              "path": "skills/prisma-cli/references/migrate-reset.md",
+              "sha256": "AE05EFF0B9AC4531AF88A5E0D69BEE81A1D9FFCD67D3FB49800D8491A8B93A24"
+            },
+            {
+              "path": "skills/prisma-cli/references/migrate-resolve.md",
+              "sha256": "A95055830A76D020F0CF06A2EA08D9A4A7858CD315D6319A6CB0C2444FDC1470"
+            },
+            {
+              "path": "skills/prisma-cli/references/migrate-status.md",
+              "sha256": "BACD09EE8BE1957E66C1D56C07F4ECA4A08533BED9C37994FFD00EC6C5A88730"
+            },
+            {
+              "path": "skills/prisma-cli/references/studio.md",
+              "sha256": "2354F79D63C0734E13170AE3E59B47DA1D8F5A363FF2AF2194CDA2DA0B5B39D2"
+            },
+            {
+              "path": "skills/prisma-cli/references/validate.md",
+              "sha256": "27D9262345DAAD8C07293927A524C11BB0B9BF9DD58CD94728C7C38C65E7726F"
+            },
+            {
+              "path": "skills/prisma-cli/SKILL.md",
+              "sha256": "AD04E9A51C7338EBD1C823848808B90D4D38B2E4A55FFC49671E7D9477CEC2DD"
+            }
+          ]
+        },
+        {
+          "name": "prisma-client-api",
+          "sourcePath": "prisma-client-api",
+          "licenseSource": "LICENSE",
+          "files": [
+            {
+              "path": "skills/prisma-client-api/references/client-methods.md",
+              "sha256": "2113D60E37017220395B59ADBE244D6F157235041301AC47193EAA5A90881C7F"
+            },
+            {
+              "path": "skills/prisma-client-api/references/constructor.md",
+              "sha256": "90BE727E5EC7142C2E9EE4C8D40D9683B6FC8CE29061BB52FEB0058C944E1C61"
+            },
+            {
+              "path": "skills/prisma-client-api/references/filters.md",
+              "sha256": "DA052F732CFB7CFDBAA4691809BB30D88E9F72115B4CFB6BB2F4D8113F38FF21"
+            },
+            {
+              "path": "skills/prisma-client-api/references/model-queries.md",
+              "sha256": "86C23F822803E6E250BD8C9DE214FD1724D7847A9EE4F1798A6E253D7AADD63F"
+            },
+            {
+              "path": "skills/prisma-client-api/references/query-options.md",
+              "sha256": "18044EE8CC142F73DCFCE4F667FF51ACF678CB7584823DCC49E97E080C78D490"
+            },
+            {
+              "path": "skills/prisma-client-api/references/raw-queries.md",
+              "sha256": "23B394111CC79A08D2852622620A44E4E4B76815CF44B04CE92589DEE7951DBD"
+            },
+            {
+              "path": "skills/prisma-client-api/references/relations.md",
+              "sha256": "F6A7B701D823B125E6208E4BAADACC3209B068A5C770FBED3D7B60BB7A92DF49"
+            },
+            {
+              "path": "skills/prisma-client-api/references/transactions.md",
+              "sha256": "D9B441E7113D2BBA8A39E639D9560925B464AAA585322BA460E3F2FED00F398E"
+            },
+            {
+              "path": "skills/prisma-client-api/SKILL.md",
+              "sha256": "BA094B64A1F27806CC1210B6C217DFC29BD744D7430960E214A82DB79627160F"
+            }
+          ]
+        },
+        {
+          "name": "prisma-database-setup",
+          "sourcePath": "prisma-database-setup",
+          "licenseSource": "LICENSE",
+          "files": [
+            {
+              "path": "skills/prisma-database-setup/SKILL.md",
+              "sha256": "F1F95A5F596AD4260649A20E56CF77F1D24222B56BA6F7B12B24EC6E5AC39477"
+            }
+          ]
+        },
+        {
+          "name": "prisma-orm-setup",
+          "sourcePath": "prisma-orm-setup",
+          "licenseSource": "LICENSE",
+          "files": [
+            {
+              "path": "skills/prisma-orm-setup/references/v6-mongodb.md",
+              "sha256": "4462F0A04BF420DE9D485FFEE6C5DAC6F21F1E80B2FB8E42015EBB6ED6017805"
+            },
+            {
+              "path": "skills/prisma-orm-setup/references/v7-client-setup.md",
+              "sha256": "CE3921ED1BDDDB7264F557FF4441FDC3C3CFE2101543BB407F229F3C2A4A510E"
+            },
+            {
+              "path": "skills/prisma-orm-setup/references/v7-cockroachdb.md",
+              "sha256": "66CD90F769F128BF3192CB5120A5F935829F94BDF0A36C218551403F96EE8631"
+            },
+            {
+              "path": "skills/prisma-orm-setup/references/v7-mysql.md",
+              "sha256": "9540B7F975C48A0E3134620FA176780CA8443124D51DCD6A861E5A18DCA8F69B"
+            },
+            {
+              "path": "skills/prisma-orm-setup/references/v7-postgresql.md",
+              "sha256": "A132D72598DE08DC0C8276D9F44C36D2B7CF3E031FA4A0FA53CE9E6B038EF562"
+            },
+            {
+              "path": "skills/prisma-orm-setup/references/v7-prisma-postgres.md",
+              "sha256": "89FD2A14866B596011032F80A318CAA9F82CBDE678749D213DFC1D5FE4886C2B"
+            },
+            {
+              "path": "skills/prisma-orm-setup/references/v7-sqlite.md",
+              "sha256": "12503FAC68F7F1197A3AE8D4D96764A78EB9A0EAA043D93F4CA7FA0B74641CF7"
+            },
+            {
+              "path": "skills/prisma-orm-setup/references/v7-sqlserver.md",
+              "sha256": "3979B71CA859E59A22309C7F1A89F22DDC0F0FCE456D2C3B2CCDC2B1AEA6F98C"
+            },
+            {
+              "path": "skills/prisma-orm-setup/SKILL.md",
+              "sha256": "3ACCA3EDED99F793AD72AD10E269A766B37315CBDB35E210BE66A889B64BB9EC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vercel-agent-skills",
+      "kind": "github",
+      "repository": "vercel-labs/agent-skills",
+      "license": "MIT",
+      "pin": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "resolvedSha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "track": "HEAD",
+      "notice": "# Vercel agent skills\n\nSource: https://github.com/vercel-labs/agent-skills\n\nInstalled under HalalFrFr skill names that match the local agent skill folders (`vercel-react-best-practices`, `vercel-composition-patterns`, plus guidelines).\n\nLicense: MIT — see `LICENSE` in this directory when present in upstream, otherwise the repository MIT license.\n",
+      "skills": [
+        {
+          "name": "vercel-react-best-practices",
+          "sourcePath": "skills/react-best-practices",
+          "licenseSource": "LICENSE",
+          "files": [
+            {
+              "path": "skills/vercel-react-best-practices/metadata.json",
+              "sha256": "C4E18BAC3290FBE1B471A605867D4DF68B03144EA26B8BEFDBE8F9D8FD124354"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/README.md",
+              "sha256": "6FAF4B01162000DCECD4CEA1FD09AF7013542FE9BACB5B35044D403E097784A9"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/REFERENCE.md",
+              "sha256": "FC93E7421177BBF869CCE892BC60A6C83A4517D974BC3BF65C4E2C1E58A6CCF6"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/_sections.md",
+              "sha256": "01C59969E4E867F0708C8F8EF9C6D87FAB9A07D0586244F429FF84013DB8A115"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/_template.md",
+              "sha256": "99DF2A3EA088C6C22DE2484DDC7E964D0E9923846F44C63380343ECC64455442"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/advanced-effect-event-deps.md",
+              "sha256": "55ED8F9F27A1BFF803D6FA55828176207714B02123CBB97DDB8A90D88024A723"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/advanced-event-handler-refs.md",
+              "sha256": "A3097EDEECFB2FF6851CD66ED8CDF0617C3C88180504BEE824AA6E75A215BBBC"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/advanced-init-once.md",
+              "sha256": "3E4DC22173EB0E2B6DCF583E3BABD862B8696328F8F59AEE7C4D746C5BC05F6C"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/advanced-use-latest.md",
+              "sha256": "8A3F64DFE5A77D1564248FAF17FE662AE75B55D497A243CB30B38EB07CCBBF9A"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/async-api-routes.md",
+              "sha256": "523338540D73427DC14C0CBB19F2741EBCCDF8B105A7B2C1B33D2905CF237A42"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/async-cheap-condition-before-await.md",
+              "sha256": "03107C1F70A293CD58A8ABC5474C5548E20EA4EFDF01B6D45AAE7AD0AC1CB32C"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/async-defer-await.md",
+              "sha256": "F3C142D090615ABDCC99D31C123BE37B31F0F1ED8D9EC9F7789A3BC6883AE0FB"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/async-dependencies.md",
+              "sha256": "16EF469F877E30C6B8E1E1B4BC3E527312FA3C6318CB785A4ECA186EA236131A"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/async-parallel.md",
+              "sha256": "6D2F841896279E976DFCDC1AC89E70771AC188BAADFD43C096B5706CB838B961"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/async-suspense-boundaries.md",
+              "sha256": "DE05FEDAC2EB7AE563B887B5A424464EC3DFAF84E5B7797467EBE2A796AC8AFC"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/bundle-analyzable-paths.md",
+              "sha256": "62090B5C815FD71BF1133DCE754F51ABC16A9456D0CCD025FD627DE27726E92A"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/bundle-barrel-imports.md",
+              "sha256": "E648F6D54525F07A691357040CA5BFF6EA3424788A91FF63812ADB29622A671B"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/bundle-conditional.md",
+              "sha256": "09C8259C3EFB04FC0ABB8E412CCBDA217C222AE8118516283E571C995FE3A7D4"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/bundle-defer-third-party.md",
+              "sha256": "3719FB47B191E8DB4FE22686EC88448AD5AF9E6838585425ABBE103D0B642E37"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/bundle-dynamic-imports.md",
+              "sha256": "401817A7369F315FC5A68A1095742FF7D53D0461906880DC9D64A41495EE1986"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/bundle-preload.md",
+              "sha256": "D1F7CC28DA7CD5AB249ACD287EDC5B761AFCFB194E9CB62CD44C5F3543DB2DE2"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/client-event-listeners.md",
+              "sha256": "242A873349FEBC1CE685E85617994784DBAB92C2EAA68AED7FED5A83E7680E93"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/client-localstorage-schema.md",
+              "sha256": "0FB7CDF9DC93FDF22F87E3669F953FB9D4AC9B0BE42EEC4A29FE9A2560610B88"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/client-passive-event-listeners.md",
+              "sha256": "1F35016F9053DE69E884EE9BE00654E37979C2CA85F5E57764DC2626FF7ACB4B"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/client-swr-dedup.md",
+              "sha256": "644652C39C6CC00DE8D1C77A7273612E868DC3F7EDDA30764164C12EC0F764A3"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/js-batch-dom-css.md",
+              "sha256": "480B891B9EAF96E929DC1E964274A4828E3A78009B7D00CCD965A0D425215959"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/js-cache-function-results.md",
+              "sha256": "3DAAA11D24F4295CB6BE8BC6F407F2CE83CC7B5BD1F0E68891EA8AB835721DC7"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/js-cache-property-access.md",
+              "sha256": "73E47431E74878A927061BF0DDC7CD91A7556CB35D2573F3421E82300D9AE311"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/js-cache-storage.md",
+              "sha256": "11B826B0433898C1ECE2D3547010D8E77DB9FB240185748C45DB91493DE9B6CC"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/js-combine-iterations.md",
+              "sha256": "71ADD08AEEB43091D4FF4C0B2842CCE8B4BDEF8AD3E732CC034BB5A84827E746"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/js-early-exit.md",
+              "sha256": "925CE5CE87F3347186CA62212F29CC6BAA2B8C85A96D2720AD07C3D0ABF781C0"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/js-flatmap-filter.md",
+              "sha256": "9E5B166A41914D975BEF7635467F8FB32CD98B5C3126C0BC6F163490812FB5F0"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/js-hoist-regexp.md",
+              "sha256": "F9E9AEF2F7C2307DD7310F283DF85DCADA45FC43E9BB941B0C3AA414DEC21EC4"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/js-index-maps.md",
+              "sha256": "5DF1BDC2CFABB2C98ABD55D26762E5C18189535C2E686184F426082E62920391"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/js-length-check-first.md",
+              "sha256": "8B54A311C826B299272F29187FC58BC55772A04C4A72EEB29456EE96DC9FC624"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/js-min-max-loop.md",
+              "sha256": "87DFB67E2F39DF6AD8BCFB5B78C5FB364D3C07554AD188A202408D99F3763421"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/js-request-idle-callback.md",
+              "sha256": "EE08F83905B4011ABBC33D594033157D77561B5BBD9B36B04F0F409581FFEC32"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/js-set-map-lookups.md",
+              "sha256": "A7FD781A6BA9AD49065961B6F9A90EF486BF6B648390E1A08704025F98E1642B"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/js-tosorted-immutable.md",
+              "sha256": "D0A5E1B0FEC48A0A81397957E2F068E224329F7C42CB5FEEED8AAE6FA64025E8"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rendering-activity.md",
+              "sha256": "1E5E7EAF3555E61D6A2E900089C676527D26259501DB5594F59544B6C664F85A"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rendering-animate-svg-wrapper.md",
+              "sha256": "9C6AE0CA7A51434E803887C64CDED760956579A1452CCB80A461A03F9C937C77"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rendering-conditional-render.md",
+              "sha256": "2EC2FA23C4148285144687050C52369ADBA3DA2FBE3D486F8D3E0AAD8F06F2BC"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rendering-content-visibility.md",
+              "sha256": "64EEE6D5B916FE74DF33363994B27FC7F71BEA3BCEDC7EE04BDA23107CA3E6E4"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rendering-hoist-jsx.md",
+              "sha256": "93B229560FAE92005ED9A2A829064607B39B2E984E92D221D05B2D41DF2B7C0E"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rendering-hydration-no-flicker.md",
+              "sha256": "DC7AB358C67C177BCA6E6F360FBC935EBE4EFA928C0BA3EBD3F9F3D9E2000CA3"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rendering-hydration-suppress-warning.md",
+              "sha256": "915BACB934E2927D84B37A3F3D225A47B309AC8F9E494ED2BCB66CE07C5676A2"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rendering-resource-hints.md",
+              "sha256": "351B1095D641717B930F1B2253282B7120AF3023BC74E06C17675168D4286864"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rendering-script-defer-async.md",
+              "sha256": "4CEA07B7875BA7FC2C7465FF23B63A2BB334F90AAF2D9293D38D67B05FDB32AB"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rendering-svg-precision.md",
+              "sha256": "ED468533F6E95F622859C884B122CF21F9F593ED6BB3D500A54DE4B9F9BCB9FB"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rendering-usetransition-loading.md",
+              "sha256": "3A1249C3F13026B6F54AB5712C388DF219D6AF01B12AA542749ACD99A46F4BC1"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rerender-defer-reads.md",
+              "sha256": "234050A77FAF50CB306BE10A9E15BD4421134AB5907E75F13E6D78E2BD262DC9"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rerender-dependencies.md",
+              "sha256": "17EB5830956FB56486FD3CFC7431F5849D39751730C05AD9E77DD4F0C27169C5"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rerender-derived-state-no-effect.md",
+              "sha256": "CB11EC76F50AA7B6847269F02D79B120C889A30D9ECD2C1D578F75144419C77A"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rerender-derived-state.md",
+              "sha256": "1C326BB67B01FB084EB00C8911B0A7CFF54681C2315B629F88E49B64EAA6481D"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rerender-functional-setstate.md",
+              "sha256": "5E68DF6B2AE8058E67F476FF1AC67BDE159F5A9D18DF439E46EABCDEB7B52E58"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rerender-lazy-state-init.md",
+              "sha256": "4AE844740F266FC8CBF050701230286624A2440EC5BE67B9A63D9EDC3C580573"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rerender-memo-with-default-value.md",
+              "sha256": "81C47476564AD8A79FC68FC442734255CA7D6829424359464503FDA0A9F9A0DD"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rerender-memo.md",
+              "sha256": "1F258990C2F27FF6256B3CC5C43300631BB3F0D81F749AED08D07FCDCC131DD1"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rerender-move-effect-to-event.md",
+              "sha256": "ABC2CBF167BEE056743023351E96806A411D3398DA8802093620AECF0721F029"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rerender-no-inline-components.md",
+              "sha256": "1CC32907A770272524BA682EEF9E7EFDD8AD4533B6F89B718A1FCD7D1D0EB6A3"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rerender-simple-expression-in-memo.md",
+              "sha256": "5BDCF2D1558BA5204E643C887B7B4060F89630969425651EB68E96427D97F800"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rerender-split-combined-hooks.md",
+              "sha256": "6F45D703343484EF9ACEF9388397F3642966AE6A5A258899A0CF1F9977CFBF6C"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rerender-transitions.md",
+              "sha256": "60F4033909A62DF5E5B8C601494F9E50A562E2F8C1C2D81EAC24F38142265F1C"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rerender-use-deferred-value.md",
+              "sha256": "8C3579576A61A949884167745DCFAF1D5426BA305CC61FD0A79602D70FDA4909"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/rerender-use-ref-transient-values.md",
+              "sha256": "F1A649AF9D1D0B5C762F6C9C4C1C70C90D7DF82AA10296EE87AADB78C1B76C54"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/server-after-nonblocking.md",
+              "sha256": "D0B8D24A3DB9F0F65F9E2BDDBF230B0E03A5F60E1229D93A4A18F5E7A991C7C2"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/server-auth-actions.md",
+              "sha256": "A2CA8AA102839251C7971EC784560FAB943C20B36FE6F80365D4110C13260C23"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/server-cache-lru.md",
+              "sha256": "1924B64561841923B88A657085097A0AEBA3E0BA2D5470B9F5C15CC10D6AE70F"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/server-cache-react.md",
+              "sha256": "FDDEEA6C870BB3DA4134B61D54B7D09B83D2603F929B7547CD3DC1DC269EDD5C"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/server-dedup-props.md",
+              "sha256": "C2747424CDAC46BE62F835F245A0AA887B0090B416D28E2AC8676702645EEB37"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/server-hoist-static-io.md",
+              "sha256": "5ABEA4DD882B13661BD5F7DFB93F9E547D5F08176C61C448ADE91B210ED5D49F"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/server-no-shared-module-state.md",
+              "sha256": "4D869BF1CD2F1632E5CA4C0E64B1CF0E71C5F5A0F940BC8A22174D205E735ED7"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/server-parallel-fetching.md",
+              "sha256": "569A2E9FC04F9606686CD75C5894EF8781B502786A7FFFE241396846C7733472"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/server-parallel-nested-fetching.md",
+              "sha256": "AD5D9656984D4A959997A2367BF59CC6632297B4634A1DD13A087939D83F30B3"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/rules/server-serialization.md",
+              "sha256": "F4C7D68B29C82381BAAD059C4A7F09E868E71EC9C3115A26AD3AE7D24C0DFE1F"
+            },
+            {
+              "path": "skills/vercel-react-best-practices/SKILL.md",
+              "sha256": "0D00155E1626C715A89A7D006F46B388DF2BBE955CF46F67CA05DCE49BABEEC5"
+            }
+          ]
+        },
+        {
+          "name": "vercel-composition-patterns",
+          "sourcePath": "skills/composition-patterns",
+          "licenseSource": "LICENSE",
+          "files": [
+            {
+              "path": "skills/vercel-composition-patterns/metadata.json",
+              "sha256": "49262ED5CB4186F31EE980CF8D990BE0170C51EFED4908D0464A1CFF9905BD05"
+            },
+            {
+              "path": "skills/vercel-composition-patterns/README.md",
+              "sha256": "D00DDA237BAE3180D6C92C8F98C50ED5B2B36E0FF7FADCAFE1F1724A0AB07F59"
+            },
+            {
+              "path": "skills/vercel-composition-patterns/REFERENCE.md",
+              "sha256": "89E3DDD58FCF99A53A50E25DFD21B8CDE1BE5F10B7DF6BACD3DFA6796932F516"
+            },
+            {
+              "path": "skills/vercel-composition-patterns/rules/_sections.md",
+              "sha256": "A174213B87E6911E2B766995A2CBAF8D1534057076E82FB79FE3F0ECB38047DF"
+            },
+            {
+              "path": "skills/vercel-composition-patterns/rules/_template.md",
+              "sha256": "587F7D16B0660EB61FEE4A4D3D7DF2B3077D6835DE170602C7D6E60BEE559131"
+            },
+            {
+              "path": "skills/vercel-composition-patterns/rules/architecture-avoid-boolean-props.md",
+              "sha256": "007555EBB020F4D552582A2C4DB194DB71A1FD33094012E5187BCFA4F8C392D5"
+            },
+            {
+              "path": "skills/vercel-composition-patterns/rules/architecture-compound-components.md",
+              "sha256": "F246AF13DC269B521CF20EB8AD99A0CB645BEAC381C8C9B117262C34612C8457"
+            },
+            {
+              "path": "skills/vercel-composition-patterns/rules/patterns-children-over-render-props.md",
+              "sha256": "7C45A0D21B3C4126A32CBA916EE31ADEAE195386AD1DBBE6634AEDB7457AA0AD"
+            },
+            {
+              "path": "skills/vercel-composition-patterns/rules/patterns-explicit-variants.md",
+              "sha256": "8C19E596E61807549D01CE8C6954C6358199F97A8511C0C02C625EC0EFDA8C0E"
+            },
+            {
+              "path": "skills/vercel-composition-patterns/rules/react19-no-forwardref.md",
+              "sha256": "881830ADB7534C4B2D70DB426556646AD9837F5478F744F35641F635ADA22227"
+            },
+            {
+              "path": "skills/vercel-composition-patterns/rules/state-context-interface.md",
+              "sha256": "09E73AFBF9285FA416679CC864A287B9E8B821D0969272AB784295386D8C9BC3"
+            },
+            {
+              "path": "skills/vercel-composition-patterns/rules/state-decouple-implementation.md",
+              "sha256": "76A8C1EB29A70D8996AB3F71260345AF2F7BC89DEAB815A421D6C87C6591A9C3"
+            },
+            {
+              "path": "skills/vercel-composition-patterns/rules/state-lift-state.md",
+              "sha256": "74C54038A6C554C748FE31CEC673B80861B5D920B7553CF78CDF10D18B4B759B"
+            },
+            {
+              "path": "skills/vercel-composition-patterns/SKILL.md",
+              "sha256": "BB3FD3C7778F65E40ABCDB4EEBAC909EA563E72AD30DD7FA28E655C45D64113B"
+            }
+          ]
+        },
+        {
+          "name": "web-design-guidelines",
+          "sourcePath": "skills/web-design-guidelines",
+          "licenseSource": "LICENSE",
+          "files": [
+            {
+              "path": "skills/web-design-guidelines/references/command.md",
+              "sha256": "D246B026F4F29B5823A9CC857F9EDF3D2507002E055E32040CADEAF3B38E0234"
+            },
+            {
+              "path": "skills/web-design-guidelines/SKILL.md",
+              "sha256": "360B1240ACFFFA95E76373DB9F837A1F28ABA8F6D4C361E3D588BE0EAEFAA070"
+            }
+          ]
+        },
+        {
+          "name": "writing-guidelines",
+          "sourcePath": "skills/writing-guidelines",
+          "licenseSource": "LICENSE",
+          "files": [
+            {
+              "path": "skills/writing-guidelines/SKILL.md",
+              "sha256": "89A5F581193289B80AF58B980090AEED535047C8DF2B55CCBAAE0DE40283A99D"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shadcn",
+      "kind": "github",
+      "repository": "shadcn-ui/ui",
+      "license": "MIT",
+      "pin": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "resolvedSha": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "track": "HEAD",
+      "notice": "# shadcn skill\n\nSource: https://github.com/shadcn-ui/ui/tree/main/skills/shadcn\n\nOfficial shadcn/ui agent skill. Runtime component installs still use `npx shadcn@latest`.\n\nLicense: MIT — see `LICENSE` in this directory (from the ui repository root).\n",
+      "skills": [
+        {
+          "name": "shadcn",
+          "sourcePath": "skills/shadcn",
+          "licenseSource": "LICENSE.md",
+          "files": [
+            {
+              "path": "skills/shadcn/agents/openai.yml",
+              "sha256": "35DB91B1EEF58B2ABE01DA9B88577DE5A44E233B740CD93D692DDEEADD2AFE4D"
+            },
+            {
+              "path": "skills/shadcn/assets/shadcn-small.png",
+              "sha256": "1C3382700ECFD99F12F94E15CC0B215ED337F882D1525CA789B80540AE03710B"
+            },
+            {
+              "path": "skills/shadcn/assets/shadcn.png",
+              "sha256": "E584A7C57181C7926389BD7F3B48707D1A91CBC6EB0255B27621951380E2A1BC"
+            },
+            {
+              "path": "skills/shadcn/assets/showcase/color-pair.tsx",
+              "sha256": "6028F0B677912216822FDAF76AE6B8863C429916ED4A9626B73F4DE4506F8EE4"
+            },
+            {
+              "path": "skills/shadcn/assets/showcase/preview-states.css",
+              "sha256": "8D9E3CEC24DD01B11C5BA12196D0376A131797D9AD247EA624E66EB8BBF61B0E"
+            },
+            {
+              "path": "skills/shadcn/assets/showcase/state-matrix.tsx",
+              "sha256": "07794119FE05FF735358B3F8CA30A8297617AB64DFB3901DCE4D89FE5F443458"
+            },
+            {
+              "path": "skills/shadcn/cli.md",
+              "sha256": "F774A3521897A62536A9865DA7B48E8E5D9BBB0A2C7699C410BCE727411CABEC"
+            },
+            {
+              "path": "skills/shadcn/customization.md",
+              "sha256": "A19E81C78843DF255E85755E52659268D793845ADD845B34AD8091F62BFF3AF9"
+            },
+            {
+              "path": "skills/shadcn/design-system-page.md",
+              "sha256": "C541D661AF159548744BE3E27F79E7DA710AB83F9AFD448A4346F7FF1531D328"
+            },
+            {
+              "path": "skills/shadcn/design-system.md",
+              "sha256": "24DAD0D9818BEA251D7E20E48AE537C2EE42847FECCF3F08C025167ACEC3A619"
+            },
+            {
+              "path": "skills/shadcn/evals/evals.json",
+              "sha256": "28800B5805110C478B354796B664B6962CE1C5C4C53E4A850F7472850222F603"
+            },
+            {
+              "path": "skills/shadcn/mcp.md",
+              "sha256": "8D696B4E45B7D0E337367248513BD9ACEBE8F3BCFD7B748C775E5A337C8F38C8"
+            },
+            {
+              "path": "skills/shadcn/registry.md",
+              "sha256": "4F239BE36BD2B58E17047DB1CA80AB7DA00E15A8B73242E5E4D50D113C4CAA05"
+            },
+            {
+              "path": "skills/shadcn/rules/base-vs-radix.md",
+              "sha256": "DF2753285E78AE87A7495C9B0904F0AF6A349C768DAA87A86D77BB9312665129"
+            },
+            {
+              "path": "skills/shadcn/rules/chat.md",
+              "sha256": "4B4610D487DDC9751F3CFE0C554A06560AC723FCC2460ABAD77A1D3C7C9A4B95"
+            },
+            {
+              "path": "skills/shadcn/rules/composition.md",
+              "sha256": "6996D0C1953382579AA0427CEB6B1812E45401F601FE9203C0074E9360607507"
+            },
+            {
+              "path": "skills/shadcn/rules/forms.md",
+              "sha256": "29593E14381E34626F8E0E9C15C59F3394B92A0623AF6A6EC94585400123853C"
+            },
+            {
+              "path": "skills/shadcn/rules/icons.md",
+              "sha256": "D4A58266648872D9EE07D0C2368843A1CB88B8253B7F528DD7BDA9D68B6C2535"
+            },
+            {
+              "path": "skills/shadcn/rules/styling.md",
+              "sha256": "F88FBD72DFF862805B786DC7D7E4C74C83030FC278C5B97C993E4E665001798C"
+            },
+            {
+              "path": "skills/shadcn/rules/ui-sdk.md",
+              "sha256": "ACC2BF0736365AE8FED880D1113EFBD99EE40C0992124054405F3E29B17F51DF"
+            },
+            {
+              "path": "skills/shadcn/scripts/showcase-coverage.mjs",
+              "sha256": "FB593E0806414D23B51354A46881F0B2873AFC226BDA0926A22F83CBD60AF2FA"
+            },
+            {
+              "path": "skills/shadcn/SKILL.md",
+              "sha256": "D14F1E8DEB946BCE9F139AACA6554B63EB245FAA71F86B2072C189BA35AB3944"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "code-simplifier",
+      "kind": "seeded",
+      "license": "Apache-2.0",
+      "autoUpdate": false,
+      "notice": "# code-simplifier\n\nSeeded HalalFrFr packaging of Anthropic's code-simplifier agent guidance.\n\nUpstream reference: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier\n\nThis skill folder is maintained as a packaged SKILL.md wrapper. Automatic upstream sync is disabled; refresh manually when the Anthropic plugin changes materially.\n\nLicense: Apache License 2.0 — see `LICENSE` in this directory.\n",
+      "skills": [
+        {
+          "name": "code-simplifier",
+          "files": [
+            {
+              "path": "skills/code-simplifier/SKILL.md",
+              "sha256": "AD4CE00D2759E0773BEE88F267F4AE0F52684979D7FBCEB14DFFD5EFEFBCE141"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-review",
+      "kind": "seeded",
+      "license": "CC-BY-SA-4.0",
+      "autoUpdate": false,
+      "notice": "# security-review\n\nSeeded from the locally installed security-review agent skill. Reference material is derived from the OWASP Cheat Sheet Series (CC BY-SA 4.0).\n\nAutomatic upstream sync is disabled until a single canonical public skill repository is pinned.\n\nSee `LICENSE` in this directory.\n",
+      "skills": [
+        {
+          "name": "security-review",
+          "files": [
+            {
+              "path": "skills/security-review/infrastructure/docker.md",
+              "sha256": "84BD49469C5A0CBD42FECDCCE752DE98CF6821B601DFEF6A1920DF61F030AE62"
+            },
+            {
+              "path": "skills/security-review/languages/javascript.md",
+              "sha256": "F4226C82DE13DA9DEC9BE7B509932D74A4ADE2C8D46B98A078A5B38BF8AA3319"
+            },
+            {
+              "path": "skills/security-review/languages/python.md",
+              "sha256": "32D0B1304D132FC582320D584D54BBAEA566D51700CD16B3F0BE723ED834A556"
+            },
+            {
+              "path": "skills/security-review/LICENSE",
+              "sha256": "0FC858D87F467971EE612FC183896257A1C160A1610A443896B33AE4D2A44EF7"
+            },
+            {
+              "path": "skills/security-review/references/api-security.md",
+              "sha256": "65B2456B4C5AE0D6D9849EAC8196AC03FBEFBF88657C5E069A8AA5063DD6AFBF"
+            },
+            {
+              "path": "skills/security-review/references/authentication.md",
+              "sha256": "7BC598CD4AF33BB62406F5A0E8FF7ADEBFF83C04E5FB449E6738F96AE0E26BE6"
+            },
+            {
+              "path": "skills/security-review/references/authorization.md",
+              "sha256": "5CCFD579A1ECA4D9D374EB00B04BA33CC9A2918E14E5CB7620C136A6FEAEFFFF"
+            },
+            {
+              "path": "skills/security-review/references/business-logic.md",
+              "sha256": "FC8EC30EB19F73759E8901E58D7CA66FC87035703325CC8A844298102FA6298A"
+            },
+            {
+              "path": "skills/security-review/references/cryptography.md",
+              "sha256": "1E1301624E0C9B1699E1D95AF11DF06A67D104FF06443E93711BB656152F364C"
+            },
+            {
+              "path": "skills/security-review/references/csrf.md",
+              "sha256": "7B57BA0A45A291EEE24578AF8B0C69515C76E452C33D8C2D717C66EE3BBDDA20"
+            },
+            {
+              "path": "skills/security-review/references/data-protection.md",
+              "sha256": "920B7DFB86DC696002D31022C1F7665EF602DD1ED76F1124AD937D488CE2B381"
+            },
+            {
+              "path": "skills/security-review/references/deserialization.md",
+              "sha256": "BE9946DAF389AD594FBC4065246FF334C389DA1E2CF593180CA150B0204287FB"
+            },
+            {
+              "path": "skills/security-review/references/error-handling.md",
+              "sha256": "E12D3C9F713614223CE797935F3A4C2AC1A7F1FCF0EA24E865A1A70EFEAB4FB9"
+            },
+            {
+              "path": "skills/security-review/references/file-security.md",
+              "sha256": "A0A001FB79FE9F1169FA3BA523225164744C42D8779341F15D3D0FC349185F2A"
+            },
+            {
+              "path": "skills/security-review/references/injection.md",
+              "sha256": "D3989E97AF773F521170B430A0E629B26C6FF2051CD826FA62A895523F268178"
+            },
+            {
+              "path": "skills/security-review/references/logging.md",
+              "sha256": "ACCA4EEEBFC451BB62A7C085D1121FFA443E8CD0831548C2AE6F7FC606056CBC"
+            },
+            {
+              "path": "skills/security-review/references/misconfiguration.md",
+              "sha256": "919C44E309EAA6427A8BB44A2ED645FBF2B46D9DFE86A0FCDB2D084201898390"
+            },
+            {
+              "path": "skills/security-review/references/modern-threats.md",
+              "sha256": "D2AC69D91ADE6DF9C4BF89B2BE0D203651D1A0CC5A67D03DB8013AF52C8FFE6B"
+            },
+            {
+              "path": "skills/security-review/references/ssrf.md",
+              "sha256": "646A8244FA61997B9B4F093169BE1AF4F94E6A3D04DCAE8D426BB821870B2BFF"
+            },
+            {
+              "path": "skills/security-review/references/supply-chain.md",
+              "sha256": "EF3000D91763CCDDDFBCE2660943C4090B4C16B3B33AFE980F4E10947729E1F1"
+            },
+            {
+              "path": "skills/security-review/references/xss.md",
+              "sha256": "4735DF1E581B757B078605FBC27D37E85CFE182C45AB326C9E536C71A930680C"
+            },
+            {
+              "path": "skills/security-review/SKILL.md",
+              "sha256": "6D36FA39ADA88C8E66FDD4C52C3B846B0F27602D49871856D4BFF90CC94719E5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skill-scanner",
+      "kind": "seeded",
+      "license": "Apache-2.0",
+      "autoUpdate": false,
+      "notice": "# skill-scanner\n\nSeeded from the locally installed skill-scanner agent skill packaging (prompt-injection / supply-chain checks for SKILL.md packages).\n\nRelated upstream tooling exists at https://github.com/cisco-ai-defense/skill-scanner but is a full Python product, not this agent-skill folder layout. Automatic sync is disabled.\n\nSee `LICENSE` in this directory when present.\n",
+      "skills": [
+        {
+          "name": "skill-scanner",
+          "files": [
+            {
+              "path": "skills/skill-scanner/references/dangerous-code-patterns.md",
+              "sha256": "074C2E28A5309F16D2F5E0C2F1DBF91D01EA9EB915767BA8833CBFEF96927084"
+            },
+            {
+              "path": "skills/skill-scanner/references/permission-analysis.md",
+              "sha256": "ED6C1CA37B31313869FA418F7FDDF5DF9F8213C2DAC3D97A9F5A7EADC02833B3"
+            },
+            {
+              "path": "skills/skill-scanner/references/prompt-injection-patterns.md",
+              "sha256": "237E41599D0D4D2D2AF99683F77AD3EF6E504DFF190B0FF58BBD310F11182228"
+            },
+            {
+              "path": "skills/skill-scanner/scripts/scan_skill.py",
+              "sha256": "58F6F3F0164B5D1B96378207F9C717DD26554175DF30D1EBBC7128FBF5D593AC"
+            },
+            {
+              "path": "skills/skill-scanner/SKILL.md",
+              "sha256": "53976AB5918DDB529BC345F46EB019343812B0FA443C3DDB9DCD92EC760FE45D"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "find-bugs",
+      "kind": "seeded",
+      "license": "MIT",
+      "autoUpdate": false,
+      "notice": "# find-bugs\n\nSeeded from the locally installed find-bugs agent skill (branch-diff security and quality review checklist).\n\nNo separate public upstream skill repository is pinned. Automatic sync is disabled.\n\nDistributed under the HalalFrFr package MIT license terms for this seeded packaging.\n",
+      "skills": [
+        {
+          "name": "find-bugs",
+          "files": [
+            {
+              "path": "skills/find-bugs/SKILL.md",
+              "sha256": "08664C3698F89116A4B04D12F699F95CFF1AADB725DA353B7F24F8AD73B02003"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

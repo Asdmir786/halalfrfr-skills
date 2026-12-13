@@ -4,11 +4,12 @@
 
 HalalFrFr Skills is a modular Agent Skills system for building and improving production web applications with AI coding agents.
 
-The unified package contains **55 skills**:
+The unified package contains **69 skills**:
 
-- 21 frontend design and engineering skills
-- 26 full-stack product, architecture, backend, data, contract, and QA skills
+- 21 HalalFrFr frontend design and engineering skills
+- 26 HalalFrFr full-stack product, architecture, backend, data, contract, and QA skills
 - 8 unmodified official GSAP skills, with upstream provenance and license
+- 14 pinned companion skills (Impeccable, Prisma, Vercel, shadcn, and seeded review helpers)
 
 The system supports both new applications and existing codebases.
 
@@ -136,6 +137,18 @@ These complement `advanced-motion`: use HalalFrFr for choreography and medium se
 
 Source: [GreenSock's official GSAP skills](https://github.com/greensock/gsap-skills). The pinned revision and content hashes are recorded in `config/upstream-gsap.json`; see `third-party/gsap-skills/NOTICE.md`.
 
+### Upstream companions
+
+- `impeccable` (engine binaries are not committed; run `npx impeccable update` after install)
+- `prisma-cli`, `prisma-client-api`, `prisma-orm-setup`, `prisma-database-setup`
+- `vercel-react-best-practices`, `vercel-composition-patterns`, `web-design-guidelines`, `writing-guidelines`
+- `shadcn`
+- Seeded helpers: `code-simplifier`, `security-review`, `skill-scanner`, `find-bugs`
+
+Pins and fingerprints live in `config/upstream-skills.json`. Notices and licenses live under `third-party/<source>/`.
+
+A scheduled GitHub Action (`.github/workflows/update-upstream-skills.yml`) checks those pins daily, commits updates to `main` when upstream moves, and writes a run summary. Watch this repository for notifications. After a bump lands: `git pull --ff-only`, then `pwsh ./scripts/setup.ps1`.
+
 ## Installation
 
 Clone:
@@ -147,7 +160,7 @@ Recommended global installation:
 
     pwsh ./scripts/setup.ps1
 
-The default installs all 55 skills into:
+The default installs all 69 skills into:
 
 `~/.agents/skills`
 

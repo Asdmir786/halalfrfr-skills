@@ -22,7 +22,15 @@ $records = foreach ($entry in $config.skills) {
     $content = Get-Content -LiteralPath (Join-Path $repoRoot "skills/$($entry.name)/SKILL.md") -Raw
     $description = [regex]::Match($content, '(?m)^description:\s*(.+?)\s*$')
     if (!$description.Success) { throw "Missing description for $($entry.name)" }
-    $origin = if ($entry.category -eq "official-gsap") { "Pinned upstream GSAP" } else { "Package-owned" }
+    $origin = switch ($entry.category) {
+        "official-gsap" { "Pinned upstream GSAP" }
+        "official-impeccable" { "Pinned upstream Impeccable" }
+        "official-prisma" { "Pinned upstream Prisma" }
+        "official-vercel" { "Pinned upstream Vercel" }
+        "official-shadcn" { "Pinned upstream shadcn" }
+        "companion" { "Seeded companion" }
+        default { "Package-owned" }
+    }
     $name = $entry.name
     [pscustomobject]@{
         Name = $name

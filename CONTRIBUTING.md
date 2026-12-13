@@ -22,6 +22,8 @@ The repository validator also limits the combined description budget to preserve
 
 Official GSAP files are kept unmodified. Their descriptions are checked against their pinned source fingerprints rather than shortened to the local description limit. Update `config/upstream-gsap.json` and retain the upstream license when refreshing them.
 
+Other pinned upstream companions use `config/upstream-skills.json` and `pwsh ./scripts/sync-upstream-skills.ps1`. Do not hand-edit vendored upstream skill bodies; refresh from the pin and keep `third-party/<source>/LICENSE` plus `NOTICE.md`.
+
 ## Generated Files
 
 Do not manually maintain:

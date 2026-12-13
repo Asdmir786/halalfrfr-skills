@@ -27,12 +27,13 @@
   },
   "optional": {
     "ai-slop-guard": {
-      "impeccable": "Use rendered evidence and the standalone review if unavailable or execution is outside scope."
+      "impeccable": "Prefer packaged Impeccable when installed; fall back to direct evidence if the launcher is unavailable."
     },
     "database-master": {
-      "prisma-cli": "Use official Prisma CLI documentation matched to the project major.",
-      "prisma-client-api": "Use the official client docs matched to the project major.",
-      "prisma-database-setup": "Use version-matched Prisma database setup and driver docs.",
+      "prisma-cli": "Use the packaged prisma-cli skill matched to the project major.",
+      "prisma-client-api": "Use the packaged prisma-client-api skill matched to the project major.",
+      "prisma-orm-setup": "Use prisma-orm-setup for Prisma 6/7/8 setup and connection repair.",
+      "prisma-database-setup": "Compatibility name; prefer prisma-orm-setup unless explicitly invoked.",
       "prisma-upgrade-v7": "Verify installed and target majors using Prisma migration guides.",
       "neon-postgres": "Use official Neon connectivity and pooling docs for an actual Neon project.",
       "neon-postgres-egress-optimizer": "Correlate engine metrics and actual Neon usage and egress evidence.",
