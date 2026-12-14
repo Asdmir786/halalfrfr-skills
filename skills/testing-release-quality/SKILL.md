@@ -92,6 +92,8 @@ Do not retry away uncertainty. Identify nondeterministic clocks, network depende
 
 ## Release Readiness
 
+When a release changes an authentication, authorization, tenant, token, input, or infrastructure trust boundary, verify the [applicable security controls](../application-security/references/security-checks.md) with actual code, configuration, or test evidence. Include the ordinary success path and denials relevant to the changed boundary. Record failed or unverified material controls in the release decision. Mark irrelevant technologies inapplicable.
+
 Before release verify:
 
 - environment variables and secrets;

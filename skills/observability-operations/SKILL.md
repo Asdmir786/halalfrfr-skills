@@ -140,4 +140,6 @@ For a self-managed API server inspect:
 - backup destination;
 - queue and scheduler supervision.
 
+Use the [infrastructure and data checks](../application-security/references/security-checks.md#infrastructure-data-and-untrusted-inputs) for the actual deployment. Record which edge components terminate HTTP/2 and which proxies and cache layers are trusted. Use provider evidence when a managed component owns a control and application evidence for the origin behavior.
+
 Do not assume a successful deployment command means the service is operational.

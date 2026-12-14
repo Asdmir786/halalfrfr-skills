@@ -43,6 +43,7 @@ try {
         }
 
         $targetRef = if ($source.pin) { $source.pin } else { Resolve-SourceTargetRef -Source $source }
+        $resolved = $null
         $sourceNeedsSync = -not $Update
 
         if ($Update -or $CheckOnly) {
@@ -55,7 +56,7 @@ try {
                 if ($Update) {
                     $targetRef = $latestRef
                     $source.pin = $latestRef
-                    $source.resolvedSha = $latestSha
+                    $resolved = $latestSha
                     $sourceNeedsSync = $true
                 }
             }
@@ -72,9 +73,11 @@ try {
             continue
         }
 
+        if (-not $resolved) {
+            $resolved = Get-LatestGitHubSha -Repository $source.repository -Ref $targetRef
+        }
         $extractRoot = Join-Path $workRoot $source.id
-        $checkout = Get-GitHubTarball -Repository $source.repository -Ref $targetRef -DestinationDirectory $extractRoot
-        $resolved = Get-LatestGitHubSha -Repository $source.repository -Ref $targetRef
+        $checkout = Get-GitHubTarball -Repository $source.repository -Ref $resolved -DestinationDirectory $extractRoot
         $source.resolvedSha = $resolved
 
         $exclude = @($source.exclude)

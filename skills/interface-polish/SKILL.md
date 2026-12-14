@@ -338,6 +338,8 @@ Read:
 
 references/interaction-polish.md
 
+Use the [interaction patterns](references/interaction-polish.md#patterns-by-interaction) when choosing press feedback, tooltip timing, control origins, state continuity, loading feedback, or confirmation motion. Verify each chosen pattern with the input methods and motion preferences the surface supports.
+
 ## Enter and Exit
 
 Entrance and exit behavior should feel related.

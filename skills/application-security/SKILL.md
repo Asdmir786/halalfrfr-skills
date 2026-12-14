@@ -30,6 +30,8 @@ Identify:
 
 Use the project's `docs/SECURITY.md` and update it when decisions change.
 
+Use the [application security checks](references/security-checks.md) for the baseline, the sign-in methods in use, and the specific risks that match the project's stack. Identify applicable controls and preserve successful existing flows. For a release changing a security boundary, record the evidence for the affected checks and surface material failures or missing evidence in the release decision.
+
 ## Review Areas
 
 ### Access control
@@ -119,7 +121,7 @@ Use `dependency-freshness` for upgrades and compatibility.
 1. inspect architecture and trust boundaries;
 2. inspect relevant code and configuration;
 3. trace high-risk flows end to end;
-4. reproduce or prove findings when safe;
+4. verify the control using in-scope code, configuration, approved defensive tests, or existing evidence;
 5. rank by exploitability, impact, exposure, and confidence;
 6. distinguish confirmed vulnerabilities from hardening suggestions;
 7. propose the smallest reliable fix and regression test;
@@ -135,7 +137,7 @@ For each finding include:
 - severity;
 - confidence;
 - affected asset and actor;
-- attack path;
+- affected trust boundary and actor prerequisites;
 - evidence and exact location;
 - impact;
 - remediation;

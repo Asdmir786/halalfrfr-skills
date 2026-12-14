@@ -62,6 +62,8 @@ Prefer this hierarchy when appropriate:
 
 Do not let summary cards consume more attention than the user's actual work.
 
+Use [UX laws in product workflows](references/ux-laws.md) when the work involves action hierarchy, grouping, choice, forms, or feedback. Select the principles that address the observed problem and verify the relevant flow.
+
 ## Tables and Lists
 
 For operational data, tables or structured lists are often the primary interface.

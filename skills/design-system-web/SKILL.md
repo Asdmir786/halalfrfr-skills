@@ -301,6 +301,8 @@ tight relationship
 
 Do not treat every gap as an independent visual decision.
 
+Use the [product UX laws and examples](../saas-dashboard-ux/references/ux-laws.md#attention-grouping-and-choice) to turn meaningful relationships into spacing, surface, and control patterns. Apply the resulting tokens and component choices in context.
+
 ## Radius
 
 Radius should express the visual system.

@@ -12,14 +12,14 @@ https://cheatsheetseries.owasp.org/
 
 # Security Review Skill
 
-Identify exploitable security vulnerabilities in code. Report only **HIGH CONFIDENCE** findings—clear vulnerable patterns with attacker-controlled input.
+Identify security vulnerabilities from evidence about the code, actors, configuration, and trust boundaries. Report high-confidence vulnerabilities as findings and mark material open questions as needing verification. Use [application security checks](../application-security/references/security-checks.md) to select defensive checks for the actual stack.
 
 ## Scope: Research vs. Reporting
 
 **CRITICAL DISTINCTION:**
 
-- **Report on**: Only the specific file, diff, or code provided by the user
-- **Research**: The ENTIRE codebase to build confidence before reporting
+- **Report on** the scope the user requested.
+- **Research** the relevant paths, ownership rules, and deployment configuration needed to establish the finding.
 
 Before flagging any issue, you MUST research the codebase to understand:
 - Where does this input actually come from? (Trace data flow)
@@ -42,8 +42,9 @@ Before flagging any issue, you MUST research the codebase to understand:
 ### General Rules
 - Test files (unless explicitly reviewing test security)
 - Dead code, commented code, documentation strings
-- Patterns using **constants** or **server-controlled configuration**
-- Code paths that require prior authentication to reach (note the auth requirement instead)
+- Patterns where trusted configuration and the rest of the data flow keep the specific operation safe. Check defaults, authorization, redirects, and any input that reaches the same operation.
+
+Include authenticated paths in scope. Identify which account, role, or tenant can reach the operation and which action or data is outside that actor's authority. Check ownership, role boundaries, cross-tenant access, and sensitive workflow transitions.
 
 ### Server-Controlled Values (NOT Attacker-Controlled)
 
@@ -57,9 +58,9 @@ These are configured by operators, not controlled by attackers:
 | Framework constants | `django.conf.settings.*` | Not user-modifiable |
 | Hardcoded values | `BASE_URL = "https://api.internal"` | Compile-time constants |
 
-**SSRF Example - NOT a vulnerability:**
+**SSRF review example with a configured base URL:**
 ```python
-# SAFE: URL comes from Django settings (server-controlled)
+# Verify who controls path, how the URL is constructed, and what redirects are allowed.
 response = requests.get(f"{settings.SEER_AUTOFIX_URL}{path}")
 ```
 
@@ -103,6 +104,7 @@ What type of code am I reviewing?
 | External requests | `ssrf.md` |
 | Business workflows | `business-logic.md` |
 | GraphQL, REST design | `api-security.md` |
+| WebSocket, prototype pollution, agent input | `modern-threats.md` |
 | Config, headers, CORS | `misconfiguration.md` |
 | CI/CD, dependencies | `supply-chain.md` |
 | Error handling | `error-handling.md` |
@@ -116,19 +118,21 @@ Based on file extension or imports:
 |------------|-------|
 | `.py`, `django`, `flask`, `fastapi` | `languages/python.md` |
 | `.js`, `.ts`, `express`, `react`, `vue`, `next` | `languages/javascript.md` |
-| `.go`, `go.mod` | `languages/go.md` |
-| `.rs`, `Cargo.toml` | `languages/rust.md` |
-| `.java`, `spring`, `@Controller` | `languages/java.md` |
+| `.go`, `go.mod` | [Go security guidance](https://go.dev/doc/security/) |
+| `.rs`, `Cargo.toml` | [RustSec advisories](https://rustsec.org/) and version-matched framework documentation |
+| `.java`, `spring`, `@Controller` | [Java secure coding guidelines](https://www.oracle.com/java/technologies/javase/seccodeguide.html) and the project's framework documentation |
 
 ### 3. Load Infrastructure Guide (if applicable)
 
 | File Type | Guide |
 |-----------|-------|
 | `Dockerfile`, `.dockerignore` | `infrastructure/docker.md` |
-| K8s manifests, Helm charts | `infrastructure/kubernetes.md` |
-| `.tf`, Terraform | `infrastructure/terraform.md` |
-| GitHub Actions, `.gitlab-ci.yml` | `infrastructure/ci-cd.md` |
-| AWS/GCP/Azure configs, IAM | `infrastructure/cloud.md` |
+| K8s manifests, Helm charts | [Kubernetes security checklist](https://kubernetes.io/docs/concepts/security/security-checklist/) |
+| `.tf`, Terraform | [Terraform sensitive data guidance](https://developer.hashicorp.com/terraform/language/manage-sensitive-data) and the relevant provider security documentation |
+| GitHub Actions, `.gitlab-ci.yml` | [GitHub Actions security](https://docs.github.com/en/actions/reference/security/secure-use) or [GitLab pipeline security](https://docs.gitlab.com/ci/pipeline_security/) |
+| AWS/GCP/Azure configs, IAM | The detected provider's current security and IAM guidance for the resources in scope |
+
+If a stack guide is unavailable, use the bundled subject references and verify framework-specific assumptions with the installed version and official documentation.
 
 ### 4. Research Before Flagging
 
@@ -141,11 +145,11 @@ Based on file extension or imports:
 
 Only report issues where you have HIGH confidence after understanding the broader context.
 
-### 5. Verify Exploitability
+### 5. Verify Trust and Impact
 
 For each potential finding, confirm:
 
-**Is the input attacker-controlled?**
+**What can the actor influence, and what does the target operation permit?**
 
 | Attacker-Controlled (Investigate) | Server-Controlled (Usually Safe) |
 |-----------------------------------|----------------------------------|
@@ -166,9 +170,11 @@ For each potential finding, confirm:
 - Input validation before this code
 - Sanitization libraries (DOMPurify, bleach, etc.)
 
-### 6. Report HIGH Confidence Only
+Review source and configuration, trace data and authorization, and use scoped defensive tests or existing evidence to establish impact. Record the verification gaps when the available evidence is insufficient.
 
-Skip theoretical issues. Report only what you've confirmed is exploitable after research.
+### 6. Report Findings and Evidence Gaps
+
+State the severity, confidence, actor prerequisites, and remediation. Confirm a vulnerability only when the evidence supports it. Keep speculative cases and hardening suggestions outside confirmed findings.
 
 ---
 
@@ -176,7 +182,7 @@ Skip theoretical issues. Report only what you've confirmed is exploitable after 
 
 | Severity | Impact | Examples |
 |----------|--------|----------|
-| **Critical** | Direct exploit, severe impact, no auth required | RCE, SQL injection to data, auth bypass, hardcoded secrets |
+| **Critical** | Severe established impact given the actor's prerequisites and exposed data or capability | Remote code execution or broad compromise of privileged access or sensitive data |
 | **High** | Exploitable with conditions, significant impact | Stored XSS, SSRF to metadata, IDOR to sensitive data |
 | **Medium** | Specific conditions required, moderate impact | Reflected XSS, CSRF on state-changing actions, path traversal |
 | **Low** | Defense-in-depth, minimal direct impact | Missing headers, verbose errors, weak algorithms in non-critical context |
@@ -297,16 +303,8 @@ If no vulnerabilities found, state: "No high-confidence vulnerabilities identifi
 | `supply-chain.md` | Dependencies, build security |
 | `logging.md` | Audit failures, log injection |
 
-### Language Guides (`languages/`)
-- `python.md` - Django, Flask, FastAPI patterns
-- `javascript.md` - Node, Express, React, Vue, Next.js
-- `go.md` - Go-specific security patterns
-- `rust.md` - Rust unsafe blocks, FFI security
-- `java.md` - Spring, Java EE patterns
+### Bundled language and infrastructure guides
 
-### Infrastructure (`infrastructure/`)
-- `docker.md` - Container security
-- `kubernetes.md` - K8s RBAC, secrets, policies
-- `terraform.md` - IaC security
-- `ci-cd.md` - Pipeline security
-- `cloud.md` - AWS/GCP/Azure security
+- [Python](languages/python.md) for Django, Flask, and FastAPI
+- [JavaScript](languages/javascript.md) for Node, Express, React, Vue, and Next.js
+- [Docker](infrastructure/docker.md) for container security

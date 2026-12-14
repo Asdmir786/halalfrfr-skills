@@ -9,7 +9,7 @@ Use the smallest relevant set.
 | New visual concept | creative-direction | design-system-web |
 | Reusable visual system | design-system-web | frontend-ui-engineering |
 | Images, renders, video, media | asset-direction | frontend-performance |
-| Final visual refinement | interface-polish | frontend-ui-engineering |
+| Final visual refinement or routine control motion | interface-polish | frontend-ui-engineering |
 | Component/state/code structure | frontend-architecture | frontend-ui-engineering |
 | UI implementation | frontend-ui-engineering | relevant specialists |
 | Responsive recomposition | responsive-composition | frontend-ui-engineering |
@@ -19,10 +19,11 @@ Use the smallest relevant set.
 | Screenshot/mockup implementation | visual-reference-to-code | visual-qa |
 | Extract existing visual system | extract-design-system | design-system-web |
 | Existing product redesign | redesign-existing-projects | audit-selected specialists |
-| Complex motion or scroll choreography | advanced-motion | Selected library APIs and frontend-performance when justified |
+| Gesture choreography, shared transitions, or expressive route motion | advanced-motion | frontend-accessibility for gesture alternatives and frontend-performance for costly effects |
 | Three.js/R3F/WebGL | web-3d | frontend-performance |
 | Browser visual verification | visual-qa | task specialist |
 | Operational SaaS/dashboard UX | saas-dashboard-ux | design-system-web when reusable system rules are in scope |
+| Product flow hierarchy, choice, grouping, progress, or completion | saas-dashboard-ux | validation-and-errors when flow semantics or recovery need review |
 | Generic AI-looking UI | ai-slop-guard | Visual evidence or interface-polish for concrete issues |
 | Product microcopy and errors | product-copy-quality | saas-dashboard-ux |
 

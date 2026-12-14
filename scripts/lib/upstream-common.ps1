@@ -100,13 +100,11 @@ function Get-GitHubTarball {
         throw "gh auth token is required to download $Repository@$Ref"
     }
     $url = "https://api.github.com/repos/$Repository/tarball/$Ref"
-    & curl.exe -fsSL `
-        -H "Authorization: Bearer $token" `
-        -H "Accept: application/vnd.github+json" `
-        -H "User-Agent: halalfrfr-skills-sync" `
-        -o $archive `
-        $url
-    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $archive) -or (Get-Item -LiteralPath $archive).Length -lt 100) {
+    Invoke-WebRequest -Uri $url -OutFile $archive -UserAgent "halalfrfr-skills-sync" -Headers @{
+        Authorization = "Bearer $token"
+        Accept = "application/vnd.github+json"
+    }
+    if (-not (Test-Path -LiteralPath $archive) -or (Get-Item -LiteralPath $archive).Length -lt 100) {
         throw "Failed to download tarball for $Repository@$Ref"
     }
 

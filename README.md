@@ -147,7 +147,7 @@ Source: [GreenSock's official GSAP skills](https://github.com/greensock/gsap-ski
 
 Pins and fingerprints live in `config/upstream-skills.json`. Notices and licenses live under `third-party/<source>/`.
 
-A scheduled GitHub Action (`.github/workflows/update-upstream-skills.yml`) checks those pins daily, commits updates to `main` when upstream moves, and writes a run summary. Watch this repository for notifications. After a bump lands: `git pull --ff-only`, then `pwsh ./scripts/setup.ps1`.
+A scheduled GitHub Action (`.github/workflows/update-upstream-skills.yml`) checks those pins daily and opens a validated pull request when upstream moves. Review changes before merging. Refresh local installs after a merge with `git pull --ff-only` and `pwsh ./scripts/setup.ps1`.
 
 ## Installation
 

@@ -1064,11 +1064,11 @@
             },
             {
               "path": "skills/security-review/references/api-security.md",
-              "sha256": "65B2456B4C5AE0D6D9849EAC8196AC03FBEFBF88657C5E069A8AA5063DD6AFBF"
+              "sha256": "AB1FA43561CACCB2F56A154FE6606BCE85BE187D67EECA919253B7A3439660AD"
             },
             {
               "path": "skills/security-review/references/authentication.md",
-              "sha256": "7BC598CD4AF33BB62406F5A0E8FF7ADEBFF83C04E5FB449E6738F96AE0E26BE6"
+              "sha256": "6BA0A35CA2B5EF4C603222472D0FEC8D440CDCE0F39A053B30AB8698A2AAA16A"
             },
             {
               "path": "skills/security-review/references/authorization.md",
@@ -1132,7 +1132,7 @@
             },
             {
               "path": "skills/security-review/SKILL.md",
-              "sha256": "6D36FA39ADA88C8E66FDD4C52C3B846B0F27602D49871856D4BFF90CC94719E5"
+              "sha256": "9E6ED7CA30B792F2277A67801F7761D88E4B76B71F8EE7FFAF26543D7DA6F48B"
             }
           ]
         }

@@ -165,11 +165,13 @@ Microsoft research indicates MFA blocks 99.9% of account compromises.
 
 ### MFA Implementation Checklist
 
-- [ ] Require MFA for all users (not just optional)
-- [ ] Support multiple MFA methods (TOTP, WebAuthn, SMS as fallback)
+- [ ] Determine MFA and step-up requirements from product risk, account privileges, and applicable policy. Verify that the sign-in methods the product offers continue to work.
+- [ ] Prefer phishing-resistant methods where higher assurance is needed. Define recovery and any lower-assurance fallback explicitly based on risk.
 - [ ] Implement MFA bypass codes for recovery (store securely)
 - [ ] Require re-authentication before disabling MFA
 - [ ] Log all MFA events
+
+Use the [common sign-in and identity checks](../../application-security/references/security-checks.md#common-sign-in-methods) for password, Google, or other methods in use. Apply one-time-code and replay checks when such credentials are issued or accepted.
 
 ### WebAuthn/FIDO2 (Preferred)
 

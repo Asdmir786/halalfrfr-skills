@@ -288,6 +288,9 @@ For motion-heavy sections inspect:
 - cleanup
 - layout after animation
 - reduced-motion behavior
+- repeat activation, reversal, and cancellation where supported
+- route transitions with fast navigation, Back and Forward, and visible focus
+- pause or fallback behavior when the route or data is still loading
 
 Coordinate motion defects with:
 

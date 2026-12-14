@@ -335,25 +335,7 @@ app.config['GRAPHQL_INTROSPECTION'] = False
 
 ### Batching Attack Prevention
 
-```python
-# VULNERABLE: Allows unlimited batched mutations
-# [
-#   { "query": "mutation { login(user: 'a', pass: 'a') }" },
-#   { "query": "mutation { login(user: 'a', pass: 'b') }" },
-#   ...
-# ]
-
-# SAFE: Limit batch size
-MAX_BATCH_SIZE = 10
-
-@app.route('/graphql', methods=['POST'])
-def graphql_endpoint():
-    data = request.json
-
-    if isinstance(data, list):
-        if len(data) > MAX_BATCH_SIZE:
-            return jsonify({'error': 'Batch size exceeded'}), 400
-```
+Apply a resource budget to each GraphQL document and limit batches where the server permits them. Sensitive operations such as password or OTP verification need their own account or challenge attempt budget at the shared verifier. Each invocation counts whether operations use aliases, batching, or another transport. Disable batching for sensitive operations when appropriate. Verify that allowed requests succeed and that exhausted budgets are enforced across supported entry points. [OWASP GraphQL guidance](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html#mitigating-batching-attacks)
 
 ---
 

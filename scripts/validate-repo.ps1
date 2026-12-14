@@ -270,7 +270,7 @@ foreach ($skillName in $expectedSkills) {
     $referenceMatches = @(
         [regex]::Matches(
             $content,
-            '(?<![A-Za-z0-9./-])references/[A-Za-z0-9._/-]+\.md'
+            '(?<![A-Za-z0-9./-])(?:references|languages|infrastructure)/[A-Za-z0-9._/-]+\.md'
         ) |
         ForEach-Object {
             $_.Value

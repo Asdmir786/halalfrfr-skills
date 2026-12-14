@@ -45,6 +45,8 @@ For each endpoint or command define:
 
 Validate all untrusted input at the boundary.
 
+When a transport or provider introduces a security boundary, use the applicable [application security checks](../application-security/references/security-checks.md). For GraphQL, count sensitive operations individually when applying verification attempt and resource limits. WebSocket messages or subscriptions must pass resource authorization at their own operation boundary.
+
 ## Error Envelope
 
 Use a predictable structure, for example:

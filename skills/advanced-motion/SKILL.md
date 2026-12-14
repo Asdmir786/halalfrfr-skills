@@ -370,6 +370,8 @@ The user should understand that the action succeeded.
 
 Respect the framework's routing and rendering model.
 
+Use [gesture and page transition patterns](references/page-transitions.md) for shared elements, gestures, and expressive route transitions. Include interruption, normal navigation, reduced motion, and focus in the plan.
+
 ## Text Animation
 
 Text animation can be effective when it supports:

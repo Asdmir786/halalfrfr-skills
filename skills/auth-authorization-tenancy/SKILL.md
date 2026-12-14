@@ -40,6 +40,8 @@ Use a maintained authentication/session implementation appropriate to the stack.
 
 Do not invent password hashing, reset-token, or session cryptography from scratch.
 
+Verify the [sign-in methods and identity controls](../application-security/references/security-checks.md#common-sign-in-methods) that the project actually uses. Include normal account access, provider identity mapping, recovery, and session revocation in the relevant cases.
+
 ## Browser and Cross-Origin Sessions
 
 For Vercel frontend plus separate API, decide explicitly between secure cookie-based sessions and token/OAuth flows.

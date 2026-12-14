@@ -11,6 +11,8 @@ Keep identity and permission behavior explicit, backend-enforced, and consistent
 
 Use auth-authorization-tenancy for deeper multi-tenant, cross-origin session, object-level permissions or plan entitlement checks. Keep authoritative permission and session semantics here.
 
+Use the [sign-in controls](../application-security/references/security-checks.md#common-sign-in-methods) for password and Google authentication, and the linked identity and token checks for integrations the project uses. Preserve valid sign-in and recovery when adding or verifying controls. Determine MFA and step-up requirements from the product's risk, roles, and requirements.
+
 ## Principles
 - Authentication = who is the actor?
 - Authorization = may this actor perform this action on this resource?

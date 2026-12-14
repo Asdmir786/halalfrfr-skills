@@ -6,101 +6,137 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  actions: read
+  contents: read
 
 concurrency:
   group: update-upstream-skills
   cancel-in-progress: false
 
 jobs:
-  update:
+  prepare:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Detect upstream drift
-        id: check
+      - name: Check for a pending update review
+        id: pending
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pending_url=$(gh pr list --base main --state open --limit 100 \
+            --json headRefName,isCrossRepository,url \
+            --jq 'map(select(.isCrossRepository == false and (.headRefName | startswith("automation/upstream-skills-"))))[0].url // ""')
+          if [[ -n "$pending_url" ]]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "Upstream skill review pending at $pending_url" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Refresh and validate upstream pins
+        if: steps.pending.outputs.found != 'true'
         shell: pwsh
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          $ErrorActionPreference = "Continue"
-          & ./scripts/sync-upstream-skills.ps1 -CheckOnly
-          $code = $LASTEXITCODE
-          if ($code -eq 2) {
-            "changed=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          }
-          elseif ($code -eq 0) {
-            "changed=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          }
-          else {
-            throw "sync-upstream-skills.ps1 -CheckOnly failed with exit code $code"
-          }
-
-      - name: Apply upstream updates
-        if: steps.check.outputs.changed == 'true'
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          $ErrorActionPreference = "Continue"
           & ./scripts/sync-upstream-skills.ps1 -Update
           $code = $LASTEXITCODE
           if ($code -notin 0, 2) {
-            throw "sync-upstream-skills.ps1 -Update failed with exit code $code"
+            throw "Upstream sync failed with exit code $code"
           }
-          & ./scripts/sync-all.ps1
-          $ErrorActionPreference = "Stop"
-          & ./scripts/validate-repo.ps1
+          & ./scripts/check.ps1
+          exit 0
 
-      - name: Commit and push updates
-        if: steps.check.outputs.changed == 'true'
+      - name: Package the proposed changes
+        if: steps.pending.outputs.found != 'true'
+        id: patch
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet && git diff --cached --quiet; then
-            echo "### Upstream skills" >> "$GITHUB_STEP_SUMMARY"
-            echo "Drift detected but worktree stayed clean after sync." >> "$GITHUB_STEP_SUMMARY"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No upstream updates detected." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          git diff --cached --binary --full-index --no-ext-diff > "$RUNNER_TEMP/upstream-skills.patch"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          CHANGED=$(git diff --cached --name-only | tr '\n' ' ')
-          git commit -m "$(cat <<EOF
-          chore: update pinned upstream skills
+      - name: Upload validated patch
+        if: steps.patch.outputs.changed == 'true'
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: upstream-skills-patch
+          path: ${{ runner.temp }}/upstream-skills.patch
+          if-no-files-found: error
+          retention-days: 7
 
-          Automated refresh from scheduled upstream sync.
-          Changed paths: ${CHANGED}
-          EOF
-          )"
-          git push origin HEAD:main
+  propose:
+    needs: prepare
+    if: needs.prepare.outputs.artifact-id != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
 
-          {
-            echo "### Upstream skills updated"
-            echo
-            echo "Pushed commit \`$(git rev-parse --short HEAD)\` to \`main\`."
-            echo
-            echo "Changed files:"
-            echo
-            git show --name-only --pretty=format: HEAD | sed '/^$/d' | sed 's/^/- /'
-            echo
-            echo "Local machines: \`git pull --ff-only\` in this repo, then \`pwsh ./scripts/setup.ps1\`."
-            echo "For Impeccable engine binaries, also run \`npx impeccable update\` after install."
-          } >> "$GITHUB_STEP_SUMMARY"
+    steps:
+      - name: Checkout the validated base
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
 
-      - name: Summarize no-op
-        if: steps.check.outputs.changed != 'true'
+      - name: Download validated patch
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact-id }}
+          path: ${{ runner.temp }}/upstream-skills-patch
+
+      - name: Stage the skill updates as data
         shell: bash
         run: |
+          set -euo pipefail
+          git apply --index "$RUNNER_TEMP/upstream-skills-patch/upstream-skills.patch"
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              skills/*|third-party/*|config/upstream-skills.json|docs/SKILL-REGISTRY.md) ;;
+              *) echo "Unexpected path in upstream refresh: $path" >&2; exit 1 ;;
+            esac
+          done < <(git diff --cached --name-only --no-renames -z)
+
+      - name: Open an upstream skill review
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch="automation/upstream-skills-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update pinned upstream skills"
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+
+          body="$RUNNER_TEMP/upstream-skills-pr.md"
+          cat > "$body" <<'EOF'
+          Scheduled upstream pin refresh. The preparation job regenerated and validated the package before publishing this patch.
+
+          Review changes to instructions, scripts, runtime downloads and commands, hooks, permissions, and provenance before merging. Use the bundled skill scanner as an additional signal where appropriate. Inspect changed commands before executing them and record any unresolved behavior.
+          EOF
+          pr_url=$(gh pr create --base main --head "$branch" --title "Update pinned upstream skills" --body-file "$body")
           {
-            echo "### Upstream skills"
+            echo "Opened upstream skill review at $pr_url"
             echo
-            echo "No upstream updates detected."
+            echo "Changed files"
+            git show --name-only --pretty=format: HEAD
           } >> "$GITHUB_STEP_SUMMARY"
