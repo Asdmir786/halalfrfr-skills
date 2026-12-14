@@ -11,7 +11,8 @@
 | Animate UI | strong | animated primitives | Reusable animated React primitives. | https://animate-ui.com |
 | Vengence UI | optional | creative components | Experimental creative component reference. | https://vengenceui.com |
 | Cult UI | strong | creative components | Experimental and high-end UI component reference. | https://www.cult-ui.com |
-| Kokonut UI | strong | React components | Modern React/Tailwind component patterns. | https://kokonutui.com |
+| Kokonut UI | strong | shadcn registry | Free AI composer, attachment, streaming, citation, and agent approval patterns. Check each component and its dependencies. | https://kokonutui.com/docs/ai |
+| Kibo UI | strong | shadcn registry | Open-source data tables, filters, pickers, empty states, and keyboard-driven product controls. | https://www.kibo-ui.com/docs |
 | SmoothUI | strong | motion components | Motion-focused React interface components. | https://smoothui.dev |
 | Unlumen UI | optional | creative components | Creative visual component reference. | https://ui.unlumen.com |
 | Motion Primitives | core | motion primitives | Reusable motion-based React primitives. | https://motion-primitives.com |
@@ -20,5 +21,5 @@
 | Uilora | optional | UI reference | Additional UI component/reference source. | https://uilora.com |
 | Forge UI | optional | component library | Additional component source and reference. | https://forgeui.in |
 | Animshelf | strong | animation snippets | Animation snippets and effect inspiration. | https://animshelf.dev |
-| Bklit UI | strong | data/UI components | Polished data visualization and shadcn-oriented UI components. | https://bklit.com |
+| Bklit UI | strong | chart registry | MIT-licensed React chart components. Studio has separate terms. Check theme, dependencies, and accessible data alternatives. | https://bklit.com |
 | AnimmasterLib | unresolved | animation resource | Keep on research list until the canonical URL/source is verified. | Unresolved |

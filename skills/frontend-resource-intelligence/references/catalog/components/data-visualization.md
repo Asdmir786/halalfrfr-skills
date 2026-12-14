@@ -9,4 +9,4 @@
 | shadcn Charts | core | chart components | Design-system-friendly chart patterns for shadcn projects. | https://ui.shadcn.com/charts |
 | Visx | strong | visualization primitives | Low-level custom React visualization primitives. | https://airbnb.io/visx |
 | Nivo | secondary | chart library | Rich chart collection for specialized visualization needs. | https://nivo.rocks |
-| Bklit | strong | visualization components | Polished dashboard and visualization reference. | https://bklit.com |
+| Bklit UI | strong | visualization components | MIT-licensed charts for operational trends, comparisons, and sparklines. Provide an accessible data alternative. | https://bklit.com |

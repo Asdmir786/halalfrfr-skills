@@ -16,6 +16,10 @@ For greenfield, broad, risky, cross-layer, or materially ambiguous work, use the
 
 Design software people can operate, not a collection of attractive cards.
 
+## Whole-Product Reviews
+
+For full-app audits and modernization plans, use the [whole-product review workflow](references/whole-product-review.md). Include every in-scope route and identify which roles and states were observed. Use representative screens to establish shared design patterns and apply those patterns across the inventory.
+
 ## Start With the Role
 
 For each workspace or dashboard define:

@@ -186,10 +186,18 @@
   {
     "Category": "Component Libraries",
     "Name": "Kokonut UI",
-    "URL": "https://kokonutui.com",
-    "Kind": "React components",
+    "URL": "https://kokonutui.com/docs/ai",
+    "Kind": "shadcn registry",
     "Tier": "strong",
-    "Use": "Modern React/Tailwind component patterns."
+    "Use": "Free AI composer, attachment, streaming, citation, and agent approval patterns. Check each component and its dependencies."
+  },
+  {
+    "Category": "Component Libraries",
+    "Name": "Kibo UI",
+    "URL": "https://www.kibo-ui.com/docs",
+    "Kind": "shadcn registry",
+    "Tier": "strong",
+    "Use": "Open-source data tables, filters, pickers, empty states, and keyboard-driven product controls."
   },
   {
     "Category": "Component Libraries",
@@ -259,9 +267,9 @@
     "Category": "Component Libraries",
     "Name": "Bklit UI",
     "URL": "https://bklit.com",
-    "Kind": "data/UI components",
+    "Kind": "chart registry",
     "Tier": "strong",
-    "Use": "Polished data visualization and shadcn-oriented UI components."
+    "Use": "MIT-licensed React chart components. Studio has separate terms. Check theme, dependencies, and accessible data alternatives."
   },
   {
     "Category": "Component Libraries",
@@ -313,11 +321,11 @@
   },
   {
     "Category": "Data Visualization",
-    "Name": "Bklit",
+    "Name": "Bklit UI",
     "URL": "https://bklit.com",
     "Kind": "visualization components",
     "Tier": "strong",
-    "Use": "Polished dashboard and visualization reference."
+    "Use": "MIT-licensed charts for operational trends, comparisons, and sparklines. Provide an accessible data alternative."
   },
   {
     "Category": "Icons",

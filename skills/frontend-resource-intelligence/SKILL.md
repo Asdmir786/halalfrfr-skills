@@ -316,7 +316,9 @@ Examples:
 - primitive behavior: Base UI, Radix UI, or React Aria
 - component discovery: 21st.dev
 - creative React effects: React Bits or Motion Primitives
-- dashboard charts: Recharts, shadcn Charts, or Tremor
+- operational table, filter, and picker examples: Kibo UI or the relevant production design system
+- AI chat and agent interactions: Kokonut UI
+- dashboard charts: Bklit UI, Recharts, shadcn Charts, or Tremor
 - micro-interactions: Motion
 - complex scroll choreography: GSAP
 - React WebGL: React Three Fiber plus Drei

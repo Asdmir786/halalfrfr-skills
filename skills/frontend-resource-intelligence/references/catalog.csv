@@ -23,7 +23,8 @@ Category,Name,URL,Kind,Tier,Use
 "Component Libraries","Animate UI","https://animate-ui.com","animated primitives","strong","Reusable animated React primitives."
 "Component Libraries","Vengence UI","https://vengenceui.com","creative components","optional","Experimental creative component reference."
 "Component Libraries","Cult UI","https://www.cult-ui.com","creative components","strong","Experimental and high-end UI component reference."
-"Component Libraries","Kokonut UI","https://kokonutui.com","React components","strong","Modern React/Tailwind component patterns."
+"Component Libraries","Kokonut UI","https://kokonutui.com/docs/ai","shadcn registry","strong","Free AI composer, attachment, streaming, citation, and agent approval patterns. Check each component and its dependencies."
+"Component Libraries","Kibo UI","https://www.kibo-ui.com/docs","shadcn registry","strong","Open-source data tables, filters, pickers, empty states, and keyboard-driven product controls."
 "Component Libraries","SmoothUI","https://smoothui.dev","motion components","strong","Motion-focused React interface components."
 "Component Libraries","Unlumen UI","https://ui.unlumen.com","creative components","optional","Creative visual component reference."
 "Component Libraries","Motion Primitives","https://motion-primitives.com","motion primitives","core","Reusable motion-based React primitives."
@@ -32,7 +33,7 @@ Category,Name,URL,Kind,Tier,Use
 "Component Libraries","Uilora","https://uilora.com","UI reference","optional","Additional UI component/reference source."
 "Component Libraries","Forge UI","https://forgeui.in","component library","optional","Additional component source and reference."
 "Component Libraries","Animshelf","https://animshelf.dev","animation snippets","strong","Animation snippets and effect inspiration."
-"Component Libraries","Bklit UI","https://bklit.com","data/UI components","strong","Polished data visualization and shadcn-oriented UI components."
+"Component Libraries","Bklit UI","https://bklit.com","chart registry","strong","MIT-licensed React chart components. Studio has separate terms. Check theme, dependencies, and accessible data alternatives."
 "Component Libraries","AnimmasterLib","","animation resource","unresolved","Keep on research list until the canonical URL/source is verified."
 
 "Data Visualization","Tremor","https://www.tremor.so","dashboard components","core","Dashboard, KPI and analytical UI patterns."
@@ -40,7 +41,7 @@ Category,Name,URL,Kind,Tier,Use
 "Data Visualization","shadcn Charts","https://ui.shadcn.com/charts","chart components","core","Design-system-friendly chart patterns for shadcn projects."
 "Data Visualization","Visx","https://airbnb.io/visx","visualization primitives","strong","Low-level custom React visualization primitives."
 "Data Visualization","Nivo","https://nivo.rocks","chart library","secondary","Rich chart collection for specialized visualization needs."
-"Data Visualization","Bklit","https://bklit.com","visualization components","strong","Polished dashboard and visualization reference."
+"Data Visualization","Bklit UI","https://bklit.com","visualization components","strong","MIT-licensed charts for operational trends, comparisons, and sparklines. Provide an accessible data alternative."
 
 "Icons","Lucide","https://lucide.dev","icon system","core","Preferred clean general-purpose icon family when no project icon system exists."
 "Icons","Tabler Icons","https://tabler.io/icons","icon system","strong","Large consistent open-source icon family."
