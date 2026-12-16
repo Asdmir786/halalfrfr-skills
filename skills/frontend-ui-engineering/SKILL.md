@@ -1,6 +1,6 @@
 ---
 name: frontend-ui-engineering
-description: Implement production UI in the detected stack, including components, forms, accessible interactions, responsive layout, and loading, empty and error states.
+description: Implement production UI in the detected stack, including components, forms, responsive layout, accessible interactions, popups and notifications, and loading, empty and error states.
 ---
 
 # Frontend UI Engineering
@@ -241,6 +241,10 @@ Not every component needs every state.
 
 Implement states that the interaction actually has.
 
+## Overlays and feedback
+
+For a generic request such as “add a popup,” infer its purpose from the flow and choose the least interruptive pattern that meets it. Also choose appropriate feedback when a requested flow needs it to be complete. Implement the addition, replacement, or removal within scope using existing components where suitable. Honor any specifically named pattern or control. Use the [overlay and feedback guide](references/overlays-and-feedback.md) for choices and verification.
+
 ## Loading
 
 Loading UI should communicate progress without causing unnecessary layout instability.
@@ -430,6 +434,8 @@ Before considering the implementation finished:
 7. verify visual output
 
 Use the project's existing commands rather than inventing command names.
+
+For changes to public pages intended to appear in search, verify the [public routes](references/public-route-checks.md) before completing the frontend work.
 
 For final browser visual review route to:
 

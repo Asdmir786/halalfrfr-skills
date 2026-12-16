@@ -11,7 +11,7 @@ Use the smallest relevant set.
 | Images, renders, video, media | asset-direction | frontend-performance |
 | Final visual refinement or routine control motion | interface-polish | frontend-ui-engineering |
 | Component/state/code structure | frontend-architecture | frontend-ui-engineering |
-| UI implementation | frontend-ui-engineering | relevant specialists |
+| UI implementation, including generic popup, overlay, or feedback requests | frontend-ui-engineering | relevant specialists |
 | Responsive recomposition | responsive-composition | frontend-ui-engineering |
 | shadcn work | shadcn-integration | frontend-ui-engineering |
 | Performance diagnosis | frontend-performance | bottleneck specialist |

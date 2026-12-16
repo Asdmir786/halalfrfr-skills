@@ -94,6 +94,12 @@ Do not retry away uncertainty. Identify nondeterministic clocks, network depende
 
 When a release changes an authentication, authorization, tenant, token, input, or infrastructure trust boundary, verify the [applicable security controls](../application-security/references/security-checks.md) with actual code, configuration, or test evidence. Include the ordinary success path and denials relevant to the changed boundary. Record failed or unverified material controls in the release decision. Mark irrelevant technologies inapplicable.
 
+For changes to hosting, networking, workload identity, or deployed data access, document the relevant [cloud and data boundary evidence](../application-security/references/cloud-and-data-boundaries.md).
+
+For a public launch or material changes to tracking, collection, sales, or disclosures, record the evidence from the [public-site launch checks](../project-intake-and-docs/references/public-site-launch.md). When changing public indexable routes, include the [public-route checks](../frontend-ui-engineering/references/public-route-checks.md).
+
+For releases that add model access or change its data access, tool permissions, or paid usage, verify the relevant [AI feature boundaries and budgets](../application-security/references/ai-feature-safety.md).
+
 Before release verify:
 
 - environment variables and secrets;

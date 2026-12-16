@@ -1,6 +1,6 @@
 ---
 name: project-intake-and-docs
-description: Capture useful project instructions, constraints, product requirements and architecture decisions in an existing or new repository.
+description: Capture project instructions, product constraints, architecture decisions, and applicable public-site launch requirements in an existing or new repository.
 metadata:
   family: halalfrfr
   version: "4.0.0"
@@ -112,6 +112,8 @@ For new or heavily incomplete software, propose and build one end-to-end flow th
 Never overwrite established documents blindly. Merge evidence, preserve confirmed decisions, mark contradictions, and summarize material changes.
 
 If code and documents disagree, determine whether the code is defective, the document is stale, or the product decision changed before rewriting either.
+
+For a public-site launch or a material change to collection, tracking, sales, or disclosures, use the [public-site launch checks](references/public-site-launch.md) and record the findings in existing project records.
 
 ## Keep Memory Alive
 

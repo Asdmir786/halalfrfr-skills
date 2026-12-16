@@ -1,0 +1,14 @@
+# Private database boundaries
+
+Use when a datastore is intended to accept connections only from approved networks or identities. Identify the engine, environment, client and migration paths, and direct or pooled endpoint from project configuration and deployment evidence.
+
+| Boundary | Verify |
+| --- | --- |
+| Network and DNS | Check the deployed public-access setting, listeners and firewalls, private endpoint or route, and DNS resolution from each intended runtime. Include workers, migrations, and administration. Use the existing private runner, managed session, or approved private access path for operations. Browser and mobile data access goes through an authorized application interface for a private datastore. |
+| Connection security | Require transport encryption and verify server identity with the engine and driver's supported certificate settings. Check the application's actual endpoint through any proxy or pooler. Check secret or workload credential retrieval, renewal, and connection recovery with controlled evidence. |
+| Database roles and tenant boundaries | Use narrowly scoped runtime privileges. Keep elevated migration and operational privileges separate when the roles differ. Verify grants and applicable row-level or equivalent data controls using the deployed runtime identity, including access through views, routines, jobs, and pools. Private connectivity and database authorization protect different boundaries. |
+| Pooling and recovery | Check per-runtime pool sizes, connection limits, and short-lived workload bursts. Where identity or tenant state is carried in a session, verify that the selected pooling mode preserves its scope between transactions. Check backup and snapshot access, encryption, retention, and restore evidence from an approved environment. |
+
+For Amazon RDS and Aurora, confirm intended instances are private, the workload can resolve and reach the private endpoint, and security groups allow the intended source groups or approved networks. If RDS Proxy is used, verify the application-to-proxy and proxy-to-database paths and their respective credentials and TLS settings. Apply the same checks to Azure Private Link, Google Cloud private connectivity, or an existing managed or self-hosted private network. [Amazon RDS network scenarios](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.Scenarios.html) · [Amazon RDS Proxy](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html) · [PostgreSQL TLS client verification](https://www.postgresql.org/docs/current/libpq-ssl.html)
+
+Record the real runtime's allowed path and the intended denials using approved configuration, existing tests, or scoped environment evidence. Cover at least an unauthorized source or role as applicable. Verify cross-tenant denial when tenant isolation is a requirement. Follow [database deployment evidence](../../database-master/references/deployment.md) for engine, pooling, and recovery details.

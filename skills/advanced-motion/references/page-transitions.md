@@ -14,6 +14,10 @@ Select an effect because it preserves context, explains a relationship, or suppo
 | Fling or inertia | A gallery or spatial control benefits from momentum after a deliberate gesture. | Users can stop momentum, reach any item with predictable controls, and recover the selection after interruption. |
 | Scroll snap | A sequence of discrete items benefits from alignment, for example a product gallery. | Keyboard, touch, wheel, and adjacent controls can all move through it. Test long content, short viewports, and reduced motion. Allow users to move through or leave the sequence freely. |
 
+## Motion Cue Examples
+
+When a card moves to another group, move the card to its destination and let the destination give a brief secondary emphasis if the change would otherwise be missed. The list updates from actual application state and remains usable as soon as the action resolves. With reduced motion, update in place and use a visible status or emphasis. Similar choices apply to a mask that reveals new context or a line draw that traces a route. Pick the effect that communicates the relationship and supply an instant or calm state with the same information.
+
 ## Page transition recipes
 
 | Recipe | Sequence and suitable use |

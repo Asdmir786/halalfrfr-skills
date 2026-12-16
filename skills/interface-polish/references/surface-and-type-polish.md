@@ -22,6 +22,10 @@ Use consistent roles such as:
 - standard control border
 - emphasized interactive border
 
+## Nested Corners
+
+For two surfaces with parallel edges and a uniform inset, start with the outer radius minus the actual inset, bounded at zero. For example, a `24px` outer radius and an `8px` inset yield a `16px` starting radius. Measure between the visible edges, including any border that affects the inset. Prefer matching design tokens where they fit. Inspect unequal insets and independently shaped inner controls on the rendered surface.
+
 ## Shadows
 
 Use shadows according to elevation.

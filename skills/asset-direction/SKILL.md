@@ -84,9 +84,7 @@ Possible media:
 - shader
 - 3D model
 
-Read:
-
-references/asset-decision-matrix.md
+Use the [asset decision matrix](references/asset-decision-matrix.md) when choosing a medium, including the comparison for background textures.
 
 ## Photography
 

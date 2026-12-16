@@ -10,6 +10,11 @@ Use this reference for design, code review, and release evidence. Identify the s
 - Record each material check as verified, failed, needs evidence, or inapplicable with a reason. For a release changing a relevant security boundary, capture evidence for applicable controls. Surface any failure or missing evidence affecting a material risk in the release decision.
 - Preserve working sign-in methods and product flows. SAML, Microsoft sign-in, GraphQL, PostgreSQL RLS, XML parsing, and WebSocket checks apply when those technologies are present. Account type, product risk, and applicable requirements determine when MFA or stronger authentication is needed. Keep existing authentication methods and normal user success cases in the verification plan.
 
+## Worked coverage examples
+
+- **Data access.** Apply the [cloud and data boundary checks](cloud-and-data-boundaries.md) to the deployed client, API, worker, database, and object storage paths that exist. Verify effective permissions for signed-out users, users with and without access to the resource, and workload identities. Scope policies to the intended tenant and operation. Check source and build outputs for unintended exposure of privileged credentials.
+- **Checkout and redemption.** Derive prices and entitlements from authoritative server data. Validate quantities and applicable limits at the write boundary. Authenticate payment events using the provider's supported verification, and reconcile them to the expected order, account, currency, amount, and state before fulfillment. Keep payment handling and redemption idempotent and enforce one-use or quantity limits atomically as applicable. With local fixtures, verify ordinary checkout, rejected invalid orders, and one resulting fulfillment or redemption after duplicate delivery. [OWASP development verification guidance](https://devguide.owasp.org/en/06-verification/01-guides/03-asvs/)
+
 ## Common sign-in methods
 
 | Method | Controls and evidence |

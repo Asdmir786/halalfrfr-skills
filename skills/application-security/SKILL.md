@@ -1,6 +1,6 @@
 ---
 name: application-security
-description: Threat-model, review and harden application trust boundaries, authorization, uploads, webhooks, dependencies and deployment. Ground findings in scoped defensive evidence.
+description: Threat-model, review and harden application trust boundaries, authorization, uploads, webhooks, AI features, dependencies and deployment. Ground findings in scoped defensive evidence.
 metadata:
   family: halalfrfr
   version: "4.0.0"
@@ -31,6 +31,10 @@ Identify:
 Use the project's `docs/SECURITY.md` and update it when decisions change.
 
 Use the [application security checks](references/security-checks.md) for the baseline, the sign-in methods in use, and the specific risks that match the project's stack. Identify applicable controls and preserve successful existing flows. For a release changing a security boundary, record the evidence for the affected checks and surface material failures or missing evidence in the release decision.
+
+For deployment, storage, or data access changes, use the [cloud and data boundary checks](references/cloud-and-data-boundaries.md) for the actual platform and services in use.
+
+For a feature that sends data to a model, exposes model-driven actions, or incurs metered AI work, use the [AI feature boundaries and budgets](references/ai-feature-safety.md).
 
 ## Review Areas
 

@@ -11,4 +11,6 @@
 
 For actual Neon billing issues, separate tier/suspension, compute, pooling, egress, storage and workload evidence. Correlate overfetching, repeat queries, polling, background jobs and connection lifetime with provider metrics and equivalent database telemetry. Use a representative branch or staging environment if supported. For Supabase, check the direct/session/transaction options and any row-level authorization dependencies. For RDS, check version, extensions, network and privileges, storage, failover, snapshots and restore ownership. All providers require explicit evidence before tuning or adding services.
 
+For a database intended to be private, verify the [private database boundary](../../application-security/references/private-database-boundaries.md) alongside the engine and deployment checks.
+
 [Coolify PostgreSQL](https://coolify.io/docs/databases/postgresql) · [Neon pooling](https://neon.com/docs/connect/connection-pooling) · [Supabase connectivity](https://supabase.com/docs/guides/database/connecting-to-postgres) · [RDS PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_PostgreSQL.html)

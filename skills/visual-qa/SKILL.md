@@ -289,6 +289,7 @@ For motion-heavy sections inspect:
 - layout after animation
 - reduced-motion behavior
 - repeat activation, reversal, and cancellation where supported
+- selection, item identity, focus, and visible order after animated reorder or undo where supported
 - route transitions with fast navigation, Back and Forward, and visible focus
 - pause or fallback behavior when the route or data is still loading
 

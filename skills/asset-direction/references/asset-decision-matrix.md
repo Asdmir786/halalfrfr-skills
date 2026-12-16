@@ -32,6 +32,10 @@ Best for:
 - textures
 - realistic scenes
 
+## Background Textures
+
+Use a simple gradient or geometric treatment when the background only needs tonal separation. Use photographic or art-directed raster imagery when the appearance of paper, glass, felt, or another specific material matters to the design. If the texture can repeat, check seams and repetition at the rendered scale. Compare legibility at the busiest point behind text, check the mobile crop with actual content, and measure the asset's transfer and render cost where it matters.
+
 ## Transparent Raster
 
 Best for:

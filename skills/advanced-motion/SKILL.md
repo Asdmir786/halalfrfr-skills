@@ -177,9 +177,7 @@ Not every interaction needs all five phases.
 
 Use them when the story benefits.
 
-Read:
-
-references/choreography-framework.md
+Use the [choreography framework](references/choreography-framework.md) for substantial sequences and its worked example when designing animated service or project lists.
 
 ## Scroll-Linked Motion
 

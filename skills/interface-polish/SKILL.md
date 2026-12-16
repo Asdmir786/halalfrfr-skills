@@ -275,6 +275,8 @@ Do not make every object equally rounded.
 
 A deliberate mixed-radius system may be appropriate if it follows the design language.
 
+For inset surfaces that should read as a single frame, use the [nested corner example](references/surface-and-type-polish.md#nested-corners).
+
 ## Hover
 
 Hover should communicate interaction.
