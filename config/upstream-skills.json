@@ -6,8 +6,8 @@
       "kind": "github",
       "repository": "pbakaus/impeccable",
       "license": "Apache-2.0",
-      "pin": "skill-v4.13.11",
-      "resolvedSha": "d1820ca390ed5b71e9368bedfff946e2848848dd",
+      "pin": "skill-v4.13.19",
+      "resolvedSha": "6df22262fda8ad18dafced5b4f5ab5c77c5250e3",
       "releaseTagPrefix": "skill-v",
       "exclude": [
         "scripts/bin/**",
@@ -37,7 +37,7 @@
             },
             {
               "path": "skills/impeccable/agents/impeccable_manual_edit_applier.toml",
-              "sha256": "44347268BA592E436CA3A2362A81EDC40C61AEEF67CB3E9A3CB0E20F50967BC8"
+              "sha256": "8E8B8CE35EDCBA399330CF3E902B2D7BF6B5023A1EF6C5D762C8DEA2EAE1FE4B"
             },
             {
               "path": "skills/impeccable/agents/impeccable_motion_reviewer.toml",
@@ -61,15 +61,15 @@
             },
             {
               "path": "skills/impeccable/reference/animate.md",
-              "sha256": "E9309714D669E197E953FF0E6D62D707D8F4BCFE17772CCAD50A2DA37D4C1BE1"
+              "sha256": "737325D1985D876ECD366AE7D25120C434711A7E9288DC24A6BAA84D8B58E94C"
             },
             {
               "path": "skills/impeccable/reference/audit.md",
-              "sha256": "2A6E4065324CF78AC8AB1AE70F50475BF557253EB8AB571479E8F945578DB256"
+              "sha256": "1E62235CF69A81B2E759B0E9C225D593045B49D43A08D1C20E0099A47F0DDAF9"
             },
             {
               "path": "skills/impeccable/reference/audit.native.md",
-              "sha256": "03680C420E8398808FB36DC4F89FAB408819F3721BF70868A1CCF75A75C055D9"
+              "sha256": "F2D78B4D43FE377E391472CB9444CD2386F745B761EFABDA081D34FF26F16BFB"
             },
             {
               "path": "skills/impeccable/reference/bolder.md",
@@ -101,7 +101,7 @@
             },
             {
               "path": "skills/impeccable/reference/critique.md",
-              "sha256": "FDB3BFCB8620895B112ED39D9B7096F1CA4471C4BDC0FC2F60CCE132DB1FB7EB"
+              "sha256": "C2701C41D54FE44DE34D0ABF083A34695E587A14AC74111F4BD3EF48AB883AA1"
             },
             {
               "path": "skills/impeccable/reference/degraded/asset-producer.md",
@@ -117,7 +117,7 @@
             },
             {
               "path": "skills/impeccable/reference/degraded/manual-edit-applier.md",
-              "sha256": "B154F8C87B6B9FB824CCB37691ACF2E08F8AAB5E554317736D11089B169FE179"
+              "sha256": "4E377450509B555420C94D7C63E4273C4CF304C8AA8825766D1C945E24F09A3A"
             },
             {
               "path": "skills/impeccable/reference/degraded/motion-reviewer.md",
@@ -137,7 +137,7 @@
             },
             {
               "path": "skills/impeccable/reference/document.md",
-              "sha256": "B702EAB1469DB230242C0DBA3A59C60E8784283F2596E8E591ACA60AB329F223"
+              "sha256": "9C4D4832367D8AE4F3D1618AF057CB686F67A6F1DBA0421916BE8CCA9D0B835B"
             },
             {
               "path": "skills/impeccable/reference/extract.md",
@@ -145,7 +145,7 @@
             },
             {
               "path": "skills/impeccable/reference/generate.md",
-              "sha256": "CD40ECC22CA35A44A48766013B13953A2B99F0C5C7E8548412ED3524C13DE700"
+              "sha256": "846A959A1FA43C2F458C1206BF970EA54A1325DD1452399D045F089CFA8B856F"
             },
             {
               "path": "skills/impeccable/reference/harden.md",
@@ -153,11 +153,11 @@
             },
             {
               "path": "skills/impeccable/reference/hooks.md",
-              "sha256": "530E32AE1582363AE3D77ED292C1BD9D6CCDA23C09C37E75CB5F1B3AC8A2A81D"
+              "sha256": "284FD5DF94DB944845D995A07E11C1F3DDAFCFEE538A6C63B8A82FFFF79AD4A8"
             },
             {
               "path": "skills/impeccable/reference/init.md",
-              "sha256": "E4C8D238994978B49D2A57071A473127BA9CF7804E59892C230AEF028BA487F0"
+              "sha256": "E4CD83BBD95FE3326E2796E5A1ED69EF5DED138647AF0B053E6B0B8141B23B0F"
             },
             {
               "path": "skills/impeccable/reference/ios.md",
@@ -165,7 +165,7 @@
             },
             {
               "path": "skills/impeccable/reference/layout.md",
-              "sha256": "0BC7D7971B3EDF2ACD0580E847458DC6D84129D90715B452799ACE3BED815C7C"
+              "sha256": "9D5546711D51122CB47EC855A7E7F223BFB9CEED22F04FBD7ADD431C7DD26B02"
             },
             {
               "path": "skills/impeccable/reference/live-setup.md",
@@ -173,7 +173,7 @@
             },
             {
               "path": "skills/impeccable/reference/live.md",
-              "sha256": "44316D1AAE634701F6A301020A041E53E7F8CB0E5D179F279BC667E8A44036F0"
+              "sha256": "6809976FEC758736FA66DBED6B09894ECFE1771EE1926C27C027E61AFDEA23BE"
             },
             {
               "path": "skills/impeccable/reference/mode-operate.md",
@@ -189,7 +189,7 @@
             },
             {
               "path": "skills/impeccable/reference/new-work-comp.md",
-              "sha256": "2B7E988B3E77EDFD5DD5FD0C23FEA04798DF3EC1E34F9F19123857F870AAE0B3"
+              "sha256": "AF8B2B5776A5F673F6FB3CE8A7A2FE790B8DF12A5723CB65F02FFFBED8C38C5D"
             },
             {
               "path": "skills/impeccable/reference/new-work-world.md",
@@ -197,7 +197,7 @@
             },
             {
               "path": "skills/impeccable/reference/new-work.md",
-              "sha256": "A4C130C1E8208C3135426C0E19FFE1D07BE1D563C83A67D545F896681557D8D1"
+              "sha256": "85686CA416F24746EBBED160813575F2D9FADC95D7276668B9CAE535AB2992B1"
             },
             {
               "path": "skills/impeccable/reference/onboard.md",
@@ -217,7 +217,7 @@
             },
             {
               "path": "skills/impeccable/reference/polish.md",
-              "sha256": "447C77B2B623B9A59C40E8DF5C6C4E5FAAF80CEC17295BE9099D9C8D9C37F851"
+              "sha256": "E5F14064B59379F7C1FE1939485806342108B055F79C1FD1EDA49516F8F4389C"
             },
             {
               "path": "skills/impeccable/reference/quieter.md",
@@ -229,7 +229,7 @@
             },
             {
               "path": "skills/impeccable/reference/routing.md",
-              "sha256": "FCD398B3E342D116DC28954CD57013B092D54EA5D193505990555B642EA35A5C"
+              "sha256": "8C9AAC06B4E6F61A7D9765FE2209791982400C8276DD3AE256C2381B5277A536"
             },
             {
               "path": "skills/impeccable/reference/shape.md",
@@ -237,11 +237,11 @@
             },
             {
               "path": "skills/impeccable/reference/typeset.md",
-              "sha256": "F943B43E009CEDB13E97AB3C44049950B905B36B4325CFEFC2155EA810D1B626"
+              "sha256": "E92E6B687DEA48EE4B9E7456CD96D10828A79BAE98ED0C31A2483CB3B7CE5AE1"
             },
             {
               "path": "skills/impeccable/reference/visualize.md",
-              "sha256": "AC820F7A2AE6529EA766624278981132A35E2C268284C76E7738A9B15537DF11"
+              "sha256": "953A7C69E893D161B88789480BD21D33B583A3ADFD71C7F6BDC387E78BAAD3FF"
             },
             {
               "path": "skills/impeccable/scripts/command-metadata.json",
@@ -257,15 +257,15 @@
             },
             {
               "path": "skills/impeccable/scripts/engine-checksums.txt",
-              "sha256": "EFC5BC34E89DD56A1E292DBB75C543C3B9EF5804EF831A4EDC614BF866A2EC05"
+              "sha256": "6D14B0F2F6420054C7AD3F67B0A86C5C59AF8A3FEC275CE7DA93A2E192019CBB"
             },
             {
               "path": "skills/impeccable/scripts/impeccable",
-              "sha256": "417CB5FA7833DA0C4E5342A5B7EE50DF9E6EDA406983F4410EFF88AC3EC57F1A"
+              "sha256": "DAA210C706C4768CAF643E2DDCDC72BFCA665F1303CB2996A3BC1144A89FEDF5"
             },
             {
               "path": "skills/impeccable/scripts/impeccable.cmd",
-              "sha256": "1C80AA3982381ADFE70C2F1FE97E8709124242A977A62D41ACBBFE211C66A684"
+              "sha256": "98725AF885FC23F1349B8B59E43843501B653A354360591F7CA2FC4DE0867DF8"
             },
             {
               "path": "skills/impeccable/scripts/live-browser-dom.js",
@@ -281,7 +281,7 @@
             },
             {
               "path": "skills/impeccable/scripts/live-browser.js",
-              "sha256": "32D7E87A6ED29AFA8A46A08E086268AD20894BA9F838CF4DA6FA9B1AA71B6A8B"
+              "sha256": "80EDCE2A2D4789C9F24E4BDD13C68B939CE436C997259F87A1ABC61FFAA82013"
             },
             {
               "path": "skills/impeccable/scripts/modern-screenshot.umd.js",
@@ -289,11 +289,11 @@
             },
             {
               "path": "skills/impeccable/scripts/VERSION",
-              "sha256": "C1E40ADD794A52B012EAD4401C354662B2EAEA818EAB9CBC5806ED88FF10ABB9"
+              "sha256": "5B4187A6E32C87E8FEFA2DD5CBF86895DD765ED586133E4ABACDD7FFBC97F293"
             },
             {
               "path": "skills/impeccable/SKILL.md",
-              "sha256": "DB67462EFC8B96DF51F99ED37BDD4587A35E9B52AC387979D0D1C4C50FC59E49"
+              "sha256": "08017709FE2595BC580BC5FBED1F8E7DA212806F159530947E294AB5C61B8ED2"
             }
           ]
         }
@@ -304,8 +304,8 @@
       "kind": "github",
       "repository": "prisma/skills",
       "license": "MIT",
-      "pin": "4d24bca610f6abe794a3f973c906d1fa0526a366",
-      "resolvedSha": "4d24bca610f6abe794a3f973c906d1fa0526a366",
+      "pin": "HEAD",
+      "resolvedSha": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
       "track": "HEAD",
       "notice": "# Prisma skills\n\nSource: https://github.com/prisma/skills\n\nOfficial Prisma agent skills. `prisma-database-setup` may be a compatibility stub that defers to `prisma-orm-setup`.\n\nLicense: MIT — see `LICENSE` in this directory.\n",
       "skills": [
@@ -916,8 +916,8 @@
       "kind": "github",
       "repository": "shadcn-ui/ui",
       "license": "MIT",
-      "pin": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
-      "resolvedSha": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "pin": "HEAD",
+      "resolvedSha": "b37b8de86abf8da35698ac8a0249118959330ed6",
       "track": "HEAD",
       "notice": "# shadcn skill\n\nSource: https://github.com/shadcn-ui/ui/tree/main/skills/shadcn\n\nOfficial shadcn/ui agent skill. Runtime component installs still use `npx shadcn@latest`.\n\nLicense: MIT — see `LICENSE` in this directory (from the ui repository root).\n",
       "skills": [
