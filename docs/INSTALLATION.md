@@ -66,10 +66,10 @@ GitHub Actions workflow `.github/workflows/update-upstream-skills.yml` runs dail
 1. Updates pins under `config/upstream-skills.json`
 2. Re-syncs the affected `skills/` trees
 3. Validates the repository
-4. Opens a pull request from an automation branch
-5. Writes a job summary with the pull request and changed files
+4. Pushes the validated changes directly to `main`
+5. Writes a job summary with the commit and changed files
 
-The repository's Actions settings must allow workflows using `GITHUB_TOKEN` to open pull requests. If GitHub marks validation runs on a bot-created pull request as approval-required, approve those runs from the pull request after reviewing the changes. Inspect updated instructions, scripts, hooks, runtime commands and downloads, and provenance before merging. Then run the local refresh steps above on each machine that installs the package. [GitHub Actions settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository) · [GitHub token workflow behavior](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs)
+The updater runs `pwsh ./scripts/check.ps1` before publishing. Its `GITHUB_TOKEN` push does not trigger a separate validation run. If `main` advances during the update, the push fails and a fresh run can validate against the new commit. Review changes to upstream instructions, scripts, hooks, runtime commands, downloads, and provenance before refreshing a local installation. [GitHub token workflow behavior](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs)
 
 GSAP remains pinned in `config/upstream-gsap.json` and is refreshed with the same manual provenance process as before unless you extend the updater to cover it.
 

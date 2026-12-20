@@ -16,9 +16,6 @@ jobs:
   prepare:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
 
@@ -28,23 +25,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check for a pending update review
-        id: pending
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          pending_url=$(gh pr list --base main --state open --limit 100 \
-            --json headRefName,isCrossRepository,url \
-            --jq 'map(select(.isCrossRepository == false and (.headRefName | startswith("automation/upstream-skills-"))))[0].url // ""')
-          if [[ -n "$pending_url" ]]; then
-            echo "found=true" >> "$GITHUB_OUTPUT"
-            echo "Upstream skill review pending at $pending_url" >> "$GITHUB_STEP_SUMMARY"
-          fi
-
       - name: Refresh and validate upstream pins
-        if: steps.pending.outputs.found != 'true'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -57,8 +38,7 @@ jobs:
           & ./scripts/check.ps1
           exit 0
 
-      - name: Package the proposed changes
-        if: steps.pending.outputs.found != 'true'
+      - name: Package the validated changes
         id: patch
         shell: bash
         run: |
@@ -81,13 +61,12 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  propose:
+  publish:
     needs: prepare
     if: needs.prepare.outputs.artifact-id != ''
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
 
     steps:
       - name: Checkout the validated base
@@ -107,35 +86,27 @@ jobs:
         run: |
           set -euo pipefail
           git apply --index "$RUNNER_TEMP/upstream-skills-patch/upstream-skills.patch"
+          git diff --cached --name-only --no-renames -z > "$RUNNER_TEMP/upstream-skill-paths"
           while IFS= read -r -d '' path; do
             case "$path" in
               skills/*|third-party/*|config/upstream-skills.json|docs/SKILL-REGISTRY.md) ;;
               *) echo "Unexpected path in upstream refresh: $path" >&2; exit 1 ;;
             esac
-          done < <(git diff --cached --name-only --no-renames -z)
+          done < "$RUNNER_TEMP/upstream-skill-paths"
 
-      - name: Open an upstream skill review
+      - name: Publish validated skill updates to main
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          branch="automation/upstream-skills-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: update pinned upstream skills"
           gh auth setup-git
-          git push origin "HEAD:refs/heads/$branch"
-
-          body="$RUNNER_TEMP/upstream-skills-pr.md"
-          cat > "$body" <<'EOF'
-          Scheduled upstream pin refresh. The preparation job regenerated and validated the package before publishing this patch.
-
-          Review changes to instructions, scripts, runtime downloads and commands, hooks, permissions, and provenance before merging. Use the bundled skill scanner as an additional signal where appropriate. Inspect changed commands before executing them and record any unresolved behavior.
-          EOF
-          pr_url=$(gh pr create --base main --head "$branch" --title "Update pinned upstream skills" --body-file "$body")
+          git push origin HEAD:refs/heads/main
           {
-            echo "Opened upstream skill review at $pr_url"
+            echo "Published [$(git rev-parse --short HEAD)]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$(git rev-parse HEAD)) to main."
             echo
             echo "Changed files"
             git show --name-only --pretty=format: HEAD
