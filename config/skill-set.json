@@ -347,6 +347,11 @@
     },
     {
       "category": "companion",
+      "name": "awesome-design-md",
+      "layer": "frontend"
+    },
+    {
+      "category": "companion",
       "name": "marketing-skills",
       "layer": "fullstack"
     },
@@ -371,9 +376,9 @@
       "layer": "fullstack"
     }
   ],
-  "frontendSkillCount": 35,
+  "frontendSkillCount": 36,
   "version": 1,
   "package": "halalfrfr-skills",
-  "canonicalSkillCount": 74,
+  "canonicalSkillCount": 75,
   "fullstackSkillCount": 39
 }

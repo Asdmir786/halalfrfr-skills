@@ -41,6 +41,10 @@ Additional third-party skills are vendored under `skills/` with provenance in `c
 
 Impeccable platform engine binaries are intentionally not committed; installers and users download them locally with `npx impeccable update`.
 
+## Design reference companion
+
+- [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) under MIT, with [license and provenance](third-party/awesome-design-md/NOTICE.md).
+
 ## SEO and marketing adapters
 
 - [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) under MIT, with [license and provenance](third-party/marketing-skills/NOTICE.md).

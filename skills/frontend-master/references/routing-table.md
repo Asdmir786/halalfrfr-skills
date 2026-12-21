@@ -6,7 +6,8 @@ Use the smallest relevant set.
 |---|---|---|
 | Broad frontend request | frontend-master | Selected specialists |
 | External resource selection | frontend-resource-intelligence | Domain specialist |
-| New visual concept | creative-direction | design-system-web |
+| New visual concept | creative-direction | design-system-web, awesome-design-md when the brief calls for external design inspiration |
+| Named brand design reference or VoltAgent DESIGN.md collection | awesome-design-md | creative-direction for adaptation |
 | Reusable visual system | design-system-web | frontend-ui-engineering |
 | Images, renders, video, media | asset-direction | frontend-performance |
 | Final visual refinement or routine control motion | interface-polish | frontend-ui-engineering |
