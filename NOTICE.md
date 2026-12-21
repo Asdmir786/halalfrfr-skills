@@ -40,3 +40,11 @@ Additional third-party skills are vendored under `skills/` with provenance in `c
 | `find-bugs` | Seeded companion | `third-party/find-bugs/` |
 
 Impeccable platform engine binaries are intentionally not committed; installers and users download them locally with `npx impeccable update`.
+
+## SEO and marketing adapters
+
+- [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) under MIT, with [license and provenance](third-party/marketing-skills/NOTICE.md).
+- [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) under MIT, with [license and provenance](third-party/claude-seo/NOTICE.md).
+- [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) under MIT, with [license and provenance](third-party/geo-seo-claude/NOTICE.md).
+- [Ryze-AI-Adgent/open-seo-mcp-claude-skills](https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills) under MIT, with [license and provenance](third-party/ryze-open-seo/NOTICE.md).
+- [wespreadjam/openaeo](https://github.com/wespreadjam/openaeo) under MIT, with [license and provenance](third-party/openaeo/NOTICE.md).

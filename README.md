@@ -4,12 +4,12 @@
 
 HalalFrFr Skills is a modular Agent Skills system for building and improving production web applications with AI coding agents.
 
-The unified package contains **69 skills**:
+The unified package contains **74 skills**:
 
 - 21 HalalFrFr frontend design and engineering skills
 - 26 HalalFrFr full-stack product, architecture, backend, data, contract, and QA skills
 - 8 unmodified official GSAP skills, with upstream provenance and license
-- 14 pinned companion skills (Impeccable, Prisma, Vercel, shadcn, and seeded review helpers)
+- 19 companion skills, including five SEO and marketing packs
 
 The system supports both new applications and existing codebases.
 
@@ -145,9 +145,19 @@ Source: [GreenSock's official GSAP skills](https://github.com/greensock/gsap-ski
 - `shadcn`
 - Seeded helpers: `code-simplifier`, `security-review`, `skill-scanner`, `find-bugs`
 
+### SEO and marketing companions
+
+- `marketing-skills` for site architecture, schema, and marketing workflows
+- `claude-seo` for technical, local, ecommerce, and migration audits
+- `geo-seo-claude` for AI search readiness audits
+- `openaeo` for measuring AI mentions, citations, and recommendations
+- `ryze-open-seo` for SEO data and exports, with optional live data through Ryze
+
+These Codex adapters include 116 upstream workflow definitions at pinned revisions.
+
 Pins and fingerprints live in `config/upstream-skills.json`. Notices and licenses live under `third-party/<source>/`.
 
-A scheduled GitHub Action (`.github/workflows/update-upstream-skills.yml`) checks those pins daily and pushes validated updates directly to `main`. Refresh local installs with `git pull --ff-only` and `pwsh ./scripts/setup.ps1`.
+A scheduled GitHub Action (`.github/workflows/update-upstream-skills.yml`) checks sources that enable automatic updates and pushes validated changes directly to `main`. The SEO and marketing snapshots are reviewed manually. Refresh local installs with `git pull --ff-only` and `pwsh ./scripts/setup.ps1`.
 
 ## Installation
 
@@ -160,7 +170,7 @@ Recommended global installation:
 
     pwsh ./scripts/setup.ps1
 
-The default installs all 69 skills into:
+The default installs all 74 skills into:
 
 `~/.agents/skills`
 

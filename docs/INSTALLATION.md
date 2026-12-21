@@ -1,6 +1,6 @@
 # Installation
 
-HalalFrFr Skills contains 47 HalalFrFr-owned skills, 8 official GSAP companions, and 14 pinned upstream/companion skills, for **69 skills** in total.
+HalalFrFr Skills contains 47 HalalFrFr-owned skills, 8 official GSAP companions, and 19 pinned upstream/companion skills, for **74 skills** in total.
 
 ## Recommended global setup
 
@@ -70,6 +70,8 @@ GitHub Actions workflow `.github/workflows/update-upstream-skills.yml` runs dail
 5. Writes a job summary with the commit and changed files
 
 The updater runs `pwsh ./scripts/check.ps1` before publishing. Its `GITHUB_TOKEN` push does not trigger a separate validation run. If `main` advances during the update, the push fails and a fresh run can validate against the new commit. Review changes to upstream instructions, scripts, hooks, runtime commands, downloads, and provenance before refreshing a local installation. [GitHub token workflow behavior](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs)
+
+The SEO and marketing adapters use manually reviewed source snapshots with their pins in `config/upstream-skills.json`. Live Ryze data uses a separate connector and account.
 
 GSAP remains pinned in `config/upstream-gsap.json` and is refreshed with the same manual provenance process as before unless you extend the updater to cover it.
 

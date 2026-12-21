@@ -344,11 +344,36 @@
       "category": "companion",
       "name": "find-bugs",
       "layer": "fullstack"
+    },
+    {
+      "category": "companion",
+      "name": "marketing-skills",
+      "layer": "fullstack"
+    },
+    {
+      "category": "companion",
+      "name": "claude-seo",
+      "layer": "fullstack"
+    },
+    {
+      "category": "companion",
+      "name": "geo-seo-claude",
+      "layer": "fullstack"
+    },
+    {
+      "category": "companion",
+      "name": "ryze-open-seo",
+      "layer": "fullstack"
+    },
+    {
+      "category": "companion",
+      "name": "openaeo",
+      "layer": "fullstack"
     }
   ],
   "frontendSkillCount": 35,
   "version": 1,
   "package": "halalfrfr-skills",
-  "canonicalSkillCount": 69,
-  "fullstackSkillCount": 34
+  "canonicalSkillCount": 74,
+  "fullstackSkillCount": 39
 }
