@@ -6,8 +6,8 @@
       "kind": "github",
       "repository": "pbakaus/impeccable",
       "license": "Apache-2.0",
-      "pin": "skill-v4.13.19",
-      "resolvedSha": "6df22262fda8ad18dafced5b4f5ab5c77c5250e3",
+      "pin": "skill-v4.13.20",
+      "resolvedSha": "d2467a4db581015a38ace64c73ed188ce4e1fd00",
       "releaseTagPrefix": "skill-v",
       "exclude": [
         "scripts/bin/**",
@@ -149,11 +149,11 @@
             },
             {
               "path": "skills/impeccable/reference/harden.md",
-              "sha256": "4167EB7FC456CDFE09FF0AC2DBCB5E59CEE57E590137AAB6CC8EC08AAFB6D775"
+              "sha256": "741E1B8BB91B6FC8A9F6340C15C17275CAE078C0E78518339A4BA83C3C6758BF"
             },
             {
               "path": "skills/impeccable/reference/hooks.md",
-              "sha256": "284FD5DF94DB944845D995A07E11C1F3DDAFCFEE538A6C63B8A82FFFF79AD4A8"
+              "sha256": "60450A2E1CD212B0D37F2A567A8D88DEEC0256940A0248A242DA61E902416159"
             },
             {
               "path": "skills/impeccable/reference/init.md",
@@ -193,7 +193,7 @@
             },
             {
               "path": "skills/impeccable/reference/new-work-world.md",
-              "sha256": "6A8D359469E548FA2678DFE5998513279333F165F427756682106B147FC76FDB"
+              "sha256": "ADC97C19814FC0A1B8EA7EDB0A4C760D169C843843F54DD45BF5167F42302D36"
             },
             {
               "path": "skills/impeccable/reference/new-work.md",
@@ -257,7 +257,7 @@
             },
             {
               "path": "skills/impeccable/scripts/engine-checksums.txt",
-              "sha256": "6D14B0F2F6420054C7AD3F67B0A86C5C59AF8A3FEC275CE7DA93A2E192019CBB"
+              "sha256": "9C3413E7027DFCDF6C998A914291BD92DE60E3FB0077B967335D255948A11B3E"
             },
             {
               "path": "skills/impeccable/scripts/impeccable",
@@ -265,7 +265,7 @@
             },
             {
               "path": "skills/impeccable/scripts/impeccable.cmd",
-              "sha256": "98725AF885FC23F1349B8B59E43843501B653A354360591F7CA2FC4DE0867DF8"
+              "sha256": "E6C3EDAD330E2DD54909AD57FA66551E1B01F0AD4336D090E85452C2D540B820"
             },
             {
               "path": "skills/impeccable/scripts/live-browser-dom.js",
@@ -289,11 +289,11 @@
             },
             {
               "path": "skills/impeccable/scripts/VERSION",
-              "sha256": "5B4187A6E32C87E8FEFA2DD5CBF86895DD765ED586133E4ABACDD7FFBC97F293"
+              "sha256": "F9053F799AFFBB63B8AEE3AAE069E12943EA1E19D0D952A4449EEA43C56EC94B"
             },
             {
               "path": "skills/impeccable/SKILL.md",
-              "sha256": "08017709FE2595BC580BC5FBED1F8E7DA212806F159530947E294AB5C61B8ED2"
+              "sha256": "903EBC632BB33CC27010F1F678C9B90BB1FB3555E3E006B6417C1FE820975815"
             }
           ]
         }
@@ -4813,82 +4813,6 @@
               "sha256": "F95258D374DADBCA8B7CBE87456501D5C04E902CF64B92AB79B1182644F47498"
             },
             {
-              "path": "skills/claude-seo/references/upstream/skills/seo/LICENSE.txt",
-              "sha256": "5C617AE0AA59B995E19B3E774FCC2F2BA91B864E0B4C3E18475B139526A2DA1E"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/backlink-quality.md",
-              "sha256": "86A39D009B19F4F17A3DC4461AFE209111DC2E8DF56B6BD3EECEDF5B4A03F742"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/cwv-thresholds.md",
-              "sha256": "1ACFCE8F8A89606D2A8F3B44EC3CAF48A0C087AABE8232F1056F85E47E064C54"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/eeat-framework.md",
-              "sha256": "7D1F45CC9F42E9208C936AF9E0D57DBDF29E52E733B5A8BED6EB65FA19475972"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/eeat-scoring-guide.md",
-              "sha256": "DA90342F0C97AF529345D7824147C0A19C1A20DE57D1470150C8838F5C445228"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/free-backlink-sources.md",
-              "sha256": "98DC08F0177901FF65D999CE6F0CED8308FCB3E72D3266EF60074ED4B8355411"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/local-schema-multilocation.md",
-              "sha256": "15FCDEA286DDE09D6E2633973D67F5040B6DADABF92B8E2F3855F2E301DA5524"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/local-schema-types.md",
-              "sha256": "5B7E6F4B789BE3D064AA3B6F3FE64A0C9D43FE1B02E2572BD268B07BEDDA3BE5"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/local-search-behavior.md",
-              "sha256": "F7870F17345A7D57E9D42B77EC85834F9AEDC5AC5B54DA57409E3F77F7FD47BA"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/local-seo-signals.md",
-              "sha256": "A0FD5C9AD9160E076002D8B6D6C904E5E98CAE62AA79E6C6B0ECB5C9401F6BAE"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/maps-api-endpoints.md",
-              "sha256": "C519BDC52B0E4F1D44AFC15FD852B906546D5D14B39B38894596E46136449513"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/maps-free-apis.md",
-              "sha256": "9EFF85A6B6C0CD897A4896CBDA8542C7C93DE17425BE64AAE86EF5D8708A7F1B"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/maps-gbp-checklist.md",
-              "sha256": "9C90A6860AF5574E7D3F4B47A19A44B83A60D3BF3252A17C78EDC533ED0D934A"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/maps-geo-grid.md",
-              "sha256": "97AD88883CB60631D27BFF05C58A93B0D0178D78DE3B36E147B36F1DFCD795B6"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/quality-gates.md",
-              "sha256": "E678BD245AB620B61E467CC25DFF92EF9CEE0E01F40CAA832776CAE46B6468E0"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/schema-types.md",
-              "sha256": "FED009AFAE2148C7790DC0BB5D0D9AC3FC3F7BDA65E7E537FA3AAD64A2005E6B"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/thinking-framework-validate-act.md",
-              "sha256": "8109404DFEE9E732A10A8BE10E48A311B3B6C000A1A542972BBD11C7B57F0C75"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/references/thinking-framework.md",
-              "sha256": "E15560608DF0B8216B06967F72658F35B320EBE314CD8E15A1B99D66EC2AA96F"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo/WORKFLOW.md",
-              "sha256": "BE461268FC89B8737CA91D79B538F379A04CBBE5AD196E18D02F1E915DE17E2E"
-            },
-            {
               "path": "skills/claude-seo/references/upstream/skills/seo-agentic/LICENSE.txt",
               "sha256": "5C617AE0AA59B995E19B3E774FCC2F2BA91B864E0B4C3E18475B139526A2DA1E"
             },
@@ -4973,14 +4897,6 @@
               "sha256": "15241D4B18BFE1C78900CBAEC4D76B2B8BC361555EDF8FCC0C0E84CE30C32A03"
             },
             {
-              "path": "skills/claude-seo/references/upstream/skills/seo-content/LICENSE.txt",
-              "sha256": "5C617AE0AA59B995E19B3E774FCC2F2BA91B864E0B4C3E18475B139526A2DA1E"
-            },
-            {
-              "path": "skills/claude-seo/references/upstream/skills/seo-content/WORKFLOW.md",
-              "sha256": "F86E74F68D86EF937C43AD240D70EF3EF1A5D993576BDC18F941848A09DC54C2"
-            },
-            {
               "path": "skills/claude-seo/references/upstream/skills/seo-content-brief/LICENSE.txt",
               "sha256": "25BC881AB74D06A365261E004F44C445A78A5241EE322CDEEB4BA7D7669BE9B1"
             },
@@ -4999,6 +4915,14 @@
             {
               "path": "skills/claude-seo/references/upstream/skills/seo-content-brief/WORKFLOW.md",
               "sha256": "8640DD1F89DA82C9BB481EF78BC330B1B1DF2A501B25481143A46D1AD475D51E"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo-content/LICENSE.txt",
+              "sha256": "5C617AE0AA59B995E19B3E774FCC2F2BA91B864E0B4C3E18475B139526A2DA1E"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo-content/WORKFLOW.md",
+              "sha256": "F86E74F68D86EF937C43AD240D70EF3EF1A5D993576BDC18F941848A09DC54C2"
             },
             {
               "path": "skills/claude-seo/references/upstream/skills/seo-dataforseo/LICENSE.txt",
@@ -5517,6 +5441,82 @@
               "sha256": "E7999F82F5B0EC280EDA68C0EBFF8565B69774AC0BD3F43274AE9D507C8119C5"
             },
             {
+              "path": "skills/claude-seo/references/upstream/skills/seo/LICENSE.txt",
+              "sha256": "5C617AE0AA59B995E19B3E774FCC2F2BA91B864E0B4C3E18475B139526A2DA1E"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/backlink-quality.md",
+              "sha256": "86A39D009B19F4F17A3DC4461AFE209111DC2E8DF56B6BD3EECEDF5B4A03F742"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/cwv-thresholds.md",
+              "sha256": "1ACFCE8F8A89606D2A8F3B44EC3CAF48A0C087AABE8232F1056F85E47E064C54"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/eeat-framework.md",
+              "sha256": "7D1F45CC9F42E9208C936AF9E0D57DBDF29E52E733B5A8BED6EB65FA19475972"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/eeat-scoring-guide.md",
+              "sha256": "DA90342F0C97AF529345D7824147C0A19C1A20DE57D1470150C8838F5C445228"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/free-backlink-sources.md",
+              "sha256": "98DC08F0177901FF65D999CE6F0CED8308FCB3E72D3266EF60074ED4B8355411"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/local-schema-multilocation.md",
+              "sha256": "15FCDEA286DDE09D6E2633973D67F5040B6DADABF92B8E2F3855F2E301DA5524"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/local-schema-types.md",
+              "sha256": "5B7E6F4B789BE3D064AA3B6F3FE64A0C9D43FE1B02E2572BD268B07BEDDA3BE5"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/local-search-behavior.md",
+              "sha256": "F7870F17345A7D57E9D42B77EC85834F9AEDC5AC5B54DA57409E3F77F7FD47BA"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/local-seo-signals.md",
+              "sha256": "A0FD5C9AD9160E076002D8B6D6C904E5E98CAE62AA79E6C6B0ECB5C9401F6BAE"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/maps-api-endpoints.md",
+              "sha256": "C519BDC52B0E4F1D44AFC15FD852B906546D5D14B39B38894596E46136449513"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/maps-free-apis.md",
+              "sha256": "9EFF85A6B6C0CD897A4896CBDA8542C7C93DE17425BE64AAE86EF5D8708A7F1B"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/maps-gbp-checklist.md",
+              "sha256": "9C90A6860AF5574E7D3F4B47A19A44B83A60D3BF3252A17C78EDC533ED0D934A"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/maps-geo-grid.md",
+              "sha256": "97AD88883CB60631D27BFF05C58A93B0D0178D78DE3B36E147B36F1DFCD795B6"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/quality-gates.md",
+              "sha256": "E678BD245AB620B61E467CC25DFF92EF9CEE0E01F40CAA832776CAE46B6468E0"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/schema-types.md",
+              "sha256": "FED009AFAE2148C7790DC0BB5D0D9AC3FC3F7BDA65E7E537FA3AAD64A2005E6B"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/thinking-framework-validate-act.md",
+              "sha256": "8109404DFEE9E732A10A8BE10E48A311B3B6C000A1A542972BBD11C7B57F0C75"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/references/thinking-framework.md",
+              "sha256": "E15560608DF0B8216B06967F72658F35B320EBE314CD8E15A1B99D66EC2AA96F"
+            },
+            {
+              "path": "skills/claude-seo/references/upstream/skills/seo/WORKFLOW.md",
+              "sha256": "BE461268FC89B8737CA91D79B538F379A04CBBE5AD196E18D02F1E915DE17E2E"
+            },
+            {
               "path": "skills/claude-seo/references/upstream/uv.lock",
               "sha256": "DB4CA54B63D3E0AE282B869FB86FCA0ACADAE080455B1A3319AFBC5CE0063CBA"
             },
@@ -5718,12 +5718,12 @@
               "sha256": "825F05D74DC0E63ECA9597FB343C9E177499866B4D51B7E36011DB6EE17A20A6"
             },
             {
-              "path": "skills/geo-seo-claude/references/upstream/skills/geo-report/WORKFLOW.md",
-              "sha256": "6C1C89648117A111D8802580FFE255727A4C0D7E5226B3C53CB568B4C282DF28"
-            },
-            {
               "path": "skills/geo-seo-claude/references/upstream/skills/geo-report-pdf/WORKFLOW.md",
               "sha256": "9990A6A1B8BE9A6B40A0435810E7FDC13E8C7E0BC9E9E33CEE40965C5B0BDDC7"
+            },
+            {
+              "path": "skills/geo-seo-claude/references/upstream/skills/geo-report/WORKFLOW.md",
+              "sha256": "6C1C89648117A111D8802580FFE255727A4C0D7E5226B3C53CB568B4C282DF28"
             },
             {
               "path": "skills/geo-seo-claude/references/upstream/skills/geo-schema/WORKFLOW.md",
@@ -5746,12 +5746,12 @@
               "sha256": "651EEB25DBA9015B99074A13C20CEC021E751D01E84C4F7B11F28FB5C81812DC"
             },
             {
-              "path": "skills/geo-seo-claude/references/upstream/white-label/brand.example.json",
-              "sha256": "DD06D6F9082017A61BA9978AB627F83D4E4A856A65A3B3C35AC2EF79B51E1A1C"
-            },
-            {
               "path": "skills/geo-seo-claude/references/upstream/white-label/brand_config.py",
               "sha256": "D888BD3EDB5AD3E9AD44B80644698862CE1684013DE9585825732A2B011A88CF"
+            },
+            {
+              "path": "skills/geo-seo-claude/references/upstream/white-label/brand.example.json",
+              "sha256": "DD06D6F9082017A61BA9978AB627F83D4E4A856A65A3B3C35AC2EF79B51E1A1C"
             },
             {
               "path": "skills/geo-seo-claude/references/upstream/white-label/README.md",
