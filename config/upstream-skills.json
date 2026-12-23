@@ -305,7 +305,7 @@
       "repository": "prisma/skills",
       "license": "MIT",
       "pin": "HEAD",
-      "resolvedSha": "92986ad575a33dfb0ed511d7d8a388598d34e2c0",
+      "resolvedSha": "2e495ae6e31ccd7cbca4433ef0a15b823653ca9a",
       "track": "HEAD",
       "notice": "# Prisma skills\n\nSource: https://github.com/prisma/skills\n\nOfficial Prisma agent skills. `prisma-database-setup` may be a compatibility stub that defers to `prisma-orm-setup`.\n\nLicense: MIT — see `LICENSE` in this directory.\n",
       "skills": [
