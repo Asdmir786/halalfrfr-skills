@@ -66,6 +66,7 @@ $upstreamLockPath = Join-Path $repoRoot "config/upstream-gsap.json"
 $upstreamSkillsLockPath = Join-Path $repoRoot "config/upstream-skills.json"
 $upstreamCategories = @(
     "official-gsap",
+    "official-anthropic",
     "official-impeccable",
     "official-prisma",
     "official-vercel",
@@ -132,7 +133,7 @@ if (Test-Path $upstreamSkillsLockPath) {
     ) | Sort-Object
     $configuredExtraNames = @(
         $config.skills |
-        Where-Object { $_.category -in @("official-impeccable", "official-prisma", "official-vercel", "official-shadcn", "companion") } |
+        Where-Object { $_.category -in @("official-anthropic", "official-impeccable", "official-prisma", "official-vercel", "official-shadcn", "companion") } |
         ForEach-Object { $_.name } |
         Sort-Object
     )
@@ -151,14 +152,34 @@ if (Test-Path $upstreamSkillsLockPath) {
         }
 
         foreach ($skill in @($source.skills)) {
+            if ($source.preserveBytes) {
+                $snapshot = "skills/$($skill.name)"
+                if ($skill.referenceEntry) { $snapshot += "/references/upstream" }
+                $snapshotRoot = Join-Path $repoRoot $snapshot
+                $actualPaths = @(
+                    Get-ChildItem -LiteralPath $snapshotRoot -Recurse -Force -File |
+                    ForEach-Object {
+                        "$snapshot/" + ([IO.Path]::GetRelativePath($snapshotRoot, $_.FullName) -replace '\\', '/')
+                    } | Sort-Object
+                )
+                $lockedPaths = @($skill.files.path | Sort-Object)
+                if (($actualPaths -join "`n") -cne ($lockedPaths -join "`n")) {
+                    Add-ValidationError "Upstream package file inventory differs from pin: $snapshot"
+                }
+            }
             foreach ($file in @($skill.files)) {
                 $filePath = Join-Path $repoRoot $file.path
                 if (-not (Test-Path -LiteralPath $filePath -PathType Leaf)) {
                     Add-ValidationError "Missing upstream-skills file: $($file.path)"
                     continue
                 }
-                $fingerprint = Get-NormalizedTextFingerprint -Path $filePath
-                if ($fingerprint.SHA256 -ne $file.sha256) {
+                $actualHash = if ($source.preserveBytes) {
+                    (Get-FileHash -Algorithm SHA256 -LiteralPath $filePath).Hash
+                }
+                else {
+                    (Get-NormalizedTextFingerprint -Path $filePath).SHA256
+                }
+                if ($actualHash -ne $file.sha256) {
                     Add-ValidationError "Upstream-skills content differs from pin: $($file.path)"
                 }
             }

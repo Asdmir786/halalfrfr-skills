@@ -12,6 +12,8 @@
     "Identity and resource access": "auth-and-authorization",
     "Application threat model and hardening": "application-security",
     "Frontend intake": "frontend-master",
+    "New visual concept": "frontend-design",
+    "Project design handoff": "creative-direction",
     "Frontend anti-template critique": "ai-slop-guard",
     "Cross-layer behavior QA": "fullstack-qa",
     "Release readiness": "testing-release-quality",

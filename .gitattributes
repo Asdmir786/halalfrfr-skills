@@ -6,3 +6,7 @@
 *.yaml text eol=lf
 *.json text eol=lf
 *.csv text eol=lf
+
+# Preserve verbatim upstream source on every platform.
+skills/frontend-design/** -text
+skills/code-simplifier/references/upstream/** -text

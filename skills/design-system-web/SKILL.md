@@ -511,7 +511,7 @@ references/existing-system-migration.md
 
 ## Handoff From Creative Direction
 
-When creative-direction has established a visual thesis, translate it into:
+When frontend-design has established a visual thesis, apply it within the project constraints and translate it into:
 
 - type system
 - color system

@@ -125,7 +125,8 @@ function Copy-UpstreamTree {
         [string]$SourceRoot,
         [string]$SourceSubPath,
         [string]$DestinationRoot,
-        [string[]]$ExcludePatterns
+        [string[]]$ExcludePatterns,
+        [switch]$IncludeHidden
     )
 
     $sourcePath = if ([string]::IsNullOrWhiteSpace($SourceSubPath)) {
@@ -139,13 +140,18 @@ function Copy-UpstreamTree {
         throw "Missing upstream path: $sourcePath"
     }
 
+    $sourceItems = @(Get-ChildItem -LiteralPath $sourcePath -Recurse -Force:$IncludeHidden)
+    if ($IncludeHidden -and ($sourceItems | Where-Object { $_.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint) })) {
+        throw "Linked files in upstream package: $sourcePath"
+    }
+
     if (Test-Path -LiteralPath $DestinationRoot) {
         Remove-Item -LiteralPath $DestinationRoot -Recurse -Force
     }
     New-Item -ItemType Directory -Path $DestinationRoot -Force | Out-Null
 
     $copied = @()
-    Get-ChildItem -LiteralPath $sourcePath -Recurse -File | ForEach-Object {
+    $sourceItems | Where-Object { -not $_.PSIsContainer } | ForEach-Object {
         $rel = $_.FullName.Substring($sourcePath.Length).TrimStart('\', '/')
         $relUnix = $rel -replace '\\', '/'
         if (Test-PathExcluded -RelativePath $relUnix -ExcludePatterns $ExcludePatterns) {
@@ -166,16 +172,22 @@ function Copy-UpstreamTree {
 function Get-FileFingerprints {
     param(
         [string]$SkillRoot,
-        [string]$SkillName
+        [string]$PathPrefix,
+        [switch]$PreserveBytes
     )
 
     $files = @()
-    Get-ChildItem -LiteralPath $SkillRoot -Recurse -File | ForEach-Object {
-        $rel = "skills/$SkillName/" + ($_.FullName.Substring($SkillRoot.Length).TrimStart('\', '/') -replace '\\', '/')
-        $fp = Get-NormalizedTextFingerprint -Path $_.FullName
+    Get-ChildItem -LiteralPath $SkillRoot -Recurse -File -Force:$PreserveBytes | ForEach-Object {
+        $rel = "$PathPrefix/" + ($_.FullName.Substring($SkillRoot.Length).TrimStart('\', '/') -replace '\\', '/')
+        $hash = if ($PreserveBytes) {
+            (Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash
+        }
+        else {
+            (Get-NormalizedTextFingerprint -Path $_.FullName).SHA256
+        }
         $files += [PSCustomObject]@{
             path   = $rel
-            sha256 = $fp.SHA256
+            sha256 = $hash
         }
     }
     return @($files | Sort-Object path)
@@ -184,8 +196,17 @@ function Get-FileFingerprints {
 function Get-LatestGitHubSha {
     param(
         [string]$Repository,
-        [string]$Ref = "HEAD"
+        [string]$Ref = "HEAD",
+        [string]$TrackPath
     )
+
+    if ($TrackPath) {
+        $sha = & gh api -X GET "repos/$Repository/commits" -f "sha=$Ref" -f "path=$TrackPath" -F "per_page=1" --jq '.[0].sha // empty'
+        if ($LASTEXITCODE -ne 0 -or $sha -cnotmatch '^[0-9a-f]{40}$') {
+            throw "Unable to resolve $Repository/$TrackPath at $Ref"
+        }
+        return $sha
+    }
 
     if ($Ref -eq "HEAD" -or $Ref -eq "main" -or $Ref -eq "master") {
         return (& gh api "repos/$Repository/commits/HEAD" --jq .sha).Trim()

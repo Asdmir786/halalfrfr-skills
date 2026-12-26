@@ -4,12 +4,12 @@
 
 HalalFrFr Skills is a modular Agent Skills system for building and improving production web applications with AI coding agents.
 
-The unified package contains **75 skills**:
+The unified package contains **76 skills**:
 
 - 21 HalalFrFr frontend design and engineering skills
 - 26 HalalFrFr full-stack product, architecture, backend, data, contract, and QA skills
 - 8 unmodified official GSAP skills, with upstream provenance and license
-- 20 companion skills, including the VoltAgent design collection and five SEO and marketing packs
+- 21 companion skills, including the VoltAgent design collection and five SEO and marketing packs
 
 The system supports both new applications and existing codebases.
 
@@ -93,7 +93,8 @@ Detect the project's framework, engine, tools and infrastructure from evidence. 
 
 ### Creative direction
 
-- `creative-direction`
+- `frontend-design` for visual concepts, from Anthropic
+- `creative-direction` for project constraints and implementation handoff
 - `design-system-web`
 - `asset-direction`
 - `interface-polish`
@@ -143,7 +144,8 @@ Source: [GreenSock's official GSAP skills](https://github.com/greensock/gsap-ski
 - `prisma-cli`, `prisma-client-api`, `prisma-orm-setup`, `prisma-database-setup`
 - `vercel-react-best-practices`, `vercel-composition-patterns`, `web-design-guidelines`, `writing-guidelines`
 - `shadcn`
-- Seeded helpers: `code-simplifier`, `security-review`, `skill-scanner`, `find-bugs`
+- `code-simplifier` uses the bundled Anthropic Code Simplifier plugin through a separate Codex entrypoint
+- Seeded helpers: `security-review`, `skill-scanner`, `find-bugs`
 
 ### Design reference companion
 
@@ -161,7 +163,7 @@ These Codex adapters include 116 upstream workflow definitions at pinned revisio
 
 Pins and fingerprints live in `config/upstream-skills.json`. Notices and licenses live under `third-party/<source>/`.
 
-A scheduled GitHub Action (`.github/workflows/update-upstream-skills.yml`) checks sources that enable automatic updates and pushes validated changes directly to `main`. The design, SEO, and marketing snapshots are reviewed manually. Refresh local installs with `git pull --ff-only` and `pwsh ./scripts/setup.ps1`.
+A scheduled GitHub Action (`.github/workflows/update-upstream-skills.yml`) checks tracked sources and pushes validated changes directly to `main`. It tracks the two Anthropic package directories independently. The design reference, SEO, and marketing snapshots are reviewed manually. Refresh local installs with `git pull --ff-only` and `pwsh ./scripts/setup.ps1`.
 
 ## Installation
 
@@ -174,7 +176,7 @@ Recommended global installation:
 
     pwsh ./scripts/setup.ps1
 
-The default installs all 75 skills into:
+The default installs all 76 skills into:
 
 `~/.agents/skills`
 

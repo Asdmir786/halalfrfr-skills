@@ -165,7 +165,9 @@ Do not perform a full design-system migration for one weak card unless the syste
 
 If the existing visual language lacks a coherent direction, coordinate with:
 
-creative-direction
+frontend-design
+
+Use creative-direction to carry the new direction into the existing tokens, components, and workflows.
 
 If the direction is already appropriate, preserve it and improve execution.
 
@@ -312,9 +314,7 @@ These patterns are not forbidden.
 
 They require product-specific justification.
 
-Coordinate deeper art direction with:
-
-creative-direction
+Use frontend-design for a new visual concept.
 
 ## Do Not Destroy Density
 

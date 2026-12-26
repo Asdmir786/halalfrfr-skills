@@ -24,6 +24,8 @@ try {
     foreach ($source in @($lock.sources)) {
         if ($onlyFilter.Count -gt 0 -and $source.id -notin $onlyFilter) { continue }
 
+        if ($Update -and $onlyFilter.Count -eq 0 -and $source.kind -eq "github" -and $source.autoUpdate -eq $false) { continue }
+
         $checked += $source.id
         Write-Host "Processing upstream source: $($source.id)"
 
@@ -33,7 +35,7 @@ try {
                 if (-not (Test-Path -LiteralPath (Join-Path $skillRoot "SKILL.md"))) {
                     throw "Seeded skill missing: $($skill.name)"
                 }
-                $skill.files = @(Get-FileFingerprints -SkillRoot $skillRoot -SkillName $skill.name)
+                $skill.files = @(Get-FileFingerprints -SkillRoot $skillRoot -PathPrefix "skills/$($skill.name)")
             }
             continue
         }
@@ -48,7 +50,7 @@ try {
 
         if ($Update -or $CheckOnly) {
             $latestRef = Resolve-SourceTargetRef -Source $source
-            $latestSha = Get-LatestGitHubSha -Repository $source.repository -Ref $latestRef
+            $latestSha = Get-LatestGitHubSha -Repository $source.repository -Ref $latestRef -TrackPath $source.trackPath
             $current = if ($source.resolvedSha) { $source.resolvedSha } else { $source.pin }
             if ($latestSha -ne $current -or ($source.releaseTagPrefix -and $latestRef -ne $source.pin)) {
                 Write-Host "  Update available for $($source.id): $current ($($source.pin)) -> $latestSha ($latestRef)"
@@ -84,15 +86,43 @@ try {
         if (-not $exclude) { $exclude = @() }
 
         foreach ($skill in @($source.skills)) {
-            $dest = Join-Path $repoRoot "skills/$($skill.name)"
+            if ($skill.name -cnotmatch '^[a-z0-9][a-z0-9-]*$') {
+                throw "Invalid upstream skill name: $($skill.name)"
+            }
+
+            $pathPrefix = "skills/$($skill.name)"
+            $entryPoint = "SKILL.md"
+            if ($skill.referenceEntry) {
+                $pathPrefix += "/references/upstream"
+                $entryPoint = $skill.referenceEntry
+            }
+            $dest = [IO.Path]::GetFullPath((Join-Path $repoRoot $pathPrefix))
+            $sourcePath = Join-Path (Join-Path $checkout $skill.sourcePath) $entryPoint
+            if (-not (Test-Path -LiteralPath $sourcePath -PathType Leaf)) {
+                throw "Upstream package $($source.id) is missing $entryPoint"
+            }
+            # The fixed destination below must stay under the known skill root.
+            $destinationAncestor = $dest
+            while ($destinationAncestor -and $destinationAncestor -ne $repoRoot) {
+                if ((Test-Path -LiteralPath $destinationAncestor) -and
+                    (Get-Item -LiteralPath $destinationAncestor -Force).Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) {
+                    throw "Upstream destination contains a linked path: $destinationAncestor"
+                }
+                $destinationAncestor = Split-Path -Parent $destinationAncestor
+            }
+            if ($destinationAncestor -ne $repoRoot) {
+                throw "Upstream destination escapes the repository: $dest"
+            }
+
             $copied = Copy-UpstreamTree `
                 -SourceRoot $checkout `
                 -SourceSubPath $skill.sourcePath `
                 -DestinationRoot $dest `
-                -ExcludePatterns $exclude
+                -ExcludePatterns $exclude `
+                -IncludeHidden:([bool]$source.preserveBytes)
 
-            if (-not (Test-Path -LiteralPath (Join-Path $dest "SKILL.md"))) {
-                throw "Upstream skill $($skill.name) is missing SKILL.md after sync"
+            if (-not (Test-Path -LiteralPath (Join-Path $dest $entryPoint) -PathType Leaf)) {
+                throw "Synced package $($source.id) is missing $entryPoint"
             }
 
             if ($skill.licenseSource) {
@@ -106,7 +136,7 @@ try {
                 }
             }
 
-            $skill.files = @(Get-FileFingerprints -SkillRoot $dest -SkillName $skill.name)
+            $skill.files = @(Get-FileFingerprints -SkillRoot $dest -PathPrefix $pathPrefix -PreserveBytes:([bool]$source.preserveBytes))
             Write-Host "  Synced $($skill.name) ($($copied.Count) files)"
         }
 

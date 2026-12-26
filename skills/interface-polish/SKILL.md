@@ -65,9 +65,7 @@ Determine whether the interface problem is actually:
 - content hierarchy
 - final polish
 
-If the visual concept itself is weak, route to:
-
-creative-direction
+If the visual concept itself is weak, route to frontend-design.
 
 If the structure requires a meaningful redesign, route to:
 

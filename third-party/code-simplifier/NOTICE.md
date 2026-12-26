@@ -1,9 +1,7 @@
-# code-simplifier
+# Anthropic Code Simplifier
 
-Seeded HalalFrFr packaging of Anthropic's code-simplifier agent guidance.
+Source: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier
 
-Upstream reference: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier
+The complete upstream Claude Code plugin is shipped as-is in skills/code-simplifier/references/upstream. The separate HalalFrFr SKILL.md is the Codex adapter.
 
-This skill folder is maintained as a packaged SKILL.md wrapper. Automatic upstream sync is disabled; refresh manually when the Anthropic plugin changes materially.
-
-License: Apache License 2.0 — see `LICENSE` in this directory.
+License: Apache License 2.0. See LICENSE.

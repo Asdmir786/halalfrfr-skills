@@ -46,7 +46,7 @@ Determine whether QA is against:
 - mockup
 - design specification
 - existing production baseline
-- creative-direction intent
+- the approved design intent and any creative-direction handoff decisions
 - general quality expectations
 
 Different targets require different comparisons.

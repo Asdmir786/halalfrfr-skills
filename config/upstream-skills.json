@@ -1019,20 +1019,65 @@
       ]
     },
     {
-      "id": "code-simplifier",
-      "kind": "seeded",
+      "id": "anthropic-frontend-design",
+      "kind": "github",
+      "repository": "anthropics/skills",
       "license": "Apache-2.0",
-      "autoUpdate": false,
-      "notice": "# code-simplifier\n\nSeeded HalalFrFr packaging of Anthropic's code-simplifier agent guidance.\n\nUpstream reference: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier\n\nThis skill folder is maintained as a packaged SKILL.md wrapper. Automatic upstream sync is disabled; refresh manually when the Anthropic plugin changes materially.\n\nLicense: Apache License 2.0 — see `LICENSE` in this directory.\n",
+      "pin": "41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f",
+      "resolvedSha": "41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f",
+      "track": "HEAD",
+      "trackPath": "skills/frontend-design",
+      "preserveBytes": true,
+      "notice": "# Anthropic Frontend Design\n\nSource: https://github.com/anthropics/skills/tree/main/skills/frontend-design\n\nThe complete upstream skill is shipped as-is in skills/frontend-design. HalalFrFr's design handoff remains in skills/creative-direction.\n\nLicense: Apache License 2.0. See LICENSE.\n",
+      "skills": [
+        {
+          "name": "frontend-design",
+          "sourcePath": "skills/frontend-design",
+          "licenseSource": "skills/frontend-design/LICENSE.txt",
+          "files": [
+            {
+              "path": "skills/frontend-design/LICENSE.txt",
+              "sha256": "0D542E0C8804E39AA7F37EB00DA5A762149DC682D7829451287E11B938E94594"
+            },
+            {
+              "path": "skills/frontend-design/SKILL.md",
+              "sha256": "D91970639E9F5C37682AC7AB60094D35F1C7C1F38D731BD56396563AEE10C1D3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "code-simplifier",
+      "kind": "github",
+      "repository": "anthropics/claude-plugins-official",
+      "license": "Apache-2.0",
+      "pin": "aecd4c852f10b466245f18383fa6aad8c0b10d57",
+      "resolvedSha": "aecd4c852f10b466245f18383fa6aad8c0b10d57",
+      "track": "HEAD",
+      "trackPath": "plugins/code-simplifier",
+      "preserveBytes": true,
+      "notice": "# Anthropic Code Simplifier\n\nSource: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier\n\nThe complete upstream Claude Code plugin is shipped as-is in skills/code-simplifier/references/upstream. The separate HalalFrFr SKILL.md is the Codex adapter.\n\nLicense: Apache License 2.0. See LICENSE.\n",
       "skills": [
         {
           "name": "code-simplifier",
+          "sourcePath": "plugins/code-simplifier",
+          "licenseSource": "plugins/code-simplifier/LICENSE",
           "files": [
             {
-              "path": "skills/code-simplifier/SKILL.md",
-              "sha256": "AD4CE00D2759E0773BEE88F267F4AE0F52684979D7FBCEB14DFFD5EFEFBCE141"
+              "path": "skills/code-simplifier/references/upstream/.claude-plugin/plugin.json",
+              "sha256": "F18FB26B2F03E95AD165A4333C73ECD292DA18E74D2B89D89BD9848839F8D0E7"
+            },
+            {
+              "path": "skills/code-simplifier/references/upstream/agents/code-simplifier.md",
+              "sha256": "2A51E8D210580D9F66AC2ED1226C41F9374565FC275DA30D7BB95F65C2CC87BB"
+            },
+            {
+              "path": "skills/code-simplifier/references/upstream/LICENSE",
+              "sha256": "CFC7749B96F63BD31C3C42B5C471BF756814053E847C10F3EB003417BC523D30"
             }
-          ]
+          ],
+          "referenceEntry": "agents/code-simplifier.md"
         }
       ]
     },

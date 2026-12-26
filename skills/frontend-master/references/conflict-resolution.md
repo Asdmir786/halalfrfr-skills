@@ -2,9 +2,9 @@
 
 Use this reference when multiple skills appear to own the same work.
 
-## creative-direction vs interface-polish
+## frontend-design vs interface-polish
 
-Use creative-direction when:
+Use frontend-design when:
 
 the visual concept is weak or missing
 
@@ -12,21 +12,21 @@ Use interface-polish when:
 
 the concept is already correct but execution feels unfinished
 
-## creative-direction vs visual-reference-to-code
+## frontend-design vs visual-reference-to-code
 
 Use visual-reference-to-code when:
 
 the supplied reference is the target
 
-Use creative-direction when:
+Use frontend-design when:
 
 the reference is only inspiration and a new direction must be created
 
-## creative-direction vs redesign-existing-projects
+## frontend-design vs redesign-existing-projects
 
 Use redesign-existing-projects first for an existing product.
 
-Add creative-direction only when the audit shows that the visual direction itself needs substantial change.
+Add frontend-design when the audit shows the visual direction itself needs substantial change. Use creative-direction when the approved direction needs adapting to the existing product or handing off to implementation.
 
 ## design-system-web vs extract-design-system
 

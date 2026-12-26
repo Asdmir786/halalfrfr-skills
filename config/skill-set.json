@@ -276,6 +276,11 @@
       "layer": "fullstack"
     },
     {
+      "category": "official-anthropic",
+      "name": "frontend-design",
+      "layer": "frontend"
+    },
+    {
       "category": "official-impeccable",
       "name": "impeccable",
       "layer": "frontend"
@@ -376,9 +381,9 @@
       "layer": "fullstack"
     }
   ],
-  "frontendSkillCount": 36,
+  "frontendSkillCount": 37,
   "version": 1,
   "package": "halalfrfr-skills",
-  "canonicalSkillCount": 75,
+  "canonicalSkillCount": 76,
   "fullstackSkillCount": 39
 }

@@ -34,7 +34,8 @@ Additional third-party skills are vendored under `skills/` with provenance in `c
 | `prisma-skills` | [prisma/skills](https://github.com/prisma/skills) | `third-party/prisma-skills/` |
 | `vercel-agent-skills` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `third-party/vercel-agent-skills/` |
 | `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | `third-party/shadcn/` |
-| `code-simplifier` | Seeded companion (Anthropic-derived) | `third-party/code-simplifier/` |
+| `anthropic-frontend-design` | [Anthropic Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | `third-party/anthropic-frontend-design/` |
+| `code-simplifier` | [Anthropic Code Simplifier](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier) with a separate Codex adapter | `third-party/code-simplifier/` |
 | `security-review` | Seeded companion (OWASP-derived references) | `third-party/security-review/` |
 | `skill-scanner` | Seeded companion | `third-party/skill-scanner/` |
 | `find-bugs` | Seeded companion | `third-party/find-bugs/` |

@@ -19,7 +19,8 @@ The system separates frontend concerns instead of placing every rule into one gi
 
 ## Creative
 
-- `creative-direction`
+- `frontend-design` defines the visual concept using Anthropic’s upstream skill.
+- `creative-direction` carries a concept into an existing product or implementation handoff.
 - `design-system-web`
 - `asset-direction`
 - `interface-polish`
@@ -72,7 +73,7 @@ Example:
 
 New premium marketing page:
 
-`creative-direction`
+`frontend-design`
 → `design-system-web` when needed
 → `frontend-ui-engineering`
 → `responsive-composition`

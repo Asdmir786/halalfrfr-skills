@@ -6,11 +6,11 @@ These recipes are starting points, not mandatory bundles.
 
 Typical:
 
-creative-direction
+frontend-design
 frontend-ui-engineering
 responsive-composition
 
-Add design-system-web when reusable visual rules need establishing.
+Add design-system-web when reusable visual rules need establishing. Add creative-direction if the concept has to fit an existing product or needs a cross-skill handoff.
 
 Add asset-direction when media determines the concept.
 
@@ -30,7 +30,7 @@ responsive-composition
 
 Add design-system-web when the product system needs creation or extension.
 
-Add creative-direction when visual direction is not established.
+Add frontend-design when visual direction is not established.
 
 Add shadcn-integration if the project uses shadcn.
 
@@ -44,14 +44,14 @@ frontend-ui-engineering
 
 Add interface-polish when the request is primarily visual refinement.
 
-Do not invoke creative-direction automatically.
+Do not invoke frontend-design automatically.
 
 ## Make This UI Better
 
 Inspect first.
 
 If concept is weak:
-creative-direction
+frontend-design
 
 If structure is weak:
 frontend-architecture
@@ -74,7 +74,7 @@ frontend-ui-engineering
 responsive-composition
 visual-qa
 
-Do not automatically add creative-direction.
+Do not automatically add frontend-design.
 
 ## Existing Product Redesign
 
@@ -82,11 +82,11 @@ Start:
 
 redesign-existing-projects
 
-Then select only findings-driven support.
+Then select only findings-driven support. Use creative-direction for a material project constraint or implementation handoff.
 
 Possible support:
 
-creative-direction
+frontend-design
 design-system-web
 frontend-architecture
 asset-direction
@@ -137,7 +137,7 @@ Add frontend-performance when motion is substantial.
 
 Start with:
 
-creative-direction
+frontend-design
 asset-direction
 
 If real-time interaction is justified:

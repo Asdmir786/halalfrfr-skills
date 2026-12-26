@@ -24,6 +24,7 @@ $records = foreach ($entry in $config.skills) {
     if (!$description.Success) { throw "Missing description for $($entry.name)" }
     $origin = switch ($entry.category) {
         "official-gsap" { "Pinned upstream GSAP" }
+        "official-anthropic" { "Pinned upstream Anthropic" }
         "official-impeccable" { "Pinned upstream Impeccable" }
         "official-prisma" { "Pinned upstream Prisma" }
         "official-vercel" { "Pinned upstream Vercel" }

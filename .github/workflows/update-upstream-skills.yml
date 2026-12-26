@@ -89,6 +89,8 @@ jobs:
           git diff --cached --name-only --no-renames -z > "$RUNNER_TEMP/upstream-skill-paths"
           while IFS= read -r -d '' path; do
             case "$path" in
+              skills/code-simplifier/references/upstream/*) ;;
+              skills/code-simplifier/*|skills/creative-direction/*) echo "Upstream refresh touched a HalalFrFr skill: $path" >&2; exit 1 ;;
               skills/*|third-party/*|config/upstream-skills.json|docs/SKILL-REGISTRY.md) ;;
               *) echo "Unexpected path in upstream refresh: $path" >&2; exit 1 ;;
             esac
