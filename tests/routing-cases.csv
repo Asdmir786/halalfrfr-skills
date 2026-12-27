@@ -112,3 +112,5 @@
 "CS-02","Clean up the branching in this Laravel controller. Keep policy checks and response codes as they are.","code-simplifier"
 "CS-03","Split this legacy billing module across packages. Preserve public contracts and compare results as each caller migrates.","refactor-existing-codebase"
 "CD-06","The new visual concept is approved. Carry its reference decisions into our existing admin app without changing queues or actions.","creative-direction"
+"REV-01","Find bugs in my branch diff, including staged changes and edits made since staging. Give me findings only.","find-bugs"
+"QA-01","Verify the duplicate invoice fix through the API and database. Check that the reproduction detects a duplicate and that separate invoice requests still work.","fullstack-qa"

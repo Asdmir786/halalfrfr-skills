@@ -32,6 +32,8 @@ Do not maximize test count.
 7. Delegate visual/responsive/accessibility/performance QA to existing frontend specialists.
 8. Report what was verified, unverified, failed, and residual risk.
 
+Use the [verification evidence guide](references/verification-evidence.md) for reproducible bug fixes, checks of critical invariants, and evidence of material outcomes.
+
 ## Rebuild
 For ground-up frontend rebuilds, use the pre-rebuild dossier, verify each documented critical flow, compare behavior rather than old pixels, verify auth/error/loading states, then run visual QA on the new design.
 

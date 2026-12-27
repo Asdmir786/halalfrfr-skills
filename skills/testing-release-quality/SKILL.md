@@ -115,6 +115,8 @@ Before release verify:
 
 ## Evidence Report
 
+Use the [verification evidence guide](../fullstack-qa/references/verification-evidence.md) to tie release claims to their source revision, build artifact, or deployment. Confirm that reused evidence still covers the inputs and environment relevant to the claim.
+
 Report exactly:
 
 - commands run;

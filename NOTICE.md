@@ -42,6 +42,10 @@ Additional third-party skills are vendored under `skills/` with provenance in `c
 
 Impeccable platform engine binaries are intentionally not committed; installers and users download them locally with `npx impeccable update`.
 
+## Engineering workflow reference
+
+The HalalFrFr verification evidence guide adapts workflow ideas from [DeadInternetStudios/100x-engineer-skill at commit 34b7ad3](https://github.com/DeadInternetStudios/100x-engineer-skill/tree/34b7ad35d6720ff07f96c878fab83cf2f52150c2), copyright (c) 2026 Dead Internet Studios, under the [MIT License](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/34b7ad35d6720ff07f96c878fab83cf2f52150c2/LICENSE).
+
 ## Design reference companion
 
 - [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) under MIT, with [license and provenance](third-party/awesome-design-md/NOTICE.md).

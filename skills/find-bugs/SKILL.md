@@ -5,13 +5,13 @@ description: Find bugs, security vulnerabilities, and code quality issues in loc
 
 # Find Bugs
 
-Review changes on this branch for bugs, security vulnerabilities, and code quality issues.
+Review the requested change set for bugs, security vulnerabilities, and code quality issues.
 
 ## Phase 1: Complete Input Gathering
 
-1. Get the FULL diff: `git diff $(gh repo view --json defaultBranchRef --jq '.defaultBranchRef.name')...HEAD`
-2. If output is truncated, read each changed file individually until you have seen every changed line
-3. List all files modified in this branch before proceeding
+1. Establish the requested scope and record the head revision. For committed changes, use the requested base or the checkout's known default-branch ref, record the base revision, and read `git diff <base>...HEAD --`. If a base cannot be established, report the gap in committed coverage.
+2. For a review of local changes, inspect `git status --short`, `git diff --cached --`, and `git diff --` for staged and unstaged changes. Use `git ls-files --others --exclude-standard` to identify relevant untracked files and read them separately. Include each layer the request covers so that partially staged changes are accounted for.
+3. List the files reviewed and the scope actually inspected. If a diff is truncated, read it in smaller chunks or by file before drawing conclusions. For uncommitted work, retain the inspected diff and relevant new files with the review evidence when it will be reused. If the scope changes during the review, identify what was rechecked.
 
 ## Phase 2: Attack Surface Mapping
 
