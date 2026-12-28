@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 if ($env:OS -ne 'Windows_NT') { throw 'Run the Windows updater test on Windows.' }
 
-$scratch = (Resolve-Path -LiteralPath $ScratchRoot).ProviderPath
+$scratch = [IO.Path]::TrimEndingDirectorySeparator((Resolve-Path -LiteralPath $ScratchRoot).ProviderPath)
 $fixture = Join-Path $scratch ('halalfrfr-scheduler-test-' + [Guid]::NewGuid().ToString('N'))
 $repo = Split-Path -Parent $PSScriptRoot
 $updaterSource = Join-Path $repo 'scripts/windows/updater'
@@ -117,16 +117,17 @@ try {
     if ((Get-Item -LiteralPath $reportPath).LastWriteTimeUtc -ne $reportTimestamp) {
         throw 'An unchanged refresh rewrote the update report.'
     }
-    Write-Host 'PASS: Windows refresh updates the managed snapshot, protects unmanaged paths, and reports only material changes.'
 } finally {
     foreach ($key in $originalEnvironment.Keys) {
         [Environment]::SetEnvironmentVariable($key, $originalEnvironment[$key], 'Process')
     }
     if (Test-Path -LiteralPath $fixture -PathType Container) {
-        $resolvedFixture = (Resolve-Path -LiteralPath $fixture).ProviderPath
-        if ($resolvedFixture -ne $fixture -or (Split-Path -Parent $resolvedFixture) -ne $scratch) {
+        $resolvedFixture = [IO.Path]::TrimEndingDirectorySeparator((Resolve-Path -LiteralPath $fixture).ProviderPath)
+        if ($resolvedFixture -ne $fixture -or [IO.Path]::GetDirectoryName($resolvedFixture) -ne $scratch) {
             throw 'Unexpected Windows test fixture directory.'
         }
         Remove-Item -LiteralPath $resolvedFixture -Recurse -Force
     }
 }
+
+Write-Host 'PASS: Windows refresh updates the managed snapshot, protects unmanaged paths, and reports only material changes.'
