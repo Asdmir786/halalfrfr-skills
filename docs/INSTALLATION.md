@@ -91,6 +91,23 @@ The scheduled updater tracks the last commit that changed each Anthropic package
 
 The sync refreshes the official frontend skill and the Code Simplifier plugin snapshot inside its references. The publish workflow rejects edits to `skills/creative-direction/` or the Code Simplifier adapter during an upstream refresh. Edit those HalalFrFr files as regular repository changes.
 
+### Windows background updates
+
+From a checkout of this repository, run these commands with Git for Windows, PowerShell 7, and Windows Script Host available. If the global copy is already installed, run only the second command.
+
+    pwsh ./scripts/setup.ps1
+    pwsh ./scripts/windows/auto-update.ps1
+
+GitHub Actions publishes validated changes to this repository. The Windows task downloads those published snapshots and refreshes the current user's managed skills in `~/.agents/skills`. It checks now, at sign-in, and every 15 minutes while the user is signed in. Unchanged checks stay in the background. When skills change, a Command Prompt lists the added, updated, and removed skills. The initial check can refresh the installation once to record its GitHub revision.
+
+The task uses the current Windows account. Rerun the installer to update the scheduler itself. See `%LOCALAPPDATA%\HalalFrFrSkillsUpdater\update.log` for checks and errors, and `last-update.txt` in the same directory for the latest change report.
+
+To stop background updates, run:
+
+    pwsh ./scripts/windows/auto-update.ps1 -Remove
+
+This unregisters the task and keeps the installed skills and logs.
+
 ## Uninstall
 
     pwsh ./scripts/uninstall.ps1 -Target AgentsUser

@@ -180,6 +180,8 @@ The default installs all 76 skills into:
 
 `~/.agents/skills`
 
+On Windows, enable optional background updates after setup with `pwsh ./scripts/windows/auto-update.ps1`. It checks GitHub at sign-in and every 15 minutes while you are signed in. See the [Windows scheduler setup](docs/INSTALLATION.md#windows-background-updates).
+
 For explicit installation targets:
 
     pwsh ./scripts/install.ps1 -Target AgentsUser -Mode Copy
