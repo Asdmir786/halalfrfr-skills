@@ -6,8 +6,8 @@
       "kind": "github",
       "repository": "pbakaus/impeccable",
       "license": "Apache-2.0",
-      "pin": "skill-v4.13.22",
-      "resolvedSha": "0e1a11e3f501388468b5d9949534f95a45dbb554",
+      "pin": "skill-v4.13.23",
+      "resolvedSha": "37401fe01e8af5734bf6d8707a59c08f4ee0f909",
       "releaseTagPrefix": "skill-v",
       "exclude": [
         "scripts/bin/**",
@@ -257,7 +257,7 @@
             },
             {
               "path": "skills/impeccable/scripts/engine-checksums.txt",
-              "sha256": "556CEF9269E1A2D312BC0479E95E423CC069735A252903DCA315746ED6057869"
+              "sha256": "038A2411A36F77929818A9CC9C13B50CBAA625944A50783285A7C7BA6BD834EE"
             },
             {
               "path": "skills/impeccable/scripts/impeccable",
@@ -265,7 +265,7 @@
             },
             {
               "path": "skills/impeccable/scripts/impeccable.cmd",
-              "sha256": "2AEC73107203CA9952E1BBDA826967E43ABCE30733A380B1F427DA6E162DAE35"
+              "sha256": "569F87F4E32A8AB9351F27B81963690AC1E56E724F4673EDAC61C1EDCF147A2B"
             },
             {
               "path": "skills/impeccable/scripts/live-browser-dom.js",
@@ -289,11 +289,11 @@
             },
             {
               "path": "skills/impeccable/scripts/VERSION",
-              "sha256": "CCB09FA5C8658C6E6FDFEF90E7BAEA1CA7A38C53D0E83C1DA4666C4AD51A06EA"
+              "sha256": "021A2D1E81AAAB7DC8BA6A28DB5F8398971078647E3869DEFE45AB6D628F8D22"
             },
             {
               "path": "skills/impeccable/SKILL.md",
-              "sha256": "732709DD6245A9D5D7DBFDE137D33D1B70C7CB88074EB135AA603CB629248E4F"
+              "sha256": "FF46BF63C6245BBF4431E02786A41A248E0F347C701A0DFC47F13CA62C68C8DB"
             }
           ]
         }
