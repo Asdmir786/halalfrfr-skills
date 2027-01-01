@@ -6,8 +6,8 @@
       "kind": "github",
       "repository": "pbakaus/impeccable",
       "license": "Apache-2.0",
-      "pin": "skill-v4.13.23",
-      "resolvedSha": "37401fe01e8af5734bf6d8707a59c08f4ee0f909",
+      "pin": "skill-v4.13.24",
+      "resolvedSha": "3218a373c398ad857585bed1bf3c3ea86576fbc1",
       "releaseTagPrefix": "skill-v",
       "exclude": [
         "scripts/bin/**",
@@ -257,11 +257,11 @@
             },
             {
               "path": "skills/impeccable/scripts/engine-checksums.txt",
-              "sha256": "038A2411A36F77929818A9CC9C13B50CBAA625944A50783285A7C7BA6BD834EE"
+              "sha256": "EA23742C09C576BA91A0245AC2B3AE1697D31C9DEC8D52C455FD6251334CB41C"
             },
             {
               "path": "skills/impeccable/scripts/impeccable",
-              "sha256": "302B7D6FFCCFC3255D55EDF2DE7244D396432B7FEC4F372FD30EB1FA22C7B613"
+              "sha256": "C99BEB986E627482B694C54DC70FC7312043D72BA57F9DF10019B8C2E98C8981"
             },
             {
               "path": "skills/impeccable/scripts/impeccable.cmd",
@@ -289,11 +289,11 @@
             },
             {
               "path": "skills/impeccable/scripts/VERSION",
-              "sha256": "021A2D1E81AAAB7DC8BA6A28DB5F8398971078647E3869DEFE45AB6D628F8D22"
+              "sha256": "286EFDE49A317BFA3895B15A1E782BC090C5BA40F71CA0F9C6EAAE470D1DFB68"
             },
             {
               "path": "skills/impeccable/SKILL.md",
-              "sha256": "FF46BF63C6245BBF4431E02786A41A248E0F347C701A0DFC47F13CA62C68C8DB"
+              "sha256": "45BED259D0CBADFE0A79413FA7B587416FCAC1A74B4A618B8693345F682EF871"
             }
           ]
         }
@@ -917,7 +917,7 @@
       "repository": "shadcn-ui/ui",
       "license": "MIT",
       "pin": "HEAD",
-      "resolvedSha": "00d00f6a6c64c5854dcfa5be1351d9f00c57383c",
+      "resolvedSha": "8e277dbcc3cb2753c3f0354455338f68443e63f8",
       "track": "HEAD",
       "notice": "# shadcn skill\n\nSource: https://github.com/shadcn-ui/ui/tree/main/skills/shadcn\n\nOfficial shadcn/ui agent skill. Runtime component installs still use `npx shadcn@latest`.\n\nLicense: MIT — see `LICENSE` in this directory (from the ui repository root).\n",
       "skills": [
