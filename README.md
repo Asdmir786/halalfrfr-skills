@@ -4,10 +4,10 @@
 
 HalalFrFr Skills is a modular Agent Skills system for building and improving production web applications with AI coding agents.
 
-The unified package contains **76 skills**:
+The unified package contains **77 skills**:
 
 - 21 HalalFrFr frontend design and engineering skills
-- 26 HalalFrFr full-stack product, architecture, backend, data, contract, and QA skills
+- 27 HalalFrFr full-stack skills covering product, architecture, backend, data, contracts, QA and freelance outreach
 - 8 unmodified official GSAP skills, with upstream provenance and license
 - 21 companion skills, including the VoltAgent design collection and five SEO and marketing packs
 
@@ -151,6 +151,10 @@ Source: [GreenSock's official GSAP skills](https://github.com/greensock/gsap-ski
 
 - [`awesome-design-md`](skills/awesome-design-md/SKILL.md) bundles all 134 VoltAgent design references for offline use. Use it when a brief asks for a named brand reference or design inspiration.
 
+### Freelance outreach
+
+Use [freelance-outreach](skills/freelance-outreach/SKILL.md) to draft or review an individual website repair enquiry. It bundles [17 writing and sales workflows](skills/freelance-outreach/references/index.md) and a [Gong research note](skills/freelance-outreach/references/gong.md). Drafting and critique work offline. The pack does not include Clay tools or a sending service.
+
 ### SEO and marketing companions
 
 - `marketing-skills` for site architecture, schema, and marketing workflows
@@ -176,7 +180,7 @@ Recommended global installation:
 
     pwsh ./scripts/setup.ps1
 
-The default installs all 76 skills into:
+The default installs all 77 skills into:
 
 `~/.agents/skills`
 

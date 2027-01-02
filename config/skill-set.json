@@ -356,6 +356,11 @@
       "layer": "frontend"
     },
     {
+      "category": "specialist",
+      "name": "freelance-outreach",
+      "layer": "fullstack"
+    },
+    {
       "category": "companion",
       "name": "marketing-skills",
       "layer": "fullstack"
@@ -384,6 +389,6 @@
   "frontendSkillCount": 37,
   "version": 1,
   "package": "halalfrfr-skills",
-  "canonicalSkillCount": 76,
-  "fullstackSkillCount": 39
+  "canonicalSkillCount": 77,
+  "fullstackSkillCount": 40
 }

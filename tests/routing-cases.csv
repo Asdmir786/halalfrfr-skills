@@ -114,3 +114,4 @@
 "CD-06","The new visual concept is approved. Carry its reference decisions into our existing admin app without changing queues or actions.","creative-direction"
 "REV-01","Find bugs in my branch diff, including staged changes and edits made since staging. Give me findings only.","find-bugs"
 "QA-01","Verify the duplicate invoice fix through the API and database. Check that the reproduction detects a duplicate and that separate invoice requests still work.","fullstack-qa"
+"OUT-01","Draft a first-person freelance outreach email about a missing website quotation form. Ask one question and leave it for review.","freelance-outreach"

@@ -57,3 +57,12 @@ The HalalFrFr verification evidence guide adapts workflow ideas from [DeadIntern
 - [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) under MIT, with [license and provenance](third-party/geo-seo-claude/NOTICE.md).
 - [Ryze-AI-Adgent/open-seo-mcp-claude-skills](https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills) under MIT, with [license and provenance](third-party/ryze-open-seo/NOTICE.md).
 - [wespreadjam/openaeo](https://github.com/wespreadjam/openaeo) under MIT, with [license and provenance](third-party/openaeo/NOTICE.md).
+
+## Freelance outreach
+
+The package includes a local writing guide with two MIT-licensed reference collections. The [reading list](skills/freelance-outreach/references/index.md) links to the pinned commits. The original workflow files are stored as WORKFLOW.md for reference only.
+
+- Eric Nowoslawski, Cold Email 2027 Skills, [MIT license](skills/freelance-outreach/references/eric/LICENSE)
+- Corey Haines, Cold Email 2.4.1, [MIT license](skills/freelance-outreach/references/corey/LICENSE)
+
+The [Gong research note](skills/freelance-outreach/references/gong.md) summarizes the study and links to the source.
