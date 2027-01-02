@@ -917,7 +917,7 @@
       "repository": "shadcn-ui/ui",
       "license": "MIT",
       "pin": "HEAD",
-      "resolvedSha": "8e277dbcc3cb2753c3f0354455338f68443e63f8",
+      "resolvedSha": "06490a80b5ebe516648cdc300217cca5ccf27c65",
       "track": "HEAD",
       "notice": "# shadcn skill\n\nSource: https://github.com/shadcn-ui/ui/tree/main/skills/shadcn\n\nOfficial shadcn/ui agent skill. Runtime component installs still use `npx shadcn@latest`.\n\nLicense: MIT — see `LICENSE` in this directory (from the ui repository root).\n",
       "skills": [
